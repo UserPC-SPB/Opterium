@@ -1,6 +1,6 @@
 # MANIFEST
 
-Cost map for visiting AI agents. Before reading anything in this repo, consult this manifest to know where each file is, how big it is, what it costs in tokens, and whether you may read it fully (`safe`), only by structure/targeted windows (`structure-only`), or not at all (`skip`). Generated 2026-11-22 on branch `v3.1-clean`; machine-readable twin: `MANIFEST.json`.
+Cost map for visiting AI agents. Before reading anything in this repo, consult this manifest to know where each file is, how big it is, what it costs in tokens, and whether you may read it fully (`safe`), only by structure/targeted windows (`structure-only`), or not at all (`skip`). Generated 2026-12-03 on branch `v3.1-clean`; machine-readable twin: `MANIFEST.json`.
 
 ## Zone summary
 
@@ -11,7 +11,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | software/parsers_for_AI | 200 | 7955.5 | 262670 | 70 | 6 | 124 | parser tool + tests/docs; skip the .exe and fixture data |
 | software/witness_prover | 3 | 6650.6 | 48955 | 1 | 1 | 1 | 3 files; CUBE_REFERENCE.md is structure-only, read by headings |
 | Theory/agent-data-circuit | 159 | 1028.5 | 235017 | 144 | 2 | 13 | theory + agent circuit notes; large docs are structure-only |
-| Theory/ontology_of_number | 12 | 324.0 | 79214 | 9 | 3 | 0 | number-ontology theory; large docs are structure-only |
+| Theory/ontology_of_number | 12 | 384.7 | 94861 | 8 | 4 | 0 | number-ontology theory; large docs are structure-only |
 | software | 1 | 4.9 | 1254 | 1 | 0 | 0 | top-level software/ file (README); read fully |
 
 ## Zone: root
@@ -685,7 +685,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | Theory/ontology_of_number/independent_verify.py | 483 | 22.7 | 5771 | safe |
 | Theory/ontology_of_number/nav_index.md | 345 | 17.9 | 4113 | safe |
 | Theory/ontology_of_number/opterium_v1.0_spec.txt | 908 | 51.8 | 13092 | structure-only |
-| Theory/ontology_of_number/outside_AI_opinion.md | 104 | 15.4 | 3945 | safe |
+| Theory/ontology_of_number/outside_AI_opinion.md | 1274 | 76.4 | 19592 | structure-only |
 | Theory/ontology_of_number/readme_supplement.md | 269 | 13.1 | 3280 | safe |
 
 ## Zone: software

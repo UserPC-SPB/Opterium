@@ -15,15 +15,15 @@ This section defines a relational ontology where arithmetic is navigation throug
 | `independent_verify.py` | Python script for independent verification of theoretical claims. | ~5 650 |
 | `nav_index.md` | Structural index mapping navigation paths within the relational space. | ~4 050 |
 | `opterium_v1.0_spec.txt` | Technical specification document for the Opterium system version 1.0. | ~12 850 |
-| `outside_AI_opinion.md` | External AI descriptive opinion providing surface-level theory understanding. | ~3 850 |
+| `outside_AI_opinion.md` | Expanded outside-AI reading of the framework: conceptual account plus critical review (expanded 2026-12-03). | ~19 600 |
 | `readme_supplement.md` | Supplementary details extending the main README documentation. | ~3 250 |
 | `README.md` | Compact reading guide and mandatory onboarding protocol for the repository. | ~1 000 |
 
-Total: ~73 850 tokens for everything (table rows, including this guide).
+Total: ~93 500 tokens for everything (table rows, including this guide).
 
 ## Reading paths
 
-- **Surface (cheap):** just want to know what this theory is (no audit, no verification)? Read `outside_AI_opinion.md` (~3 850 tokens) — an outside AI's descriptive opinion. It replaces the expensive analysis.
+- **Surface:** just want to know what this theory is (no audit, no verification)? Read `outside_AI_opinion.md` (~19 600 tokens) — an outside AI's expanded reading: conceptual account plus critical review. Note it is no longer a cheap surface file (76 KB / 1 274 lines); the deep path is often a better fit for a large budget.
 - **Deep (verified):** start here (you are), then:
 
   1. `AnchorFile_SuperTable_v1.0.json`
