@@ -544,7 +544,7 @@ Given a canonical address `(x,y)` (positive, `x ≤ y`):
 For two 8D vectors `u` and `v`:
 dot = sum_{i=1..8} ( u[i] * v[i] )
 
-text
+
 Each term `u[i]*v[i]` is obtained via the table's signed multiplication (Section 4). The eight products are summed sequentially via the table's addition: `(((p1 + p2) + p3) + ... + p8)`. Each addition uses `canon` and `S_path` to obtain the sum magnitude, with sign determined by Section 23.
 
 #### 9.5 Triangle Verification (Concrete Example)

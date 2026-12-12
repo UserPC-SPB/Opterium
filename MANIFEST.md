@@ -11,7 +11,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | software/parsers_for_AI | 200 | 7955.5 | 262916 | 71 | 5 | 124 | parser tool + tests/docs; skip the .exe and fixture data |
 | software/witness_prover | 3 | 1689.6 | 35469 | 1 | 1 | 1 | 3 files; CUBE_V6_REFERENCE.md is structure-only, read by headings |
 | Theory/agent-data-circuit | 159 | 1028.5 | 235015 | 144 | 2 | 13 | theory + agent circuit notes; large docs are structure-only |
-| Theory/ontology_of_number | 20 | 539.4 | 138087 | 16 | 4 | 0 | number-ontology theory; large docs are structure-only |
+| Theory/ontology_of_number | 20 | 539.4 | 138086 | 16 | 4 | 0 | number-ontology theory; large docs are structure-only |
 | software | 1 | 5.6 | 1441 | 1 | 0 | 0 | top-level software/ file (README); read fully |
 
 ## Zone: root
@@ -692,7 +692,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | Theory/ontology_of_number/helpdoc.py | 1477 | 66.0 | 16899 | structure-only |
 | Theory/ontology_of_number/independent_verify.py | 511 | 24.6 | 6287 | safe |
 | Theory/ontology_of_number/nav_index.md | 355 | 20.1 | 5148 | safe |
-| Theory/ontology_of_number/opterium_v1.0_spec.txt | 900 | 54.2 | 13866 | structure-only |
+| Theory/ontology_of_number/opterium_v1.0_spec.txt | 900 | 54.2 | 13865 | structure-only |
 | Theory/ontology_of_number/outside_AI_opinion.md | 1274 | 78.3 | 20040 | structure-only |
 | Theory/ontology_of_number/readme_supplement.md | 285 | 15.1 | 3863 | safe |
 
