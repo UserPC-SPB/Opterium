@@ -576,11 +576,10 @@ pub fn navigation_command(command: &str, args: &[String]) -> i32 {
     use crate::commands::parse;
     use navigation::resolve_root;
     let result = match command {
-        "map" => parse::<MapArgs>(command, args)
-            .map(|a| {
-                let root = resolve_root(a.root.as_deref());
-                navigation::map(&root, a.max_files, a.name.as_deref(), a.json)
-            }),
+        "map" => parse::<MapArgs>(command, args).map(|a| {
+            let root = resolve_root(a.root.as_deref());
+            navigation::map(&root, a.max_files, a.name.as_deref(), a.json)
+        }),
         "symbols" => parse::<SymbolsArgs>(command, args).map(|a| {
             let root = resolve_root(a.root.as_deref());
             navigation::symbols(&root, a.path.as_deref(), a.json)

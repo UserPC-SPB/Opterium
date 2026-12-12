@@ -22,8 +22,14 @@ fn formatter_tools_can_be_left_out() {
     assert_eq!(names, ["catalog", "call_tool"], "{names:?}");
     let err = c.call_raw("formatter_inspect", "{}").to_json();
     assert!(err.contains("unknown tool 'formatter_inspect'"), "{err}");
-    let via = text(&c.call("call_tool", r#"{"tool":"formatter_save_standard","args":{"tool":"add"}}"#));
-    assert!(via.starts_with("unknown tool 'formatter_save_standard'"), "{via}");
+    let via = text(&c.call(
+        "call_tool",
+        r#"{"tool":"formatter_save_standard","args":{"tool":"add"}}"#,
+    ));
+    assert!(
+        via.starts_with("unknown tool 'formatter_save_standard'"),
+        "{via}"
+    );
     // The upstream tools still work through the catalog.
     let sum = text(&c.call("call_tool", r#"{"tool":"add","args":{"a":2,"b":3}}"#));
     assert_eq!(sum, "5");

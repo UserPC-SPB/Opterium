@@ -467,7 +467,9 @@ impl Project {
         };
         let name = match opts.name.as_deref() {
             Some(n) if n.is_empty() || n.contains(['/', '\\']) => {
-                return Err(format!("name '{n}': expected a file name without directories"));
+                return Err(format!(
+                    "name '{n}': expected a file name without directories"
+                ));
             }
             n => n,
         };

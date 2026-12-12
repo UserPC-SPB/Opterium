@@ -340,14 +340,18 @@ fn auto_never_drops_a_repeated_key() {
     distinct(&payload(11), &payload(12));
     // A standard asking for a table cannot show both values either.
     let out = fmt("render: objects_table", &payload(11));
-    assert!(out.starts_with("[fallback:raw] objects_table: an item repeats a key"), "{out}");
+    assert!(
+        out.starts_with("[fallback:raw] objects_table: an item repeats a key"),
+        "{out}"
+    );
 }
 
 #[test]
 fn cursor_named_in_content_is_still_given() {
     // The content mentions both cursors; only the field says which is next.
     for token in ["p1", "p2"] {
-        let data = format!(r#"{{"note":"next_cursor supports p1 and p2","next_cursor":"{token}"}}"#);
+        let data =
+            format!(r#"{{"note":"next_cursor supports p1 and p2","next_cursor":"{token}"}}"#);
         let out = fmt("render: expression\nformat: \"{result.note}\"", &data);
         assert_eq!(
             out,
@@ -356,6 +360,9 @@ fn cursor_named_in_content_is_still_given() {
     }
     // A cursor the format prints itself is not repeated.
     let data = r#"{"note":"x","next_cursor":"p2"}"#;
-    let out = fmt("render: expression\nformat: \"{result.note} next={result.next_cursor}\"", data);
+    let out = fmt(
+        "render: expression\nformat: \"{result.note} next={result.next_cursor}\"",
+        data,
+    );
     assert_eq!(out, "[expression]\nx next=p2");
 }

@@ -756,7 +756,10 @@ impl Gateway {
                                 .with("name", J::str("toolfmt"))
                                 .with("version", J::str(crate::VERSION)),
                         )
-                        .with("instructions", J::str(meta::instructions(self.cfg.formatter_tools))),
+                        .with(
+                            "instructions",
+                            J::str(meta::instructions(self.cfg.formatter_tools)),
+                        ),
                 );
             }
             "ping" | "logging/setLevel" => self.out.respond(&id, J::obj()),

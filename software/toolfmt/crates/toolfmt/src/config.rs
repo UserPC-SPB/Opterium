@@ -157,7 +157,12 @@ impl Config {
         match j.get("formatter_tools") {
             None => {}
             Some(J::Bool(b)) => cfg.formatter_tools = *b,
-            Some(o) => return Err(format!("formatter_tools {}: expected true or false", o.to_json())),
+            Some(o) => {
+                return Err(format!(
+                    "formatter_tools {}: expected true or false",
+                    o.to_json()
+                ));
+            }
         }
         if let Some(n) = j.get("catalog_threshold").and_then(J::as_u64) {
             cfg.catalog_threshold = n as usize;
