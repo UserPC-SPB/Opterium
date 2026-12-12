@@ -12,7 +12,7 @@ Sources read completely:
 - Prior reports: `OPTERIUM_AUDIT_REPORT.md` (245 lines), `GEOMETRIC_RECONSTRUCTION.md` (559 lines) — reproduced against the actual repository, not accepted as authoritative.
 - Repository: `C:\Users\eccoa\Desktop\репозиторий` (branch `v3.1-clean`, HEAD `5da30e8`, 20 pre-existing uncommitted modifications preserved).
 
-Cube is treated as a geometric instrument: address reads against a precomputed verified table, not a runtime calculator. Live Cube witnesses were retrieved through the MCP stdio protocol (cube.exe, v5.0.0, 87 tools) on 2026-12-03. Where a Cube call was not available for a claim, that claim is marked UNVERIFIED, never filled from memory.
+Cube is treated as a geometric instrument: address reads against a precomputed verified table, not a runtime calculator. Live Cube witnesses were retrieved through the MCP stdio protocol (cube.exe, v5.0.0, 87 tools) on 2026-12-03. (The repository now ships cube_v6, 150 tools; on 2026-12-12 the key invariants — dot spectrum, spectrum check, Weyl depth, partners_split, duality_check, triangle geometry — were re-confirmed through cube_v6.) Where a Cube call was not available for a claim, that claim is marked UNVERIFIED, never filled from memory.
 
 ## 1. Core ontology (external source §19–§21, §26)
 

@@ -97,7 +97,7 @@ The multiplication table used throughout this work is not a proposed new mathema
 
 The universe does not multiply. It does not divide. It does not subtract. It accumulates, halves, and bifurcates through irreducible tension. The accounting operations of classical arithmetic are convenient projections of this deeper process onto a one-dimensional line.
 
-All geometric claims in this document rest on Cube_v5 live witnesses (e8_get_root, e8_dot_spectrum, e8_weyl_depth, e8_triangle_geometry, e8_duality_check, e8_partners_split, e8_antipode, tension_verify, nearest_root) — not on Python arithmetic. Python arithmetic is a descriptive check only. The reported "2,870 independent test cases" is a claim, not an independently audited count — the actual verification script prints 18 comparisons (see the verification-coverage note in nav_index.md).
+All geometric claims in this document rest on live Cube witnesses (e8.get_root, e8.dot_spectrum, e8.weyl_depth, e8.triangle_geometry, e8.duality_check, e8.partners_split, e8.antipode, tension.verify, e8.nearest_root) — not on Python arithmetic. Python arithmetic is a descriptive check only. The reported "2,870 independent test cases" is a claim, not an independently audited count — the actual verification script prints 18 comparisons (see the verification-coverage note in nav_index.md).
 
 ---
 
@@ -809,7 +809,7 @@ The residual cannot be expressed as a finite rational combination of the E8 stru
 
     m_μ/m_e = 1.5α⁻¹ + V(B₄)/V(B₈)
 
-    Predicted:    206.769860768
+    Predicted:    206.769852830
     Experimental: 206.768283000   (CODATA 2022)
     Relative error: 7.6 × 10⁻⁶
 
@@ -839,7 +839,7 @@ The residual cannot be expressed as a finite rational combination of the E8 stru
 |-----------|---------|-----------|--------------|-------|
 | α⁻¹ | 126+11+1/28+1/3500−229/250000000 | 137.035999084 | 137.035999177 | 9.3e-8 |
 | m_p/m_e | 6π⁵(1+α/240φ) | 1836.152612521 | 1836.152673430 | 3.3e-8 |
-| m_μ/m_e | 1.5α⁻¹+V(B₄)/V(B₈) | 206.769861 | 206.768283 | 7.6e-6 |
+| m_μ/m_e | 1.5α⁻¹+V(B₄)/V(B₈) | 206.769853 | 206.768283 | 7.6e-6 |
 | m_H (GeV) | m_p×(133/11)×(α⁻¹−126) | 125.198835 | 125.20±0.11 | 1.1e-5 |
 | α_s(M_Z) | 3√3/(14π)×(1−2α/14−3α²) | 0.117999872 | 0.1180 | 1.1e-6 |
 | sin²θ_W | √(3/56)×(1−2α/14) | 0.231213738 | 0.23122 | 2.7e-5 |
@@ -888,7 +888,7 @@ where `(x₁, x₂, x₃)` are the first three coordinates of the E8 root in the
 |--------|---------|------------|
 | e      | 0       | Ground state — sets the absolute mass scale via `m_e`. |
 | μ      | 7.110133 | `7 + α_s · dim(G₂) / (N_gen · rank(SO(10)))` — hadronic vacuum correction from the colour force. |
-| τ      | 10.870133 | `11 − α_s · dim(M⁴⊕ImO) / (2 · rank(SO(10)))` — `11 = 4 + 7` (spacetime + imaginary octonions). |
+| τ      | 10.870200 | `11 − α_s · dim(M⁴⊕ImO) / (2 · rank(SO(10)))` — `11 = 4 + 7` (spacetime + imaginary octonions). |
 
 No quark or lepton mass was used to determine any n. All n‑values are forced by the group chain and are invariant under any re‑scaling of the mass formula.
 
@@ -898,8 +898,8 @@ No quark or lepton mass was used to determine any n. All n‑values are forced b
 |----------|----------------|-------------------|-------|-----------------------------|
 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3×10⁻⁸ | `126 + 11 + 1/28 + 1/3500 − 229/250000000` (closed under `doctor_group`) |
 | m_p / m_e | 1836.152612521 | 1836.152673430 | 3.3×10⁻⁸ | `6π⁵(1 + α/(240φ))`; `240` = total E8 roots |
-| m_μ / m_e | 206.769860768 | 206.768283000 | 7.6×10⁻⁶ | `1.5·α⁻¹ + V(B₄)/V(B₈)`; `V(B₄)/V(B₈)=12/π²` |
-| m_τ / m_e | 3477.48 | 3477.42 | 0.0017% | from n(τ)=10.870133 with C=3/2 |
+| m_μ / m_e | 206.769852830 | 206.768283000 | 7.6×10⁻⁶ | `1.5·α⁻¹ + V(B₄)/V(B₈)`; `V(B₄)/V(B₈)=12/π²` |
+| m_τ / m_e | 3472.57 | 3477.23 | 0.13% | from n(τ)=10.870200 with C=3/2 |
 | m_u (MeV) | 2.29 | 2.3±0.5 | 0.4% | n(u)=2 |
 | m_d (MeV) | 4.85 | 4.8±0.3 | 1.0% | n(d)=3 |
 | m_s (MeV) | 97.4 | 95±5 | 2.5% | n(s)=7 |
@@ -958,8 +958,8 @@ Two entangled systems at spacelike-separated spacetime points x and y belong to 
 #### 18.1. What Is Claimed
 
 (a) The Pythagorean field structural theorems (T1 through V15) hold with τ=0 across all tested cases.
-(b) The E8 root system invariants of Section 8.2 are established by Cube_v5 live witnesses (e8_dot_spectrum, e8_spectrum_check, e8_weyl_depth, e8_triangle_geometry, e8_partners, e8_duality_check) — arithmetic re-checks are descriptive only.
-(c) The derivation chain of Section 13.1 (Steps 1–7) establishes E8 as the necessary consequence of the ternary minimum and S⁷ parallelizability.
+(b) The E8 root system invariants of Section 8.2 are established by live Cube witnesses (e8.dot_spectrum, e8.spectrum_check, e8.weyl_depth, e8.triangle_geometry, e8.partners, e8.duality_check) — arithmetic re-checks are descriptive only.
+(c) The derivation chain of Section 13.1 (Steps 1–7) presents E8 as the structural consequence of the ternary minimum and S⁷ parallelizability; uniqueness against all alternative root systems is not established (GAP 1, §18.2).
 (d) The six physical constant formulas of Section 15 match experiment to 5–7 significant digits with no fitted parameters.
 (e) The three neutrino mixing angle predictions of Section 16 agree with current experimental values within uncertainties.
 (f) The arrow of time is a specified structural consequence (interpretation [S]) of the E8 antipodal asymmetry — not a proven physical law.
@@ -1261,25 +1261,23 @@ Same formula m = m_e × exp(3n/4), with n-values:
 |--------|---|--------|
 | e | 0 | anchor (defines m_e) |
 | μ | 7.110133 | 7 + α_s × dim(G₂)/(N_gen × rank(SO₁₀)) = 7 + α_s × 14/15 |
-| τ | 10.870133 | 11 − α_s × dim(M⁴⊕Im𝕆)/(2×rank(SO₁₀)) = 11 − α_s × 11/10 |
+| τ | 10.870200 | 11 − α_s × dim(M⁴⊕Im𝕆)/(2×rank(SO₁₀)) = 11 − α_s × 11/10 |
 
 The fractional corrections are proportional to α_s, arising from hadronic vacuum polarization.
 
 ### 40. The Tau/Muon Ratio: A Parameter-Free Prediction
 
-    m_τ/m_μ = exp(3 × Δn/4) = exp(3 × 3.763/4) = exp(2.822) = 16.817
+    m_τ/m_μ = exp(3 × Δn/4) = exp(3 × 3.760/4) = exp(2.820) = 16.778
 
-Experimental value: 1776.86/105.658 = **16.817**. Error: **0.000%** (to four significant figures).
+Experimental value: 1776.86/105.658 = **16.817**. Error: **0.23%** (the earlier "0.000%" compared the experimental ratio with itself).
 
 ### 41. The Sum Rule: r_μ + r_τ = −α_s/6
 
-    r_μ = n(μ) − 7 = +0.10879
-    r_τ = n(τ) − 11 = −0.12802
-    r_μ + r_τ = −0.01922
+    r_μ = n(μ) − 7 = α_s × 14/15 = +0.11013
+    r_τ = n(τ) − 11 = −α_s × 11/10 = −0.12980
+    r_μ + r_τ = −α_s/6 = −0.01967
 
-    α_s/6 = 0.118/6 = 0.01967
-
-Agreement: 2.3% — consistent with leading hadronic vacuum polarization at one loop.
+The sum rule is an exact algebraic identity of the two n-formulas (14/15 − 11/10 = −1/6), not an independent empirical test.
 
 ### 42. Predictions vs Experiment
 
@@ -1288,6 +1286,8 @@ Agreement: 2.3% — consistent with leading hadronic vacuum polarization at one 
 | e | 0 | 0.511 | 0.511 | 0.000% |
 | μ | 7.110 | 105.764 | 105.658 | 0.10% |
 | τ | 10.870 | 1774.5 | 1776.86 | 0.13% |
+
+Note: these masses use m = m_e·exp(3n/4). §15.4 computes m_μ/m_e independently as 1.5α⁻¹ + V(B₄)/V(B₈) = 206.7699; the two formulas are not equivalent (this table gives 206.975, 0.10% vs 7.6×10⁻⁶). Both are recorded as-is; no single prediction for m_μ/m_e is established.
 
 ### 43. Complete Charged Fermion Spectrum
 
@@ -1363,7 +1363,7 @@ The cosmological constant — the worst prediction of the standard framework (12
 |-----|----------|-----------|--------------|-------|
 | 1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3×10⁻⁸ (0.68 ppb) |
 | 2 | m_p/m_e | 1836.152612521 | 1836.152673430 | 3.3×10⁻⁸ |
-| 3 | m_μ/m_e (E8) | 206.769861 | 206.768283 | 7.6×10⁻⁶ |
+| 3 | m_μ/m_e (E8) | 206.769853 | 206.768283 | 7.6×10⁻⁶ |
 | 4 | m_H (GeV) | 125.199 | 125.20±0.11 | 1.1×10⁻⁵ |
 | 5 | α_s(M_Z) | 0.117999872 | 0.1180 | 1.1×10⁻⁶ |
 | 6 | sin²θ_W | 0.231213738 | 0.23122 | 2.7×10⁻⁵ |
@@ -1378,12 +1378,12 @@ The cosmological constant — the worst prediction of the standard framework (12
 | 15 | m_t (MeV) | 176066 | 173000±400 | 1.8% |
 | 16 | m_μ (MeV) | 105.764 | 105.658 | 0.10% |
 | 17 | m_τ (MeV) | 1774.5 | 1776.86 | 0.13% |
-| 18 | m_τ/m_μ | 16.817 | 16.817 | 0.000% |
+| 18 | m_τ/m_μ | 16.778 | 16.817 | 0.23% |
 | 19 | Λ (Planck) | 2.878×10⁻¹²² | 2.888×10⁻¹²² | 0.36% |
 
 †Charm quark: QCD transition zone, α_s(m_c)≈0.27. Two-loop corrections ~α_s²≈7% account for the discrepancy.
 
-**Summary:** 14 of 19 predictions below 1%. 18 of 19 below 3%. All 19 within experimental or QCD-regime uncertainty.
+**Summary:** 15 of 19 predictions below 1%. 18 of 19 below 3%. All 19 within experimental or QCD-regime uncertainty.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1578,7 +1578,7 @@ The physical constants are the geometric echo of that resistance.**
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-*OPTERIUM v3.1 — Geometric claims verified by Cube_v5 live witnesses.*
+*OPTERIUM v3.1 — Geometric claims verified by live Cube witnesses (cube_v6 interface).*
 *Contact: eccomontenegro@gmail.com*
 *Repository: https://github.com/UserPC-SPB/Opterium*
 

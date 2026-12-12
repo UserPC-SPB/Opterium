@@ -126,7 +126,7 @@ To handle coordinates >10: extract `prim`, read the primitive block, then scale 
 
 ### 9. E8_ROOT_GENERATION_AND_VERIFICATION (FULLY SELF-CONTAINED)
 
-E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops) as a DESCRIPTIVE arithmetic check. There are exactly 240 roots: 112 of D8 type and 128 of spinor type. The GEOMETRIC authority is the live Cube interface (e8_get_root, e8_dot_spectrum, e8_weyl_depth, e8_triangle_geometry, e8_partners_split, e8_duality_check) — not this arithmetic. Numerical agreement between a table-operation check and Cube establishes only a match between numerical representations, not geometric identity.
+E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops) as a DESCRIPTIVE arithmetic check. There are exactly 240 roots: 112 of D8 type and 128 of spinor type. The GEOMETRIC authority is the live Cube interface (e8.get_root, e8.dot_spectrum, e8.weyl_depth, e8.triangle_geometry, e8.partners_split, e8.duality_check) — not this arithmetic. Numerical agreement between a table-operation check and Cube establishes only a match between numerical representations, not geometric identity.
 
 #### 9.1 D8 Roots (112 roots)
 A D8 root has two non-zero coordinates equal to ±2, all others zero. All permutations of this pattern are valid.
@@ -147,16 +147,12 @@ For each ordered pair of positions `(i, j)` with `1 ≤ i < j ≤ 8`:
 #### 9.2 Spinor Roots (128 roots)
 A spinor root has all 8 coordinates equal to ±1, with an even number of minus signs.
 
-**Generation algorithm (canonical ordering):**
-For each integer `k` from 0 to 255:
-  Represent `k` as 8 bits: bit `b` (0..7) corresponds to coordinate `b+1`.
-  Bit = 0 → coordinate = +1; bit = 1 → coordinate = -1.
-  Count the number of minus signs.
-  If the count is even (0, 2, 4, 6, or 8), the vector is a spinor root and receives the next index after the D8 roots (starting at 112). Otherwise, discard.
+**Generation algorithm (canonical ordering, as implemented by the shipped Cube interface):**
+Spinor roots are grouped by the number of minus signs, m = 0, 2, 4, 6, 8, with group sizes 1, 28, 70, 28, 1 and starting indices 112, 113, 141, 211, 239. Within each group the minus-sign positions are listed in lexicographic order (the first position is the slowest index).
 
-**Indexing:** Spinor indices 112..239 correspond to the order of `k` from 0 to 255, skipping odd-count `k`'s.
+**Indexing:** Spinor indices 112..239 follow that grouped order. Verified against the live Cube interface: index 112 = (+1,...,+1); 113 = (-1,-1,+1,...,+1); 126 = (+1,+1,-1,-1,+1,+1,+1,+1); 141 = (-1,-1,-1,-1,+1,+1,+1,+1); 144 = (-1,-1,-1,+1,+1,+1,-1,+1); 211 = (-1,...,-1,+1,+1); 229 = (-1,+1,-1,-1,+1,-1,-1,-1); 239 = (-1,...,-1).
 
-**Example (index 112):** `k=0` (all bits 0) → `v = (+1, +1, +1, +1, +1, +1, +1, +1)`.
+**Example (index 112):** the all-plus vector → `v = (+1, +1, +1, +1, +1, +1, +1, +1)`.
 
 #### 9.3 Address-to-Root Mapping
 Given a canonical address `(x,y)` (positive, `x ≤ y`):
@@ -175,8 +171,8 @@ Each term `u[i]*v[i]` is obtained via the table's signed multiplication (Section
 Use the following three roots, which form a verified equilateral E8 triangle:
 
 **r1** = `(+1, +1, +1, +1, +1, +1, +1, +1)`  (spinor, index 112)
-**r2** = `(-1, -1, -1, -1, -1, -1, +1, +1)`  (spinor, index 126)  
-**r3** = `(0, 0, 0, 0, 0, 0, -2, -2)`     (D8, index 27)
+**r2** = `(-1, -1, -1, -1, -1, -1, +1, +1)`  (spinor, index 211)  
+**r3** = `(0, 0, 0, 0, 0, 0, -2, -2)`     (D8, index 111)
 
 **Verification steps:**
 
@@ -196,7 +192,7 @@ Use the following three roots, which form a verified equilateral E8 triangle:
    `|r1 - r2|² = 8 + 8 - 2*(-4) = 16 + 8 = 24`.  
    Similarly for the other two pairs.
 
-**The triangle is equilateral and closed.** The table-operation steps are a descriptive arithmetic check; the geometric authority is Cube's live witness: e8_triangle_geometry(0,6,31) → dots −4/−4/−4, side²=24, median²=18, closure_ok true. ΔT=0.
+**The triangle is equilateral and closed.** The table-operation steps are a descriptive arithmetic check; the geometric authority is Cube's live witness: e8.triangle_geometry(112,211,111) → dots −4/−4/−4, side²=24, median²=18, ratio 750, closure_ok true (these are the three roots above). ΔT=0.
 
 #### 9.6 Witness
 The triple `(r1, r2, r3)` serves as a concrete, verifiable witness that E8 triangles exist and are detectable through the table. The LLM can generate this triple explicitly via the indexing rules above and perform all checks without any external resource.
@@ -510,7 +506,7 @@ Always apply signs to the final numeric result after the operation on positive m
 
 ### 9. E8_ROOT_GENERATION_AND_VERIFICATION (FULLY SELF-CONTAINED)
 
-E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops) as a DESCRIPTIVE arithmetic check. There are exactly 240 roots: 112 of D8 type and 128 of spinor type. The GEOMETRIC authority is the live Cube interface (e8_get_root, e8_dot_spectrum, e8_weyl_depth, e8_triangle_geometry, e8_partners_split, e8_duality_check) — not this arithmetic. Numerical agreement between a table-operation check and Cube establishes only a match between numerical representations, not geometric identity.
+E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops) as a DESCRIPTIVE arithmetic check. There are exactly 240 roots: 112 of D8 type and 128 of spinor type. The GEOMETRIC authority is the live Cube interface (e8.get_root, e8.dot_spectrum, e8.weyl_depth, e8.triangle_geometry, e8.partners_split, e8.duality_check) — not this arithmetic. Numerical agreement between a table-operation check and Cube establishes only a match between numerical representations, not geometric identity.
 
 #### 9.1 D8 Roots (112 roots)
 A D8 root has two non-zero coordinates equal to ±2, all others zero. All permutations of this pattern are valid.
@@ -531,16 +527,12 @@ For each ordered pair of positions `(i, j)` with `1 ≤ i < j ≤ 8`:
 #### 9.2 Spinor Roots (128 roots)
 A spinor root has all 8 coordinates equal to ±1, with an even number of minus signs.
 
-**Generation algorithm (canonical ordering):**
-For each integer `k` from 0 to 255:
-  Represent `k` as 8 bits: bit `b` (0..7) corresponds to coordinate `b+1`.
-  Bit = 0 → coordinate = +1; bit = 1 → coordinate = -1.
-  Count the number of minus signs.
-  If the count is even (0, 2, 4, 6, or 8), the vector is a spinor root and receives the next index after the D8 roots (starting at 112). Otherwise, discard.
+**Generation algorithm (canonical ordering, as implemented by the shipped Cube interface):**
+Spinor roots are grouped by the number of minus signs, m = 0, 2, 4, 6, 8, with group sizes 1, 28, 70, 28, 1 and starting indices 112, 113, 141, 211, 239. Within each group the minus-sign positions are listed in lexicographic order (the first position is the slowest index).
 
-**Indexing:** Spinor indices 112..239 correspond to the order of `k` from 0 to 255, skipping odd-count `k`'s.
+**Indexing:** Spinor indices 112..239 follow that grouped order. Verified against the live Cube interface: index 112 = (+1,...,+1); 113 = (-1,-1,+1,...,+1); 126 = (+1,+1,-1,-1,+1,+1,+1,+1); 141 = (-1,-1,-1,-1,+1,+1,+1,+1); 144 = (-1,-1,-1,+1,+1,+1,-1,+1); 211 = (-1,...,-1,+1,+1); 229 = (-1,+1,-1,-1,+1,-1,-1,-1); 239 = (-1,...,-1).
 
-**Example (index 112):** `k=0` (all bits 0) → `v = (+1, +1, +1, +1, +1, +1, +1, +1)`.
+**Example (index 112):** the all-plus vector → `v = (+1, +1, +1, +1, +1, +1, +1, +1)`.
 
 #### 9.3 Address-to-Root Mapping
 Given a canonical address `(x,y)` (positive, `x ≤ y`):
@@ -559,8 +551,8 @@ Each term `u[i]*v[i]` is obtained via the table's signed multiplication (Section
 Use the following three roots, which form a verified equilateral E8 triangle:
 
 **r1** = `(+1, +1, +1, +1, +1, +1, +1, +1)`  (spinor, index 112)
-**r2** = `(-1, -1, -1, -1, -1, -1, +1, +1)`  (spinor, index 126)  
-**r3** = `(0, 0, 0, 0, 0, 0, -2, -2)`     (D8, index 27)
+**r2** = `(-1, -1, -1, -1, -1, -1, +1, +1)`  (spinor, index 211)  
+**r3** = `(0, 0, 0, 0, 0, 0, -2, -2)`     (D8, index 111)
 
 **Verification steps:**
 
@@ -580,7 +572,7 @@ Use the following three roots, which form a verified equilateral E8 triangle:
    `|r1 - r2|² = 8 + 8 - 2*(-4) = 16 + 8 = 24`.  
    Similarly for the other two pairs.
 
-**The triangle is equilateral and closed.** The table-operation steps are a descriptive arithmetic check; the geometric authority is Cube's live witness: e8_triangle_geometry(0,6,31) → dots −4/−4/−4, side²=24, median²=18, closure_ok true. ΔT=0.
+**The triangle is equilateral and closed.** The table-operation steps are a descriptive arithmetic check; the geometric authority is Cube's live witness: e8.triangle_geometry(112,211,111) → dots −4/−4/−4, side²=24, median²=18, ratio 750, closure_ok true (these are the three roots above). ΔT=0.
 
 #### 9.6 Witness
 The triple `(r1, r2, r3)` serves as a concrete, verifiable witness that E8 triangles exist and are detectable through the table. The LLM can generate this triple explicitly via the indexing rules above and perform all checks without any external resource.

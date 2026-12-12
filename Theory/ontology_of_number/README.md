@@ -8,18 +8,18 @@ This section defines a relational ontology where arithmetic is navigation throug
 |---|---|---|
 | `APPENDIX_MATH.md` | Mathematical appendix supporting derivations and formal proofs. | ~400 |
 | `AnchorFile_SuperTable_v1.0.json` | Multiplication table structure serving as the navigational language base. | ~2 600 |
-| `Borisov_K_theory.md` | Core theoretical framework detailing the K-theory derivation process. | ~28 900 |
+| `Borisov_K_theory.md` | Core theoretical framework detailing the K-theory derivation process. | ~29 100 |
 | `CRITIQUE.md` | Critical analysis addressing potential objections to the theory. | ~1 100 |
 | `New_Peano.md` | Reformulation of Peano axioms within this relational ontology. | ~7 400 |
 | `helpdoc.py` | Helper documentation script providing additional context and explanations. | ~16 900 |
 | `independent_verify.py` | Python script for independent verification of theoretical claims. | ~6 300 |
 | `nav_index.md` | Structural index mapping navigation paths within the relational space. | ~5 100 |
-| `opterium_v1.0_spec.txt` | Technical specification document for the Opterium system version 1.0. | ~13 800 |
+| `opterium_v1.0_spec.txt` | Technical specification document for the Opterium system version 1.0. | ~13 900 |
 | `outside_AI_opinion.md` | Expanded outside-AI reading of the framework: conceptual account plus critical review (expanded 2026-12-03). | ~20 000 |
 | `readme_supplement.md` | Supplementary details extending the main README documentation. | ~3 900 |
 | `README.md` | Compact reading guide and mandatory onboarding protocol for the repository. | ~1 300 |
 
-Total: ~107 700 tokens for everything (table rows, including this guide).
+Total: ~108 000 tokens for everything (table rows, including this guide).
 
 ## Reading paths
 

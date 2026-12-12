@@ -224,12 +224,12 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
   Claim:    n(μ)=7+α_s×14/15, n(τ)=11−α_s×11/10
             Sum rule: r_μ+r_τ = −α_s/6
   Depends:  L5-2, L3-4 (11), L3-1 (14), L4-4 (α_s)
-  Witness:  r_μ = +0.10879, r_τ = −0.12802
-            r_μ+r_τ = −0.01922 ≈ −0.118/6 = −0.01967 (2.3% agreement)
-            m_τ/m_μ = exp(3×Δn/4) = exp(3×3.763/4) = 16.817
-            Experimental: 1776.86/105.658 = 16.817 ✓ (0.000% error)
+  Witness:  r_μ = +0.11013, r_τ = −0.12980
+            r_μ+r_τ = −0.01967 = −α_s/6 exactly (algebraic identity of the two formulas, not an independent test)
+            m_τ/m_μ = exp(3×Δn/4) = exp(3×3.760/4) = 16.778
+            Experimental: 1776.86/105.658 = 16.817 (0.23% error)
   Table:    Ratio 14/15: by_P[14]=["2:7"], by_P[15]=["3:5"] → 14:15
-  Closure:  τ/μ ratio exact to 4 significant figures. ΔT=0
+  Closure:  τ/μ ratio agrees to 0.23% (not exact). ΔT≈0
   Section:  Part XI, §39–41
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -308,7 +308,7 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
 ### Step 3: Minimum viable audit (10 minutes)
 Verify these 5 in order — if all pass, the framework is geometrically consistent:
   L0-2 (Pythagorean identity) → L2-1 (240 roots) → L3-3 (137=133+3+1)
-  → L4-1 (α⁻¹ formula) → L5-3 (τ/μ ratio = 16.817 exact)
+  → L4-1 (α⁻¹ formula) → L5-3 (τ/μ ratio 16.778 vs 16.817, 0.23%)
 
 ### Step 4: What ΔT=0 means operationally
 - Arithmetic: endpoint exists in S_path or D_path
@@ -329,7 +329,7 @@ Every number in this index has a table witness. Use it.
 |---|-----|----------|-----------|--------------|-------|-------|
 | 1 | L4-1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3e-8 (0.68 ppb) | 4 |
 | 2 | L4-2 | m_p/m_e | 1836.152612521 | 1836.152673430 | 3.3e-8 | 4 |
-| 3 | L4-2 | m_μ/m_e (E8) | 206.769861 | 206.768283 | 7.6e-6 | 4 |
+| 3 | L4-2 | m_μ/m_e (E8) | 206.769853 | 206.768283 | 7.6e-6 | 4 |
 | 4 | L4-3 | m_H (GeV) | 125.199 | 125.20±0.11 | 1.1e-5 | 4 |
 | 5 | L4-4 | α_s(M_Z) | 0.117999872 | 0.1180 | 1.1e-6 | 4 |
 | 6 | L4-4 | sin²θ_W | 0.231213738 | 0.23122 | 2.7e-5 | 4 |
@@ -344,7 +344,7 @@ Every number in this index has a table witness. Use it.
 | 15 | L5-2 | m_t (MeV) | 176066 | 173000±400 | 1.8% | 5 |
 | 16 | L5-3 | m_μ (MeV) | 105.764 | 105.658 | 0.10% | 5 |
 | 17 | L5-3 | m_τ (MeV) | 1774.5 | 1776.86 | 0.13% | 5 |
-| 18 | L5-3 | m_τ/m_μ | 16.817 | 16.817 | 0.000% | 5 |
+| 18 | L5-3 | m_τ/m_μ | 16.778 | 16.817 | 0.23% | 5 |
 | 19 | L6-1 | Λ (Planck) | 2.878e-122 | 2.888e-122 | 0.36% | 6 |
 
 † QCD non-perturbative transition at α_s(m_c)≈0.27. Two-loop corrections ~7%.

@@ -75,7 +75,7 @@ Theory/ontology_of_number/      — the Opterium theory (11 files + AnchorFile +
 Theory/ontology_of_number/audit/ — audit reports (this pass + previous passes)
 Theory/agent-data-circuit/      — ADC protocol proposal (snapshot, local fixes)
 software/parsers_for_AI/        — any_txt_parser.exe (CLI + MCP)
-software/witness_prover/        — cube.exe v5 (87 MCP tools) + CUBE_REFERENCE.md
+software/witness_prover/        — cube_v6.exe (150 MCP tools) + CUBE_V6_REFERENCE.md
 software/toolfmt/               — toolfmt MCP gateway (v3.1.3)
 ```
 

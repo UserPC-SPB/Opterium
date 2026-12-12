@@ -161,7 +161,7 @@ Usage:
 #
 #   tau    = 11 - alpha_s * dim(M^4 + Im O) / (2 * rank(SO(10)))
 #          = 11 - 0.118 * 11 / 10
-#          = 10.870133
+#          = 10.870200
 #            The tau sits at the 11 level (spacetime + octonions) minus
 #            a symmetric hadronic correction.  11 = 4 + 7 appears across
 #            three structural routes (Higgs, theta_23, tau mass) —
@@ -180,7 +180,7 @@ Usage:
 #   t        |  17     | s + 2*rank(SO(10))           | dim(G2) + N_gen
 #   e        |   0     | ground state                 | fermion_n=0 on S^7
 #   mu       |7.110133 | 7 + alpha_s * 14/15          | group ratio 14/15
-#   tau      |10.870133| 11 - alpha_s * 11/10         | group ratio 11/10
+#   tau      |10.870200| 11 - alpha_s * 11/10         | group ratio 11/10
 #
 # =====================================================================
 # WHY THESE n-VALUES ARE NOT FITTED
@@ -388,7 +388,7 @@ N_QUARKS = {
 N_LEPTONS = {
     'e': 0,
     'mu': 7.110133,      # 7 + alpha_s * 14/15   (hadronic vacuum)
-    'tau': 10.870133      # 11 - alpha_s * 11/10 (hadronic vacuum)
+    'tau': 10.870200      # 11 - alpha_s * 11/10 (hadronic vacuum)
 }
 
 # Cosmological constant (in Planck units)

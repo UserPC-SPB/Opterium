@@ -1,4 +1,4 @@
-"""independent_verify.py — CAUSAL PROOF: Cube to E8 to Physics
+"""helpdoc.py — helper documentation: reference tables and Doctor channels (Cube-first)
 
 This file proves that 19 physical constants are FORCED by a single
 geometric symmetry chain, not fitted:
@@ -12,8 +12,8 @@ from the E8 root system, not a fitting parameter.
 METHOD NOTE (2026-12-03, Cube-first correction): E8 roots are GENERATED
 from their defining rules as a DESCRIPTIVE arithmetic check. The
 geometric authority for the E8 claims is the live Cube interface
-(e8_get_root, e8_dot_spectrum, e8_spectrum_check, e8_weyl_depth,
-e8_triangle_geometry, e8_partners_split, e8_duality_check, tension_verify),
+(e8.get_root, e8.dot_spectrum, e8.spectrum_check, e8.weyl_depth,
+e8.triangle_geometry, e8.partners_split, e8.duality_check, tension.verify),
 not this script's arithmetic. A numerical match between this script and
 Cube establishes only a match between numerical representations — it does
 NOT establish geometric identity. Cube's witnesses are primary.
@@ -1069,7 +1069,7 @@ def compute_mm_me() -> Dict:
     Formula: 1.5*alpha^-1 + V(B4)/V(B8)
     V(B4)/V(B8) = (pi^2/2)/(pi^4/24) = 12/pi^2
     
-    Predicted: 206.769860768  CODATA 2022: 206.768283000  Error: 7.6e-6
+    Predicted: 206.769852830  CODATA 2022: 206.768283000  Error: 7.6e-6
     """
     val = 1.5 * EXACT_ALPHA_INV + V_B4 / V_B8
     w = int(round(val * 1e9))
