@@ -1,10 +1,24 @@
 {
   "generated": "2026-12-12",
   "branch": "v3.1-clean",
+  "token_estimate": {
+    "method": "bytes // 4",
+    "kind": "average, not a bound",
+    "measured_cl100k_base": {
+      "text_files": 650,
+      "actual": 1537155,
+      "estimated": 1448515,
+      "files_over_1_5x": 78,
+      "files_over_2x": 5,
+      "theory_zone_actual": 153361,
+      "theory_zone_estimated": 138170
+    },
+    "hard_cap": "bytes (a byte-level tokenizer emits at most one token per byte)"
+  },
   "totals": {
     "files": 653,
-    "bytes": 18448560,
-    "approx_tokens": 1025902
+    "bytes": 18448898,
+    "approx_tokens": 1025986
   },
   "zones": [
     {
@@ -64,8 +78,8 @@
     {
       "name": "Theory/ontology_of_number",
       "files": 20,
-      "bytes": 552380,
-      "approx_tokens": 138086,
+      "bytes": 552718,
+      "approx_tokens": 138170,
       "mode_totals": {
         "safe": 16,
         "structure_only": 4
@@ -1435,9 +1449,9 @@
     {
       "path": "Theory/ontology_of_number/README.md",
       "zone": "Theory/ontology_of_number",
-      "lines": 79,
-      "bytes": 5293,
-      "approx_tokens": 1323,
+      "lines": 81,
+      "bytes": 5631,
+      "approx_tokens": 1407,
       "mode": "safe"
     },
     {

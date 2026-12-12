@@ -21,6 +21,8 @@ This section defines a relational ontology where arithmetic is navigation throug
 
 Total: ~108 000 tokens for everything (table rows, including this guide).
 
+`~tokens` is `bytes // 4`, an average: measured with cl100k_base these 12 files are ≈118 400 tokens (1.10x; `AnchorFile_SuperTable_v1.0.json` 2.1x, `nav_index.md` 1.5x, `helpdoc.py` 1.2x). A byte-level tokenizer emits at most one token per byte, so the exact byte sizes in `MANIFEST.json` are the hard bound when allocating context.
+
 ## Reading paths
 
 - **Surface:** just want to know what this theory is (no audit, no verification)? Read `outside_AI_opinion.md` (~20 000 tokens) — an outside AI's expanded reading: conceptual account plus critical review. Note it is no longer a cheap surface file (78 KB / 1 274 lines); the deep path is often a better fit for a large budget.
