@@ -9,7 +9,7 @@ Opterium is a repository with two halves: a **number ontology and theory** equip
 | `Theory/ontology_of_number/` | The number ontology: theory, reading guide, claims index | [`README.md`](Theory/ontology_of_number/README.md) — compact reading guide (start here) |
 | `Theory/agent-data-circuit/` | Agent Data Circuit (ADC): publisher-side protocol proposal — manifest, schemas, reference server, MCP bridge | [`AI-ENTRY.md`](Theory/agent-data-circuit/AI-ENTRY.md) — cold entry; [`README.md`](Theory/agent-data-circuit/README.md) |
 | `software/parsers_for_AI/` | Unified parser `any_txt_parser.exe` (CLI + MCP server) | [`README.md`](software/parsers_for_AI/README.md) — usage; [`software/README.md`](software/README.md) |
-| `software/witness_prover/` | Self-contained cube_v5 exact-math engine (cube.exe, 87 MCP tools, local stdio) | [`README.md`](software/witness_prover/README.md) — product overview; [`CUBE_REFERENCE.md`](software/witness_prover/CUBE_REFERENCE.md) — full reference (structure-only); [`software/README.md`](software/README.md) |
+| `software/witness_prover/` | Self-contained cube_v6 exact-math engine (`cube_v6.exe`, 150 MCP tools, local stdio) | [`README.md`](software/witness_prover/README.md) — product overview; [`CUBE_V6_REFERENCE.md`](software/witness_prover/CUBE_V6_REFERENCE.md) — full reference (structure-only); [`software/README.md`](software/README.md) |
 | `software/toolfmt/` | MCP gateway that formats tool outputs and fronts all of an agent's MCP servers (`toolfmt` v3.1.3; Windows x64 binary + Linux x86_64 build — [release asset](https://github.com/UserPC-SPB/Opterium/releases/download/v3.1.3/toolfmt-3.1.3-linux-x86_64.tar.gz)) | [`crates/toolfmt/README.md`](software/toolfmt/crates/toolfmt/README.md) — gateway usage; [`crates/toolfmt/SPEC.md`](software/toolfmt/crates/toolfmt/SPEC.md) — authoritative spec; [`README.md`](software/toolfmt/README.md) — bundled parser docs; [`software/README.md`](software/README.md) |
 | `ADAPTIVE_METHOD.md` | Adaptive method architecture: how the agent builds task-specific methods from the available capabilities (toolfmt gateway + any_txt_parser) | — |
 | `MANIFEST.md` / `MANIFEST.json` | Cost map for visiting agents: every file's lines/bytes/~tokens and reading mode (safe / structure-only / skip) — consult BEFORE reading anything | [`MANIFEST.md`](MANIFEST.md) (machine-readable: `MANIFEST.json`) |
@@ -28,7 +28,7 @@ Convention: **every section folder has its own README with a `For AI agents` sec
 
 ## Verification
 
-Internally audited 2026-10-21: structure, links, token budgets, artifact/reference claims, and AI metadata checked; all findings fixed. `software/toolfmt/` was added 2026-11-05 (v3.1.2 at the time; the gateway is now v3.1.3) and follows the same conventions.
+Internally audited 2026-10-21 (structure, links, token budgets, artifact/reference claims, AI metadata — all findings fixed) and 2026-12-03 (geometric audit: retired claims removed, independence overstatements corrected, CHSH/S=16 status corrected, residual δ stated consistently, 4/π lens fixed, audit reports in `Theory/ontology_of_number/audit/`). `software/toolfmt/` was added 2026-11-05 (v3.1.2 at the time; the gateway is now v3.1.3) and follows the same conventions. On 2026-12-12 `software/witness_prover/` was replaced: cube_v5 (`cube.exe`, 87 MCP tools) -> cube_v6 (`cube_v6.exe`, 150 MCP tools, stateless: no runtime table).
 
 ## For AI agents
 
@@ -36,37 +36,49 @@ Internally audited 2026-10-21: structure, links, token budgets, artifact/referen
 
 | path | lines | ~tokens |
 |---|---|---|
-| `ADAPTIVE_METHOD.md` | 273 | ~3 200 |
-| `Theory/agent-data-circuit/AI-ENTRY.md` | 254 | ~2 600 |
-| `Theory/agent-data-circuit/README.md` | 288 | ~3 250 |
-| `Theory/agent-data-circuit/SPEC.md` | 1182 | ~12 500 |
-| `Theory/ontology_of_number/APPENDIX_MATH.md` | 30 | ~350 |
-| `Theory/ontology_of_number/AnchorFile_SuperTable_v1.0.json` | 98 | ~2 600 |
-| `Theory/ontology_of_number/Borisov_K_theory.md` | 1777 | ~22 550 |
-| `Theory/ontology_of_number/CRITIQUE.md` | 42 | ~900 |
-| `Theory/ontology_of_number/New_Peano.md` | 313 | ~2 600 |
-| `Theory/ontology_of_number/README.md` | 75 | ~1 000 |
-| `Theory/ontology_of_number/helpdoc.py` | 1419 | ~14 200 |
-| `Theory/ontology_of_number/independent_verify.py` | 483 | ~5 650 |
-| `Theory/ontology_of_number/nav_index.md` | 345 | ~4 050 |
-| `Theory/ontology_of_number/opterium_v1.0_spec.txt` | 908 | ~12 850 |
-| `Theory/ontology_of_number/outside_AI_opinion.md` | 1274 | ~19 600 |
-| `Theory/ontology_of_number/readme_supplement.md` | 269 | ~3 250 |
-| `software/README.md` | 80 | ~700 |
-| `software/parsers_for_AI/README.md` | 143 | ~2 050 |
-| `software/toolfmt/README.md` | 163 | ~1 600 |
-| `software/toolfmt/crates/toolfmt/README.md` | 153 | ~1 800 |
-| `software/toolfmt/crates/toolfmt/SPEC.md` | 711 | ~8 400 |
-| `software/witness_prover/README.md` | 125 | ~1 450 |
-| `software/witness_prover/cube.exe` | — | — |
-| `software/witness_prover/CUBE_REFERENCE.md` | 3151 | ~37 800 |
+| `ADAPTIVE_METHOD.md` | 273 | ~4 300 |
+| `Theory/agent-data-circuit/AI-ENTRY.md` | 254 | ~2 700 |
+| `Theory/agent-data-circuit/README.md` | 288 | ~3 400 |
+| `Theory/agent-data-circuit/SPEC.md` | 1182 | ~12 900 |
+| `Theory/ontology_of_number/APPENDIX_MATH.md` | 30 | ~400 |
+| `Theory/ontology_of_number/AnchorFile_SuperTable_v1.0.json` | 98 | ~2 600 |
+| `Theory/ontology_of_number/Borisov_K_theory.md` | 1841 | ~29 000 |
+| `Theory/ontology_of_number/CRITIQUE.md` | 42 | ~1 100 |
+| `Theory/ontology_of_number/New_Peano.md` | 361 | ~7 400 |
+| `Theory/ontology_of_number/README.md` | 79 | ~1 300 |
+| `Theory/ontology_of_number/helpdoc.py` | 1477 | ~16 900 |
+| `Theory/ontology_of_number/independent_verify.py` | 511 | ~6 300 |
+| `Theory/ontology_of_number/nav_index.md` | 355 | ~5 100 |
+| `Theory/ontology_of_number/opterium_v1.0_spec.txt` | 908 | ~13 800 |
+| `Theory/ontology_of_number/outside_AI_opinion.md` | 1274 | ~20 000 |
+| `Theory/ontology_of_number/readme_supplement.md` | 285 | ~3 900 |
+| `software/README.md` | 83 | ~1 400 |
+| `software/parsers_for_AI/README.md` | 143 | ~2 100 |
+| `software/toolfmt/README.md` | 165 | ~2 400 |
+| `software/toolfmt/crates/toolfmt/README.md` | 153 | ~1 700 |
+| `software/toolfmt/crates/toolfmt/SPEC.md` | 711 | ~8 800 |
+| `software/witness_prover/README.md` | 423 | ~6 100 |
+| `software/witness_prover/cube_v6.exe` | — | — |
+| `software/witness_prover/CUBE_V6_REFERENCE.md` | 2529 | ~29 300 |
 
-Parser reference docs are budgeted in `software/README.md` (`HELP.md` ~5 050, `FULL_GUIDE.md` ~7 950). The parser binary (6.4 MB) and `software/witness_prover/cube.exe` (6.6 MB) are not text reading targets and are excluded from the token budget.
+Parser reference docs are budgeted in `software/README.md` (`HELP.md` ~5 050, `FULL_GUIDE.md` ~7 950). The parser binary (6.4 MB) and `software/witness_prover/cube_v6.exe` (1.6 MB) are not text reading targets and are excluded from the token budget.
 
 ### Entry points
 
 - Theory: `Theory/ontology_of_number/README.md` → surface (`outside_AI_opinion.md`) or deep path → `nav_index.md` → docs.
 - Tools: `software/README.md` → parser, witness, or toolfmt gateway README (`software/toolfmt/crates/toolfmt/README.md`).
+
+### Task routing (mandatory)
+
+| User request | Default source | Escalation |
+|---|---|---|
+| “What is Opterium?” / general theory overview | Read **all** of `Theory/ontology_of_number/outside_AI_opinion.md` | Open deeper sources only for a specific unresolved detail |
+| Explain a named concept/formula | `nav_index.md` + targeted source section | Inspect implementation/tests if implementation is part of the question |
+| Verify a mathematical claim | Full dependency chain + definitions/proofs | Independent calculations or formal verification |
+| Check what Cube/MCP actually does | Discover the live MCP tool, read canonical help, run the call, preserve raw output | Compare against code/docs; record discrepancies |
+| Full repository audit/repair | The full audit specification | No sampling or shortcuts |
+
+For a general introduction, read `outside_AI_opinion.md` completely. It is the prepared, integrated overview and is the preferred low-cost source for introductory questions. Do not reconstruct the theory from the entire repository unless the user asks for a deep audit or a specific claim requires deeper evidence.
 
 ### No surprises
 
