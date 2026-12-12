@@ -27,7 +27,7 @@ Status: 2026-12-03. Prepared for owner-reviewed GitHub upload. NO commit, push, 
 | Theory/ontology_of_number/README.md | '3 independent geometric paths' → '3 geometric paths' + caveat; audit pointer added (earlier pass) |
 | Theory/ontology_of_number/outside_AI_opinion.md | Residual α²/π² note → applied (earlier pass) |
 | README.md (root) | Verification section updated (earlier pass) |
-| .gitignore | cube_v5.bin runtime artifact ignored (earlier pass) |
+| .gitignore | cube_v5.bin runtime artifact: v5-era entry no longer needed (cube_v6 is stateless; the file is absent and was never committed) |
 
 New deliverable files: `audit/THEORY_CORRECTION_REPORT.md`, `audit/OPEN_BRIDGES.md` (updated), `audit/RELEASE_READINESS.md` (updated).
 
@@ -61,7 +61,7 @@ Backup of the 5 pre-modified theory files: `D:\unsloth\workspace\audit_opterium\
 ## 5. Security and configuration checks
 
 - No secrets or credentials in the repository tree (.git/config contains only the origin URL; no tokens). Note: the user-level `.git-credentials` (in the user home, not the repo) has 3 entries, one malformed (BOM + missing username) — owner decision required, NOT modified.
-- cube_v5.bin (272 MB runtime artifact) now ignored via .gitignore — not to be committed.
+- cube_v5.bin (v5-era 272 MB runtime artifact): absent from the tree and never committed; no .gitignore entry is needed because cube_v6 is stateless (it builds its values in CPU logic and writes nothing to disk).
 - No local absolute paths in public documentation (examples presented as examples).
 - No temporary investigation artifacts in the repository (lesson.py and probe scripts were removed; probe scripts live in the sandbox working directory, not the repository).
 
@@ -109,7 +109,7 @@ software/toolfmt/               — toolfmt MCP gateway (v3.1.3)
 
 - [ ] Review the 23 modified files + audit/ folder (git diff)
 - [ ] Confirm no secrets (none found)
-- [ ] Confirm .gitignore covers cube_v5.bin (done)
+- [x] cube_v5.bin: absent from the tree, never committed (v5-era artifact; cube_v6 is stateless)
 - [ ] Decide on the old clone / redundant branches / .git-credentials
 - [ ] Decide on the open owner questions (fermion n, residual δ, 70.1°, CHSH, doctor_pair)
 - [ ] Upload (owner-performed, not by this agent)

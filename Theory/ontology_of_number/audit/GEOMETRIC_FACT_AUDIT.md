@@ -62,7 +62,7 @@ ZERO_ONTIC → self-reference → first asymmetry → OBJECT/DIFFERENCE/MEDIUM �
 ## 2. Cube semantics (geometric instrument, not a calculator)
 
 ### 2.1 Execution model
-Operations are address reads in a precomputed verified table (cube_v5.bin, ~272 MB, generated on first start, ~13 s on a reference host). The runtime performs no arithmetic; each call resolves to an address. Wrong answers are impossible in the engine's model — only an instruction pointing to the wrong address is possible. The matching practice is to audit addresses (witnesses), not values.
+Operations are address reads: each call names an address and the engine resolves it by rule. The shipped engine is cube_v6, which is stateless and unrolls everything in CPU logic on demand; the previous cube_v5 read from a precomputed verified table (cube_v5.bin, ~272 MB, generated on first start, ~13 s on a reference host) and is no longer part of this repository. In both models a wrong answer is impossible in the engine's own terms — only an instruction pointing to the wrong address is possible. The matching practice is to audit addresses (witnesses), not values.
 
 ### 2.2 Geometric facts exposed (verified live 2026-12-03)
 - `e8_get_root(0)` → [2, 2, 0, 0, 0, 0, 0, 0] — D8 root, norm² = 8.
