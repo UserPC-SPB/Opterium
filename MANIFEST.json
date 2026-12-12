@@ -3,8 +3,8 @@
   "branch": "v3.1-clean",
   "totals": {
     "files": 653,
-    "bytes": 18448271,
-    "approx_tokens": 1025829
+    "bytes": 18448564,
+    "approx_tokens": 1025903
   },
   "zones": [
     {
@@ -64,8 +64,8 @@
     {
       "name": "Theory/ontology_of_number",
       "files": 20,
-      "bytes": 552091,
-      "approx_tokens": 138013,
+      "bytes": 552384,
+      "approx_tokens": 138087,
       "mode_totals": {
         "safe": 16,
         "structure_only": 4
@@ -1411,9 +1411,9 @@
     {
       "path": "Theory/ontology_of_number/Borisov_K_theory.md",
       "zone": "Theory/ontology_of_number",
-      "lines": 1841,
-      "bytes": 116279,
-      "approx_tokens": 29069,
+      "lines": 1843,
+      "bytes": 116489,
+      "approx_tokens": 29122,
       "mode": "structure_only"
     },
     {
@@ -1460,8 +1460,8 @@
       "path": "Theory/ontology_of_number/audit/GEOMETRIC_FACT_AUDIT.md",
       "zone": "Theory/ontology_of_number",
       "lines": 181,
-      "bytes": 24785,
-      "approx_tokens": 6196,
+      "bytes": 24833,
+      "approx_tokens": 6208,
       "mode": "safe"
     },
     {
@@ -1476,8 +1476,8 @@
       "path": "Theory/ontology_of_number/audit/OPEN_BRIDGES.md",
       "zone": "Theory/ontology_of_number",
       "lines": 77,
-      "bytes": 13342,
-      "approx_tokens": 3335,
+      "bytes": 13377,
+      "approx_tokens": 3344,
       "mode": "safe"
     },
     {

@@ -11,7 +11,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | software/parsers_for_AI | 200 | 7955.5 | 262916 | 71 | 5 | 124 | parser tool + tests/docs; skip the .exe and fixture data |
 | software/witness_prover | 3 | 1689.6 | 35469 | 1 | 1 | 1 | 3 files; CUBE_V6_REFERENCE.md is structure-only, read by headings |
 | Theory/agent-data-circuit | 159 | 1028.5 | 235015 | 144 | 2 | 13 | theory + agent circuit notes; large docs are structure-only |
-| Theory/ontology_of_number | 20 | 539.2 | 138013 | 16 | 4 | 0 | number-ontology theory; large docs are structure-only |
+| Theory/ontology_of_number | 20 | 539.4 | 138087 | 16 | 4 | 0 | number-ontology theory; large docs are structure-only |
 | software | 1 | 5.6 | 1441 | 1 | 0 | 0 | top-level software/ file (README); read fully |
 
 ## Zone: root
@@ -677,15 +677,15 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 |---|---|---|---|---|
 | Theory/ontology_of_number/APPENDIX_MATH.md | 30 | 1.5 | 374 | safe |
 | Theory/ontology_of_number/AnchorFile_SuperTable_v1.0.json | 98 | 10.3 | 2629 | safe |
-| Theory/ontology_of_number/Borisov_K_theory.md | 1841 | 113.6 | 29069 | structure-only |
+| Theory/ontology_of_number/Borisov_K_theory.md | 1843 | 113.8 | 29122 | structure-only |
 | Theory/ontology_of_number/CRITIQUE.md | 42 | 4.2 | 1083 | safe |
 | Theory/ontology_of_number/New_Peano.md | 361 | 29.0 | 7421 | safe |
 | Theory/ontology_of_number/README.md | 79 | 5.2 | 1323 | safe |
 | Theory/ontology_of_number/audit/CORRECTION_REPORT.md | 98 | 8.3 | 2133 | safe |
 | Theory/ontology_of_number/audit/DEEP_GEOMETRIC_STUDY_2026-12-05.md | 187 | 16.9 | 4325 | safe |
-| Theory/ontology_of_number/audit/GEOMETRIC_FACT_AUDIT.md | 181 | 24.2 | 6196 | safe |
+| Theory/ontology_of_number/audit/GEOMETRIC_FACT_AUDIT.md | 181 | 24.3 | 6208 | safe |
 | Theory/ontology_of_number/audit/GEOMETRIC_RECLASSIFICATION.md | 99 | 7.5 | 1920 | safe |
-| Theory/ontology_of_number/audit/OPEN_BRIDGES.md | 77 | 13.0 | 3335 | safe |
+| Theory/ontology_of_number/audit/OPEN_BRIDGES.md | 77 | 13.1 | 3344 | safe |
 | Theory/ontology_of_number/audit/RELEASE_READINESS.md | 115 | 9.9 | 2538 | safe |
 | Theory/ontology_of_number/audit/THEORY_CORRECTION_REPORT.md | 120 | 10.5 | 2696 | safe |
 | Theory/ontology_of_number/audit/TWELVE_ISSUES_CUBE_VERIFICATION.md | 334 | 26.8 | 6868 | safe |

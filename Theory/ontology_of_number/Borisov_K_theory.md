@@ -1775,7 +1775,7 @@ The parser is self-contained in the `software/parsers_for_AI/` folder: point an 
 
 ---
 
-## witness_prover — Machine-Checkable Proof-by-Witness Certificates
+## witness_prover — the shipped Cube v6 engine and the certificate proposal
 
 **`software/witness_prover/`** is the shipped realization of the §2 proof concept
 (*closure of routes on the same address, with zero residual tension*). The shipped
@@ -1785,7 +1785,7 @@ artifact is the self-contained Cube v6 build, not a certificate generator. This 
 **What is shipped.** `software/witness_prover/` contains exactly three files:
 `cube_v6.exe` (a local MCP server over stdio exposing 150 tools, and a one-line CLI;
 Windows x64, static C runtime; stateless -- nothing is written to disk and there is no
-runtime table, unlike cube_v5's 272 MB `cube_v5.bin`), `README.md` (product overview)
+runtime table), `README.md` (product overview)
 and `CUBE_V6_REFERENCE.md` (complete technical reference). There is no `certificates/`
 directory and no certificate files in this tree. The engine does expose a proof
 protocol as tools (`proof.record` fills and checks a plan, `proof.check` replays a
@@ -1814,13 +1814,15 @@ party could re-run the kernels offline and get bit-identical verdicts.
 #   launched from an MCP-capable client.
 # Usage: software/witness_prover/README.md (overview) and
 #        software/witness_prover/CUBE_V6_REFERENCE.md (running it, sections 4-5;
-#        verification and witness-based workflows, sections 16-17).
+#        verification and witness-based workflows, section 16; glossary, section 17).
 ```
 
 The Cube engine is used only to attach the engine's **live witness** as extra
 supporting material; the intended verdict would never be decided by the engine, only
-by a kernel. **No such kernel is shipped**, so no certificate can currently be
-produced.
+by a kernel. **No such kernel is shipped.** What does ship is the engine's own route
+protocol: `proof.record` records a certificate (protocol `cube_v6-proof/1`) from live
+answers and `proof.check` replays it, but the checker is the same engine, so this is a
+route-level argument, not a kernel-certified proof.
 
 Theorems documented as certified-in-principle (not as certificate files): the
 Pythagorean identity `τ=(x+y)²−4xy−(x−y)²=0`; E8 240 roots = 112 D8 + 128 spinor

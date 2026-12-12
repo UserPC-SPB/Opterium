@@ -81,7 +81,7 @@ Operations are address reads: each call names an address and the engine resolves
 The decoder is an on-the-fly combinatorial decode (D8: idx=4p+s with p the index of the pair in lexicographic order and s the sign index; spinor: idx=112+off[m]+rank, grouped by minus count m with sizes 1, 28, 70, 28, 1 and offsets 0, 1, 29, 99, 127). It is a bijection idx 0..239 — [E], never generated or stored. Recognizer: v is a root iff Σv²=8 and all v_i have the same parity and Σv_i ≡ 0 (mod 4) — [E].
 
 ### 2.4 The discrepancy that must not be smoothed
-The canonical reference (`software/witness_prover/CUBE_REFERENCE.md`) describes `doctor_pair` as PERFECT/14/285 for some inputs; the live environment returns QUARANTINE/4 for (420, 210). This is recorded as a semantic/version discrepancy, not resolved by an invented explanation. The doctor verdict is a classification produced by the diagnostic system on the given inputs — not evidence that the operation failed.
+The shipped reference (`software/witness_prover/CUBE_V6_REFERENCE.md`, §9.7) illustrates `doctor_pair` with 14 of 14 channels matching (net 14, weighted 285, verdict PERFECT); the live environment returns QUARANTINE/4 for (420, 210). This is recorded as a semantic/version discrepancy, not resolved by an invented explanation. The doctor verdict is a classification produced by the diagnostic system on the given inputs — not evidence that the operation failed.
 
 ## 3. Address architecture (§1–§2, §4)
 
