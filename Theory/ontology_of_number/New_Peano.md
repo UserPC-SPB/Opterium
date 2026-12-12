@@ -11,11 +11,11 @@ the foundations are false).
 
 **This prover** trusts no axioms — none exist here: Opterium forbids
 introducing anything unjustified or merely postulated — and it does not even
-trust the engine.
-A claim is certified only when:
+trust the engine. **Status [S]** — the certificate architecture is descriptive only: no certificate files and no kernel routine ship in this tree (see §"Theorems documented as certified-in-principle"); no claim is currently machine-certified.
+A claim would be certified only when:
 
-1. several **independent witness routes** (different computation paths to
-   the same address) all close exactly — `tau = 0`; and
+1. several **witness routes** (different computation paths to
+   the same address) all close exactly — `tau = 0` (independence must be declared and checked — shared tables/formulas are consistency checks, not independent derivations); and
 2. a **kernel routine re-derives the claim from first principles** using
    only exact standard-library arithmetic, never reading engine output.
 
@@ -23,25 +23,29 @@ So the certificate is a **reproducible computation record**, not a
 chain of unexamined postulates (Opterium admits none at all). Any third party can re-run the kernels and get bit-identical
 verdicts — including on a machine that has never seen the engine.
 
-## Theorems certified (as of this revision)
+## Theorems documented as certified-in-principle (no certificate files ship)
+
+The theorems below are documented as certified under the intended certificate
+architecture (see the format below). **No certificate files exist in this tree**;
+this table describes the architecture, not produced certificates.
 
 | ID | Statement | Routes | Kernel |
 |----|-----------|--------|--------|
-| `T-tau` | τ(x,y)=(x+y)²−4xy−(x−y)²=0 (Pythagorean identity) | primitive/gcd-scaled/commutative | algebraic cancellation + 60² sweep |
+| `T-tau` | τ(x,y)=(x+y)²−4xy−(x−y)²=0 (Pythagorean identity) | primitive/gcd-scaled/commutative | algebraic cancellation (identity); 60² sweep = finite test, not proof |
 | `T-e8-count` | 240 roots = 112 D8 + 128 spinor, ‖r‖²=8 | construct/norm/kind | full regeneration |
 | `T-e8-spectrum` | dot spectrum {−8:1,−4:56,0:126,+4:56,+8:1} | enumeration/self-dot/neutral shell | first-principles recount |
 | `T-decimal` | 0.1+0.2=0.3, 0.1·0.2=0.02 (exact) | fraction add/mul/div | Fraction arithmetic |
 | `T-intpow` | 3¹⁰⁰ = 515…001 (48 digits) | repeated squaring / bigint | exact integer pow |
-| `T-complex` | (1+i)¹⁰⁰ = −2⁵⁰, \|3+4i\|=5 | Gaussian squaring / 3-4-5 | exact integers |
+| `T-complex` | (1+i)¹⁰⁰ = −2⁵⁰, \|3+4i\|=5 — i used only in classical notation; descriptive [F], NOT a geometric proof | Gaussian squaring / 3-4-5 | descriptive |
 | `T-tunnel` | r_i+r_j+r_k=0, dots −4, side²=24, 2240 tunnels | witness (0,6,31) / full enum | identity audit |
-| `T-doctor` | Doctor layer as implemented in helpdoc.py: 6-channel closure check (L741, C1–C6, CLOSED iff axis point) + 7-channel health vector (L1218, verdicts OK/WARN/QUARANTINE/ROLLBACK) | signature/gating | count inspection |
+| `T-doctor` | Doctor layer as implemented in helpdoc.py: 6-channel closure check (L771, C1–C6, CLOSED iff axis point) + 7-channel health vector (L1332, verdicts OK/WARN/QUARANTINE/ROLLBACK) | signature/gating | count inspection |
 
 ## Certificate format (v1)
 
-Each `certificates/*.cert.json` contains: (status: no `certificates/` directory or certificate files exist in this tree — this format is descriptive only; the shipped workflow is the cube_v5 build, see `software/witness_prover/README.md` and `CUBE_REFERENCE.md`)
+Each `certificates/*.cert.json` contains: (status: no `certificates/` directory or certificate files exist in this tree — this format is descriptive only; the shipped workflow is the cube_v6 build, see `software/witness_prover/README.md` and `CUBE_V6_REFERENCE.md`)
 
 * `schema`, `certificate`, `statement`, `claims` — human/machine statement;
-* `routes[]` — independent witness routes, each with `witness` (bool),
+* `routes[]` — witness routes (independence declared and checked — shared tables/formulas are consistency checks, not independent derivations), each with `witness` (bool),
   `detail` (reproducible text), `route_hash` (SHA-256);
 * `kernel_recompute` — first-principles recomputation verdict (the decisive
   piece);
@@ -54,18 +58,57 @@ Verdict is `CERTIFIED` iff `tau == 0` (all routes closed *and* kernel
 recomputed the claim). Any deviation makes the certificate `UNRESOLVED` —
 the harness refuses to certify what it cannot re-derive.
 
+## Theorem 8.2: The Category Error of the Imaginary Unit
+
+Classical algebra treats the imaginary unit `i` as a quantity: a number with
+magnitude 1, satisfying `i² = −1` as an equality of two quantities on a
+number line. This is the fallacy of classical algebra — a **category error**.
+
+Geometric proof (no arithmetic, no computation):
+
+1. The debt system alone already carries the magnitude: it is `M * 10^d`.
+   It stores no direction: M and d are magnitudes, unaffected by rotation.
+2. The phase `o` in Z_4 stores the direction. It is an element of the directed
+   cycle `0 -> 1 -> 2 -> 3 -> 0`. No magnitude information is stored in `o`:
+   `o` has no height, no position on a line, no index other than the rotation
+   step.
+3. Therefore the complex number `X = (M, d, o)` is a PAIR of independent
+   coordinates (magnitude, direction). Any reading that presents it as a
+   single scalar on a line necessarily does one of three things, each
+   fallacious:
+   - **Drops the phase** (projects to magnitude only): direction information
+     is lost.
+   - **Re-imports the phase as a magnitude factor** `i^o`: the category error
+     — a rotation step is dressed as a number with magnitude 1.
+   - **Human-renders** the phase onto the classical axes (±1, ±i): a
+     notation, not a value.
+4. The identity `i² = −1` is NOT an equality of magnitudes. It is the
+   closure of the directed rotation cycle: phase 1 + phase 1 = phase 2; the
+   half-turn. The classical notation `i² = −1` is the correct visual sign
+   for that closure, but the direction — `1 + 1 = 2 mod 4` — is the fact,
+   not the arithmetic.
+5. The imaginary axis does NOT exist as a second scalar line. No line of
+   imaginary numbers exists. What exists is the directed Z_4 rotation cycle,
+   four phases, four quarter-turns.
+
+**The fix:** the magnitude is `(M,d)`; the direction is `o ∈ Z_4`; the human
+renderings `+i` / `−i` are notation for phases 1 / 3; any use of `i` as a
+multiplicative quantity (e.g. `Val = M * 10^d * i^o`) is the forbidden category
+error and must be eliminated.
+
 ## Standards note
 
 **No transcendental functions, no floats, no fitting.** Every kernel step
 is exact integer or `Fraction` arithmetic. The certificates are therefore
-deterministic, portable, and independently reproducible.
+deterministic, portable, and independently reproducible — in the intended
+architecture; no certificate files ship in this tree (status [S]).
 
 ```text
-# Current workflow (witness_prover/): the self-contained cube_v5 build —
-# run software/witness_prover/cube.exe (local MCP server over stdio, 87 tools)
-# from an MCP-capable client (first start generates cube_v5.bin).
+# Current workflow (witness_prover/): the self-contained cube_v6 build --
+# run software/witness_prover/cube_v6.exe (local MCP server over stdio, 150 tools)
+# from an MCP-capable client (stateless: no runtime table).
 # Usage: software/witness_prover/README.md (overview) and
-#        software/witness_prover/CUBE_REFERENCE.md (installation/CLI, sections 6–7).
+#        software/witness_prover/CUBE_V6_REFERENCE.md (running it, sections 4-5).
 ```
 
 > This tool implements Borisov's speculative geometry "Opterium". It is an
@@ -270,20 +313,21 @@ Corollary 7.1. Every first-order theorem provable in Peano arithmetic is a valid
 
 The realization of numbers as relational coordinates enables a machine implementation that eliminates the rounding errors and representation anomalies inherent in standard floating-point architectures (such as IEEE-754).
 
-Definition 8.1. An exact number is represented as a canonical triplet:
+Definition 8.1. An exact number is represented as a canonical oriented pair:
 X = (M, d, o) in N_0 x Z x Z_4,
 where:
 M is an arbitrary-precision non-negative integer mantissa representing the active excitation pattern, with trailing zeros absorbed into debt for M > 0.
 d is an integer cursor debt representing positional scale by 10^d.
-o is an orientation phase in Z_4 = {0, 1, 2, 3}, encoding directional rotation:
-o = 0 corresponds to +1 (real positive),
-o = 1 corresponds to +i (imaginary positive),
-o = 2 corresponds to -1 (real negative),
-o = 3 corresponds to -i (imaginary negative).
+o is an orientation phase in Z_4 = {0, 1, 2, 3}, encoding the directional rotation of the value:
+o = 0 corresponds to +1 (real positive, 0 deg),
+o = 1 corresponds to a quarter-turn (90 deg), human-rendered as +i,
+o = 2 corresponds to -1 (real negative, 180 deg),
+o = 3 corresponds to a three-quarter-turn (270 deg), human-rendered as -i.
 
-The numerical value represented is:
-Val(M, d, o) = M * 10^d * i^o.
-The zero element is canonically represented as (0, 0, 0).
+The value represented is the oriented magnitude (M * 10^d) at phase o.
+It is a PAIR, not a scalar on a line: the magnitude component (M,d) and the directional component (o) are independent coordinates. There is no single "numerical value" readable from X without first projecting onto a classical axis (or onto one of the four phases).
+
+CRITICAL (category error, Theorem 8.2): the classic formula Val(M, d, o) = M * 10^d * i^o is forbidden. It treats the phase o as a multiplicative factor i^o — i.e., it imports the algebraic object "i" as a magnitude. The phase is a rotation step (an element of the directed Z_4 cycle), not a number with magnitude 1. The human rendering "+i" is a notation for "phase 1"; it is not an object of magnitude. The zero element is canonically represented as (0, 0, 0).
 
 Operational Rules:
 1. Scaling: Multiplication by 10^k is a pure cursor shift:

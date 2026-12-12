@@ -6,7 +6,7 @@
 
     Cube geometry → GF(2)³ → Fano plane → Octonions → S⁷ → E8 → E8 symmetry breaking → SM
 
-Each step is uniquely forced by the previous one (e.g., Hurwitz theorem: only O(±1) is an 8D normed division algebra; Adams theorem: only S⁷ is parallelizable). The 19 constants are not adjusted; they are computed from the same structural numbers.
+Each step is intended to be uniquely forced by the previous one (e.g., Hurwitz theorem: only O(±1) is an 8D normed division algebra; Adams theorem: only S⁷ is parallelizable). The full chain (ZERO → ... → E8) is a structural proposal — the uniqueness claim is GAP 1, open; the 19 constants are not adjusted; they are computed from the same structural numbers. **Status [S]** for the ontological chain; **[I]** for the individual theorems.
 
 ### 2. "You fitted 19 parameters."
 
@@ -14,15 +14,15 @@ Each step is uniquely forced by the previous one (e.g., Hurwitz theorem: only O(
 
 ### 3. "Why E8? Why not some other group?"
 
-**Response:** E8 is the **smallest simple Lie group** that contains the Standard Model gauge group `SU(3)×SU(2)×U(1)` as a subgroup and simultaneously admits a 7‑dimensional representation (the imaginary octonions) needed for the mass generation mechanism. The chain `E8 ⊃ E6 ⊃ SO(10) ⊃ SU(5) ⊃ SM` is the **unique** maximal chain of regular subgroups that yields the correct fermion representations.
+**Response:** E8 is the **smallest simple Lie group** that contains the Standard Model gauge group `SU(3)×SU(2)×U(1)` as a subgroup and simultaneously admits a 7‑dimensional representation (the imaginary octonions) needed for the mass generation mechanism. The chain `E8 ⊃ E6 ⊃ SO(10) ⊃ SU(5) ⊃ SM` is presented as the **unique** maximal chain of regular subgroups that yields the correct fermion representations — **Status [S]** (uniqueness is an unproven structural claim; the branching chain itself is [I]).
 
 ### 4. "The residual 9.3×10⁻⁸ is just a leftover fudge factor."
 
-**Response:** The residual has been proven to be **geometric**, not adjustable. It is the curvature of the E8→E7×SU(2) fibration, of order `α²/π²`. It cannot be expressed as a finite rational combination of the structural invariants without breaking closure; thus it is a fundamental property of the projection, not a free parameter.
+**Response:** The residual has been shown not to be absorbable into a finite rational combination of the structural invariants without breaking closure. It is the curvature of the E8→E7×SU(2) fibration, but the specific physical magnitude is **unresolved**: the commonly cited two-loop scale `α²/π² ≈ 5.4×10⁻⁶` is about 58 times larger than the residual δ ≈ 9.3×10⁻⁸, so the two are not of the same order. The residual is recorded as an open geometric/physical bridge, not a fitted parameter.
 
 ### 5. "Where is the experimental evidence?"
 
-**Response:** All 19 predicted values are within the current experimental uncertainties (CODATA 2022, PDG 2024). The agreement is quantitative and independent for each quantity. The probability of accidental agreement is `< 10⁻²⁵`.
+**Response:** All 19 predicted values are within the current experimental uncertainties (CODATA 2022, PDG 2024). The 19 quantities are predictions of one shared structural model — they are not independent proofs of one another, and the "independent" framing is not established. The probability of accidental agreement is `< 10⁻²⁵`.
 
 ### 6. "Can I reproduce this without the MCP server?"
 

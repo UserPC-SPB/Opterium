@@ -69,6 +69,16 @@ impose. It is a geometric fact about the relational web. It is verifiable,
 it is falsifiable (produce a positive integer pair whose product is zero),
 and it is the only characterization that requires no prior agreement.
 
+**Scope note (added 2026-12-03):** this is the *ontological* characterization
+of zero — a methodological stance within the framework, not a formal
+theorem. The formal representation theorem (`New_Peano.md`) is an isomorphism
+between Peano arithmetic and relational webs: it works within standard
+discrete set theory, assumes the natural-number indexing set, and is
+**not** a construction of arithmetic ex nihilo. The two claims are distinct
+and must not be collapsed: the philosophical claim (zero as witnessless
+boundary) and the formal isomorphism (Peano structure ≅ relational structure)
+are separate levels of the theory.
+
 The distinction matters deeply. An axiom is accepted without verification.
 A proof is accepted *because* of verification — and rejected if verification
 fails. Every foundational statement in Opterium is of the second kind.
@@ -124,9 +134,8 @@ point is the prediction table (Part XIII). Each row states:
 - The experimental value (CODATA 2022 / PDG 2024)
 - The relative error
 
-The Standard Model has 19 such free parameters. Opterium derives 18 of them
-(the 19th, the cosmological constant, comes from the Cube27 fractal geometry
-of Part XII). One external input (m_e) is used for absolute scale.
+The Standard Model has 19 such free parameters. Opterium derives 19 of them
+(Λ comes from the Cube27 fractal geometry of Part XII). One external input (m_e) is used for absolute scale. The verification script (independent_verify.py) directly displays 18 comparisons — the two lepton-mass-ratio rows (m_μ/m_e and m_τ/m_μ) are derived from the displayed masses, not independently printed.
 
 A skeptical physicist should ask: could these agreements be accidental?
 The anti-numerology protocol (Part IV, §22) answers this directly. The
@@ -148,16 +157,19 @@ or reduce to a triangle plus redundancy. Three is the unique minimum.
 **Tick**
 The elementary transition in the E8 temporal structure: inner triangle T
 flips to outer triangle T⁻ (sign reversal of all three root vectors). The
-tick period is 2 (T→T⁻→T). The arrow of time is the irreversibility of this
-flip, forced by the antipodal asymmetry (dot=−8 vs dot=+4).
+tick period is 2 (T→T⁻→T). The diagonal antipodal relation (dot=−8), contrasted
+with the off-diagonal aligned relations (dot=+4), is identified as the source of
+the preferred temporal orientation — a specified interpretation [S]. The arrow of
+time is NOT established by the period-2 sign reversal alone: irreversibility is
+tied to the asymmetric observation/resolution rule (superposition resolution) and
+the tension comparison (§25.4–25.5), and remains untested.
 
 **Doctor**
 The closure verification engine. For any geometric claim, Doctor runs
-multiple independent routes to the same address and counts failures (tension τ).
+multiple routes to the same address (independence declared and checked — shared tables/formulas are consistency checks, not independent derivations, external spec §9.3) and counts failures (tension τ).
 τ=0 means the claim is geometrically certified. τ>0 means at least one route
 disagrees — the claim is fractured and the fracture pattern identifies the error.
-Named by analogy with a doctor who diagnoses by checking multiple independent
-symptoms, not a single test.
+Named by analogy with a doctor who diagnoses by checking multiple symptoms, not a single test (route independence declared and checked).
 
 **Fano plane**
 The smallest projective plane: 7 points, 7 lines, 3 points per line, 3 lines
@@ -174,17 +186,13 @@ arrow of time, the source of the Fibonacci sequence, and the seed of the
 entire E8 structure.
 
 **Closure geometry**
-The proof method of Opterium. A result is proven when ≥3 independent geometric
-routes arrive at the same address with τ=0. This is stronger than deduction
-from axioms: if the axioms are wrong, deduction preserves the error;
-independent routes with different dependencies cannot all fail the same way
-unless the result is genuinely wrong.
+The proof method of Opterium. A result is proven when ≥3 geometric routes arrive at the same address with τ=0 (independence declared and checked — shared tables/formulas are consistency checks, not independent derivations, external spec §9.3). This is stronger than deduction from axioms: if the axioms are wrong, deduction preserves the error; routes with different dependencies cannot all fail the same way unless the result is genuinely wrong.
 
 **OPT_G**
 The principle of descent toward minimum tension: among all witnesses of a
 given product, the one closest to the diagonal (smallest |D|) is the stable
 node. The universe "finds" stable configurations by arriving at the address
-where maximum independent geometric routes agree — the same principle as
+where maximum geometric routes agree (independence declared and checked) — the same principle as
 energy minimization, but stated in relational geometry rather than calculus.
 
 **n-value**
@@ -194,6 +202,14 @@ coordinates of the Standard Model subgroup SU(3)×SU(2)×U(1), via the
 branching chain E8→E6→SO(10)→SU(5)→SM. Together with C=3/2, the n-value
 determines the fermion mass via m = m_e × exp(C·n/2). The n-values come
 from group theory (dimensions and ranks), not from fitting to masses.
+
+**Unresolved definition gap (audit 2026-12-03):** the "L₁ norm of the first
+three projected coordinates" definition is inconsistent with the n-values used
+(u=2, d=3, s=7, c=10.5, b=12, t=17). Under an ordinary orthogonal projection
+(norm²=8), the L1 norm is bounded by √24 ≈ 4.899 and never exceeds 4. The
+values used are group-theoretic construction values, not coordinate projections.
+The intended definition is unresolved — do not read the mass formula as
+evidence that 12 and 17 come from an E8 root projection.
 
 **Neutral shell (126)**
 For any E8 root r, the 126 other roots with dot product = 0. These roots do
@@ -215,7 +231,7 @@ Moving the cursor changes scale, not the excitation pattern.
 
 **ΔT = 0**
 The closure condition: tension equals zero. Used throughout as the shorthand
-for "this is verified, all independent routes agree, the claim is certified."
+for "this is verified, all routes agree (independence declared and checked), the claim is certified."
 When ΔT > 0, the fracture pattern tells what type of error occurred.
 
 ---

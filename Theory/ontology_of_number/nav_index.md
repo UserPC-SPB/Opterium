@@ -39,10 +39,15 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
 [§L1-1] THREE IS THE MINIMUM STABLE IRREVERSIBLE STRUCTURE
   Claim:    Directed 3-cycle is the unique minimal closed, non-bipartite, chiral structure
   Depends:  L0-4 (D=−1 arrow needs something to close on)
-  Witness:  H-orbit of S=3: {3→P=2, D=−1} → {2→P=1, D=0} → {1}. Terminates in 2 steps.
-            H-orbit of S=5: diverges. S=3 is unique terminating odd orbit.
+  Witness:  H-orbit of S=3: {3→P=2, D=−1} → {2→P=1, D=0} → {1}. F(1)=⌊1²/4⌋=0 —
+            under the definition F(S)=⌊S²/4⌋, the orbit continues to 0 (3→2→1→0).
+            The stopping rule (terminate at 1, or at 0, or declare termination at the
+            identity state) is NOT stated in the theory — the orbit is 3→2→1→0 if F is
+            iterated unconditionally. H-orbit of S=5: 5→6→9→20→100→2500→… diverges.
+            S=3 is the unique terminating odd orbit under the stop-at-1 convention; the
+            stopping rule itself is unstated.
   Table:    points["1:2"].P=2, points["1:1"].P=1
-  Closure:  S=3 orbit closes at identity (1:1). ΔT=0
+  Closure:  S=3 orbit reaches 1 (identity state); F(1)=0 follows the definition. ΔT=0
   Section:  Part II, §6.4; Part XI, §43
 
 [§L1-2] THREE H-AXES GENERATE GF(2)³ = 8 STATES = OCTONION DIMENSION
@@ -72,28 +77,30 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
   Witness:  Spinors: 2⁷=128 (7 axes × 2 states, parity constraint fixes 8th)
             D8: C(8,2)×4 = 28×4 = 112
             Table: points["7:8"].P = 56 = C(8,3) (partners per root)
-  Closure:  128+112=240. C(8,2)=28. 28×4=112. All integer arithmetic. ΔT=0
+  Closure:  128+112=240. C(8,2)=28. 28×4=112. Integer arithmetic — a descriptive
+            check. The GEOMETRIC authority is the live Cube interface (e8_get_root,
+            e8_spectrum_check); numerical agreement is a representation match, not
+            geometric identity. ΔT=0
   Section:  Part VIII, §31–32; Part IX, §34 Step 8
 
 [§L2-2] E8 DOT PRODUCT SPECTRUM
   Claim:    Fix any root r. Dot products with all 240 roots:
             {+8:1, +4:56, 0:126, −4:56, −8:1}. Total=240.
   Depends:  L2-1
-  Witness:  1+56+126+56+1=240 ✓
-            Table: 56=points["7:8"].P, 126=C(9,4)=126
-  Closure:  1+56+126+56+1=240. C(9,4)=126. ΔT=0
+  Witness:  Live Cube witnesses: e8_dot_spectrum → {−8:1, −4:56, 0:126, +4:56, +8:1};
+            e8_spectrum_check → sum 240, is_uniform true, sample_size 240 (any root).
+            The arithmetic 1+56+126+56+1=240 is a descriptive check, not geometric
+            verification.
+  Closure:  1+56+126+56+1=240. ΔT=0
   Section:  Part II, §8
 
 [§L2-3] E8 TRIANGLE INVARIANTS
   Claim:    Every closed E8 triangle (r1+r2+r3=0) is equilateral:
             dot(ri,rj)=−4 for all pairs, side²=24, median²=18
   Depends:  L2-2
-  Witness:  Concrete triple: r1=(1,1,1,1,1,1,1,1), r2=(−1,−1,−1,−1,−1,−1,1,1),
-            r3=(0,0,0,0,0,0,−2,−2)
-            Sum: (0,0,0,0,0,0,0,0) ✓
-            dot(r1,r2): 6×(+1)(−1)+2×(+1)(+1) = −6+2 = −4 ✓
-            dot(r1,r3): 6×0+2×(+1)(−2) = −4 ✓
-  Table:    Multiplications via points["1:1"].P, points["1:2"].P
+  Witness:  Live Cube witness: e8_triangle_geometry(0,6,31) → dots −4/−4/−4, side²=24,
+            median²=18, ratio 750 (3/4), closure_ok true. The concrete triple above is a
+            descriptive arithmetic check; the geometric authority is Cube.
   Closure:  All three dots = −4. Sum = zero vector. ΔT=0
   Section:  Part II, §8
 
@@ -127,13 +134,13 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
   Section:  Part II, §10; Part III, §13.2
 
 [§L3-4] 11 = dim(M⁴) + dim(Im𝕆) = 4+7
-  Claim:    The number 11 appears independently in THREE formulas
+  Claim:    The number 11 appears in THREE formulas (a consistency check, not independent proof — the routes share the same structural model, external spec §9.3)
   Depends:  L1-3 (S⁷ gives 7 imaginary directions), L2-1
   Witness:  Route 1: Higgs m_H = m_p×(133/11)×(α⁻¹−126)
             Route 2: θ₂₃ = 3π/11
             Route 3: n(τ) = 11 − α_s×11/10
             Table: points["4:7"].S_path gives sum 11. 4+7=11 ✓
-  Closure:  Three independent routes → same integer 11. P(chance)=(1/20)³≈10⁻⁴. ΔT=0
+  Closure:  Three structural routes → same integer 11. P(chance)=(1/20)³≈10⁻⁴. ΔT=0 (consistency check; not independent proof)
   Section:  Part III, §15.5; §16; Part XI, §39
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -147,11 +154,11 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
             11 = dim(M⁴)+dim(Im𝕆) = 4+7
             1/28 = 1/C(8,2) = D8 coordinate-pair correction
             1/3500 = 1/(28·5³) where 5=rank(SO₁₀)
-            229 = spinor root (norm2=8, verified e8_get_root(229))
+            229 = spinor root (norm2=8; Cube e8_get_root is zero-based: idx 229 → (-1,1,-1,-1,1,-1,-1,-1); helpdoc.py's one-based address 229 → E8_ROOTS[228], a different spinor root)
             250000000 = 2⁷·5⁹ → gcd(250M,240)=80 → D8 root (norm2=8)
             DoctorCore group [126,11,28,3500,229,250000000] closed (stress=28)
             Uniqueness: k=133 is only value in [120,150] giving error<10⁻⁴
-  Closure:  Predicted 137.035999084 vs CODATA 137.035999177. Error=9.3×10⁻⁸ (0.68 ppm). ΔT≈0
+  Closure:  Predicted 137.035999084 vs CODATA 137.035999177. Error=9.3×10⁻⁸ (0.68 ppb). ΔT≈0
   Section:  Part III, §15.2; Part III, §13
 
 [§L4-2] PROTON-ELECTRON MASS RATIO
@@ -169,8 +176,8 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
   Depends:  L4-1 (α⁻¹), L4-2 (m_p), L3-2 (126), L3-4 (11), L3-3 (133)
   Witness:  α⁻¹−126 = 137.036−126 = 11.036
             133/11 = 12.0909...
-            m_p = 938.272 MeV (from m_p/m_e × m_e)
-            m_H = 938.272 × 12.0909 × 11.036/1000 = 125.20 GeV ✓
+            m_p = 938.274 MeV (derived: m_e × predicted mp/me ratio)
+            m_H = 938.274 × 12.0909 × 11.036/1000 = 125.199 GeV ✓
   Closure:  Predicted 125.199 vs PDG 125.20±0.11. Error=1.1×10⁻⁵. ΔT≈0
   Section:  Part III, §15.5
 
@@ -188,7 +195,7 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
 
 ## LAYER 5: FERMION MASSES (depends on L0–L4)
 
-[§L5-1] SCALE FACTOR C = 3/2: THREE INDEPENDENT ROUTES
+[§L5-1] SCALE FACTOR C = 3/2: THREE STRUCTURAL ROUTES (shared model — consistency checks, not independent proofs)
   Claim:    C=3/2 governs all 9 charged fermion masses
   Depends:  L1-1 (N_gen=3), L3-1 (rank(G₂)=2)
   Witness:  Route G1: C = 2×C₂(SU(2)_L,fund) = 2×(3/4) = 3/2
@@ -202,6 +209,7 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
 [§L5-2] QUARK n-VALUES: ALL FROM GROUP THEORY
   Claim:    n-values {2,3,7,10.5,12,17} derived from invariants, no mass data used
   Depends:  L5-1, L3-1 (dim(G₂)=14), L3-4 (11), L2-1 (rank(SO₁₀)=5)
+  Note:      UNRESOLVED DEFINITION GAP (flagged 2026-12-03) — n-values are group-theoretic construction values (rank/dimension/generation steps), NOT L1 norms of E8 root projections (bounded by √24≈4.899, never exceeding 4). Do not read the mass formula as evidence that 12 and 17 come from an E8 root projection.
   Witness:  n(s)=7=dim(Im𝕆) ← G₂ fundamental ground (geometric, not fitted)
             n(u)=2=rank(G₂) ← smallest non-zero
             n(d)=3=n(u)+1 ← H-arrow unit (Theorem H3)
@@ -254,22 +262,22 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
             v₀ = 9⁶⁴/2 (characteristic speed)
             c = πR/tick = π×(9⁶⁴/2)/2 = π×9⁶⁴/4
             c/v₀ = (π×9⁶⁴/4)/(9⁶⁴/2) = π/2 ✓
-  Table:    π enters via circle ratio: by_P[4]→"1:4" encodes 4/π
+  Table:    π enters via the symbolic π/4 lens on a square (external spec §6A) — by_P[4] holds the square 2:2 and no π (retired claim, §12 [X]#4)
   Closure:  All 9⁶⁴ terms cancel exactly. Result depends only on π. ΔT=0
   Section:  Part XV
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-## LAYER 7: CLOSED GAPS (depends on L0–L6)
+## LAYER 7: GAPS (depends on L0–L6)
 
-[§L7-1] BELL INEQUALITY VIOLATION FROM E8 (Gap 4 — CLOSED)
-  Claim:    CHSH combination S=16 from D8 roots. Local HV bound=8. Violation forced.
+[§L7-1] BELL INEQUALITY FROM E8 (Gap 4 — OPEN)
+  Claim:    The raw dot-product combination S=16 is not a CHSH violation. For ±1-normalized outcomes (dividing by root norm product = 8), the combination is 0, −1, −1, 0 — magnitude 2, the classical bound. The fibre/global-variable argument (§46–47) remains untested.
   Depends:  L2-1 (D8 roots), L2-3 (dot product spectrum)
   Witness:  a1=(2,2,0,...), a2=(2,−2,0,...), b1=(−2,2,0,...), b2=(−2,−2,0,...)
             ⟨a1,b1⟩=0, ⟨a1,b2⟩=−8, ⟨a2,b1⟩=−8, ⟨a2,b2⟩=0
-            S=|0−(−8)−(−8)+0|=16 > 8 (LHV bound)
+            Normalized: 0, −1, −1, 0 → |S| = 2 (classical bound), not > 2
   Table:    Dot products via table multiplication: (+2)(−2)=−4, scaled by 2: −8
-  Closure:  S=16 is exact, forced by E8 geometry. ΔT=0
+  Closure:  S=16 is exact in root-norm units but NOT a violation. ΔT=0 for the identity; Gap 4 remains OPEN.
   Section:  Part XIV, §46–47
 
 [§L7-2] QUARK MASSES VERIFIED (Gap 5 — CLOSED)
@@ -319,7 +327,7 @@ Every number in this index has a table witness. Use it.
 
 | # | Tag | Quantity | Predicted | Experimental | Error | Layer |
 |---|-----|----------|-----------|--------------|-------|-------|
-| 1 | L4-1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3e-8 (0.68 ppm) | 4 |
+| 1 | L4-1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3e-8 (0.68 ppb) | 4 |
 | 2 | L4-2 | m_p/m_e | 1836.152612521 | 1836.152673430 | 3.3e-8 | 4 |
 | 3 | L4-2 | m_μ/m_e (E8) | 206.769861 | 206.768283 | 7.6e-6 | 4 |
 | 4 | L4-3 | m_H (GeV) | 125.199 | 125.20±0.11 | 1.1e-5 | 4 |
@@ -343,3 +351,5 @@ Every number in this index has a table witness. Use it.
 
 Free parameter: m_e = 0.511 MeV (absolute energy scale only).
 All dimensionless ratios are parameter-free.
+
+Note on verification coverage: the independent_verify.py script displays 18 comparisons — the 5 constant rows except m_μ/m_e (row 3), all quark/lepton/angle rows, and Λ (row 19), including the electron anchor. Rows 3 (m_μ/m_e) and 18 (m_τ/m_μ) are NOT computed directly by the script; they are derived from the displayed lepton masses. No row is independently verified beyond what the script prints.

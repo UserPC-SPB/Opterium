@@ -6,24 +6,24 @@ This section defines a relational ontology where arithmetic is navigation throug
 
 | file | what | ~tokens |
 |---|---|---|
-| `APPENDIX_MATH.md` | Mathematical appendix supporting derivations and formal proofs. | ~350 |
+| `APPENDIX_MATH.md` | Mathematical appendix supporting derivations and formal proofs. | ~400 |
 | `AnchorFile_SuperTable_v1.0.json` | Multiplication table structure serving as the navigational language base. | ~2 600 |
-| `Borisov_K_theory.md` | Core theoretical framework detailing the K-theory derivation process. | ~22 550 |
-| `CRITIQUE.md` | Critical analysis addressing potential objections to the theory. | ~900 |
-| `New_Peano.md` | Reformulation of Peano axioms within this relational ontology. | ≈6.5k |
-| `helpdoc.py` | Helper documentation script providing additional context and explanations. | ~14 200 |
-| `independent_verify.py` | Python script for independent verification of theoretical claims. | ~5 650 |
-| `nav_index.md` | Structural index mapping navigation paths within the relational space. | ~4 050 |
-| `opterium_v1.0_spec.txt` | Technical specification document for the Opterium system version 1.0. | ~12 850 |
-| `outside_AI_opinion.md` | Expanded outside-AI reading of the framework: conceptual account plus critical review (expanded 2026-12-03). | ~19 600 |
-| `readme_supplement.md` | Supplementary details extending the main README documentation. | ~3 250 |
-| `README.md` | Compact reading guide and mandatory onboarding protocol for the repository. | ~1 000 |
+| `Borisov_K_theory.md` | Core theoretical framework detailing the K-theory derivation process. | ~28 900 |
+| `CRITIQUE.md` | Critical analysis addressing potential objections to the theory. | ~1 100 |
+| `New_Peano.md` | Reformulation of Peano axioms within this relational ontology. | ~7 400 |
+| `helpdoc.py` | Helper documentation script providing additional context and explanations. | ~16 900 |
+| `independent_verify.py` | Python script for independent verification of theoretical claims. | ~6 300 |
+| `nav_index.md` | Structural index mapping navigation paths within the relational space. | ~5 100 |
+| `opterium_v1.0_spec.txt` | Technical specification document for the Opterium system version 1.0. | ~13 800 |
+| `outside_AI_opinion.md` | Expanded outside-AI reading of the framework: conceptual account plus critical review (expanded 2026-12-03). | ~20 000 |
+| `readme_supplement.md` | Supplementary details extending the main README documentation. | ~3 900 |
+| `README.md` | Compact reading guide and mandatory onboarding protocol for the repository. | ~1 300 |
 
-Total: ~93 500 tokens for everything (table rows, including this guide).
+Total: ~107 700 tokens for everything (table rows, including this guide).
 
 ## Reading paths
 
-- **Surface:** just want to know what this theory is (no audit, no verification)? Read `outside_AI_opinion.md` (~19 600 tokens) — an outside AI's expanded reading: conceptual account plus critical review. Note it is no longer a cheap surface file (76 KB / 1 274 lines); the deep path is often a better fit for a large budget.
+- **Surface:** just want to know what this theory is (no audit, no verification)? Read `outside_AI_opinion.md` (~20 000 tokens) — an outside AI's expanded reading: conceptual account plus critical review. Note it is no longer a cheap surface file (78 KB / 1 274 lines); the deep path is often a better fit for a large budget.
 - **Deep (verified):** start here (you are), then:
 
   1. `AnchorFile_SuperTable_v1.0.json`
@@ -53,14 +53,14 @@ Complete all ten operations on the AnchorFile; state each witness:
 - OP-6: Is 7 prime? -> yes, witness exactly 1 pair ["1:7"]
 - OP-7: gcd(6, 8) -> 2, witness prim=[3,4,2] → scale=2
 - OP-8: Verify P=(S²−D²)/4 for cell 3:7 -> identity holds, witness ΔT=0
-- OP-9: π ratio without decimal π -> "1:4" present, witness Circle/square ratio lives here
+- OP-9: π ratio without decimal π -> symbolic π/4 lens on a square (external spec §6A), witness Circle/square ratio is a declared lens, not a table entry
 - OP-10: Zero has no witnesses in ℕ₊² -> no pair (x>0, y>0) gives product 0, witness ΔT=0
 
 ## Judge only by closures
 
 A lens is a temporary starting point either verified globally or discarded; it is not a new axiom/type/claim. Do not debate it - check whether the chain closes.
 
-A result is proven when at least 3 independent geometric paths arrive with dT=0. Independence means different building blocks. Proven always means routes converge, never means follows from an unverified axiom.
+A result is proven when at least 3 geometric paths arrive with dT=0. Independence means different building blocks — routes are not automatically independent merely because they return matching values (external spec §9.3); independence must be declared and checked. Proven always means routes converge, never means follows from an unverified axiom.
 
 ## Rules
 
@@ -72,4 +72,8 @@ A result is proven when at least 3 independent geometric paths arrive with dT=0.
 
 - Read THIS file first; then pick a path above. Budget table: lines/tokens per file.
 - Claims with witnesses and closures: `nav_index.md`. Never trust a claim without its witness.
+- **General introduction to Opterium: read `outside_AI_opinion.md` completely.** It is the prepared, integrated overview — the preferred low-cost source for introductory questions. Do not reconstruct the theory from the entire repository unless the user asks for a deep audit or a specific claim requires deeper evidence.
+- Targeted questions: use `nav_index.md` and targeted source sections; inspect implementation/tests only if implementation is part of the question.
+- Full audit/repair: follow the complete reading protocol and inspect all required materials — no sampling.
 - Text files are UTF-8 (BOM in 4 of 12 files). Section branch: v3.1-clean.
+- Audit reports (2026-12-03): `audit/GEOMETRIC_FACT_AUDIT.md` (geometric reconstruction + verified facts), `audit/CORRECTION_REPORT.md` (what was corrected), `audit/OPEN_BRIDGES.md` (unresolved transitions), `audit/RELEASE_READINESS.md` (release checklist). Read these before an audit or release decision.

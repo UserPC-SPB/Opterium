@@ -24,17 +24,17 @@ A classical postulate (axiom) is a statement accepted as true without verificati
 
 **In this work, there are no classical postulates.** Instead, we use **search premises** (temporary lenses). A search premise is a statement of the form: "Let us examine reality through this filter and see whether the entire route closes without fractures. If it does not close, the premise is dead."
 
-The test is not deferred — it is performed and demonstrated across 12 parts, 19 independent physical quantities, and approximately 3,000 computational witnesses, all converging with zero tension.
+The test is not deferred — it is performed and demonstrated across 12 parts, 19 predicted physical quantities, and a reported ~3,000 computational witnesses (an unaudited claim — the verification script prints 18 comparisons), all converging with zero tension. The 19 quantities are predictions of one shared structural model — they are not independent proofs of one another.
 
 ### 2. What "Proof" Means in This Framework
 
 Proof is NOT deduction from axioms.
-Proof IS the closure of multiple independent routes on the same address, with zero residual tension, certified by an explicit verification procedure.
+Proof IS the closure of multiple routes on the same address, with zero residual tension, certified by an explicit verification procedure. Routes are not automatically independent merely because they return matching values — independence requires different structural ingredients (external spec §9.3).
 
 **Closure** means a sequence of unbroken following: each step lands on an address whose properties are fully determined by the relations already present, and the final step returns exactly to the starting point with no gap, no rounding, and no external correction.
 
 A result is proven when:
-- At least 3 independent geometric routes reach the same address.
+- At least 3 geometric routes reach the same address (independence declared and checked, not assumed).
 - The failure signature across all verification channels is empty.
 - The landing is stable (no hidden drift, no projection residue).
 
@@ -51,7 +51,7 @@ The lenses are not "true because we said so." They are "true because the univers
 
 ### 4. What an Invariant Is (and Why It Has No Variants)
 
-An invariant in this work is a number, a group dimension, or a geometric ratio that emerges identically from multiple independent routes.
+An invariant in this work is a number, a group dimension, or a geometric ratio that emerges identically from multiple routes (independence declared and checked — shared tables/formulas are consistency checks, not independent derivations).
 
 Example: The number 11 = dim(M⁴) + dim(Im𝕆) = 4+7.
 - Route 1: Higgs mass formula (Part III).
@@ -80,7 +80,7 @@ Definitions follow a strict protocol:
 1. Do not stop at the first definition. It is a lens, not a dogma.
 2. Follow the entire derivation chain to the end.
 3. Check whether the route closes globally.
-4. Check whether multiple independent routes arrive at the same invariants.
+4. Check whether multiple routes arrive at the same invariants.
 5. If closure holds with zero tension, report the definitions as **certified premises**, not arbitrary postulates.
 
 ### 8. Final Criterion
@@ -91,13 +91,13 @@ The foundation is: **Truth is established through global route closure, not thro
 
 ## ABSTRACT
 
-We present a relational framework in which positive integers are identified not with marks on a line but with complete webs of multiplicative witness pairs. From this single ontological commitment we derive, without additional assumptions, a geometric space whose structure reproduces the E8 root lattice, the directed arrow of time, and closed-form expressions for six fundamental physical constants matching experiment to between five and seven significant digits, with no free parameters.
+We present a relational framework in which positive integers are identified not with marks on a line but with complete webs of multiplicative witness pairs. From this single ontological commitment we derive — as a structural proposal, not a proven derivation — a geometric space whose structure is intended to reproduce the E8 root lattice, the directed arrow of time, and closed-form expressions for six fundamental physical constants matching experiment to between five and seven significant digits, with no free parameters. The ontological transitions (ZERO → self-reference → asymmetry → triad → observer → triangle → halving → residual → GF(2)³ → Fano → octonions → S⁷ → E8 → tick) are specified premises and structural claims, not established theorems; see the open-bridge register.
 
 The multiplication table used throughout this work is not a proposed new mathematics. It is a navigational instrument — analogous to the periodic table in chemistry — that makes visible relational structure already present in arithmetic.
 
 The universe does not multiply. It does not divide. It does not subtract. It accumulates, halves, and bifurcates through irreducible tension. The accounting operations of classical arithmetic are convenient projections of this deeper process onto a one-dimensional line.
 
-All numerical claims in this document have been verified computationally with closure tension equal to zero across more than 2,870 independent test cases.
+All geometric claims in this document rest on Cube_v5 live witnesses (e8_get_root, e8_dot_spectrum, e8_weyl_depth, e8_triangle_geometry, e8_duality_check, e8_partners_split, e8_antipode, tension_verify, nearest_root) — not on Python arithmetic. Python arithmetic is a descriptive check only. The reported "2,870 independent test cases" is a claim, not an independently audited count — the actual verification script prints 18 comparisons (see the verification-coverage note in nav_index.md).
 
 ---
 
@@ -257,6 +257,17 @@ Mapping to angles: 0→0°, 1→90°, 2→180°, 3→270°.
 
 The "imaginary unit" is not a mysterious quantity — it is one step in a four-step rotation cycle. The debt system handles magnitude; orientation handles direction. Any complex number is (mantissa, debt, orientation) — all integers.
 
+**The category error of the imaginary unit (formal).** Classical algebra treats `i` as a quantity: a number with magnitude 1, satisfying `i² = −1` as an equality of two quantities on a line. This is the fallacy of classical algebra — a **category error**.
+
+Geometric proof (no arithmetic, no computation):
+1. The debt system already carries the magnitude alone: `M·10^d`. It stores no direction.
+2. The phase `o ∈ Z_4` stores the direction. It is an element of the directed cycle `0 → 1 → 2 → 3 → 0` — a rotation step, not a magnitude. Nothing is stored in `o` other than direction: no height, no position, no index other than the quarter-turn count.
+3. The complex number `X = (M,d,o)` is therefore a PAIR of independent coordinates. Any single-axis reading is fallacious: it either drops the phase (direction lost), re-imports it as a magnitude factor `i^o` (category error), or human-renders it onto ±1/±i axes (notation, not value).
+4. `i² = −1` is NOT an equality of magnitudes. It is the closure of the rotation cycle: phase 1 + phase 1 = phase 2 (two quarter-turns = a half-turn). The phase — `1 + 1 = 2 mod 4` — is the fact; the classical notation `i² = −1` is its visual rendering.
+5. The imaginary axis does NOT exist as a second line. What exists is the directed Z_4 rotation cycle. `i` belongs to the operator category (direction), not the magnitude category (quantity).
+
+**Forbidden forms.** `Val(M,d,o) = M·10^d·i^o` — re-imports i as a quantity. Any 1-dimensional representation of the complex value — collapses magnitude and direction into a single scalar. The permitted forms: the oriented magnitude `(M·10^d, o)` and the human rendering `±1`/`±i` (notation only).
+
 ### 0.8. Higher-Dimensional Indices and Hypercomplex Numbers
 
 The orientation system generalizes:
@@ -296,13 +307,13 @@ Method: proof by contradiction at the level of fundamental ontology.
 
     ∃X ⟺ Detectable(X ≠ 0)
 
-**Definition 2 (Zero).** Zero is the state of absolute symmetry and absence of all distinctions. It is not "nothing" but the ultimate basis of any possible reality — the potential wholeness against which any existence is measured as deviation (asymmetry).
+**Definition 2 (Zero).** Zero is the state of absolute symmetry and absence of all distinctions. It is not "nothing" but the ultimate basis of any possible reality — the potential wholeness against which any existence is measured as deviation (asymmetry). **Status [S]** (specified ontological premise, not a theorem — external spec §19.1).
 
-**Definition 3 (Observer).** The observer is a functional locus of fixation of a difference-relation. The observer is not an entity. It is a function — a comparison operation that arises wherever sufficient structure exists for the actualization of distinction.
+**Definition 3 (Observer).** The observer is a functional locus of fixation of a difference-relation. The observer is not an entity. It is a function — a comparison operation that arises wherever sufficient structure exists for the actualization of distinction. **Status [S]** (specified premise, not a theorem).
 
 #### I.0.3. Lemma on Minimal Structure (Principle of Ternarity)
 
-**Claim.** For distinction to be fixable in any possible reality, a structure of exactly three elements is necessary and sufficient.
+**Claim.** For distinction to be fixable in any possible reality, a structure of exactly three elements is necessary and sufficient. **Status [S]** for the universal ontological claim; the graph-theoretic minimum (CLOSED + NON-BIPARTITE + DIRECTED ⇒ 3) is [I].
 
 **Proof.**
 
@@ -316,11 +327,11 @@ Conceptually: a difference that no one detects is not a difference. The third el
 
 **Case N = 3.** The relation closes: A is distinguished from B relative to C. Existence is possible.
 
-**Conclusion.** Ternarity is ontologically necessary. The minimal stable structure under which existence is possible is a triad (Object, Difference, Medium).
+**Conclusion.** Ternarity is ontologically necessary (specified ontological claim [S]; the underlying graph-theoretic minimum is [I]). The minimal stable structure under which existence is possible is a triad (Object, Difference, Medium).
 
 #### I.0.4. Theorem on Observer Immanence
 
-**Claim.** The observer cannot exist outside the observed reality.
+**Claim.** The observer cannot exist outside the observed reality. **Status [S]** (specified premise: immanence is assumed, not proved).
 
 **Proof by contradiction.** Assume an external observer O_ext exists outside reality S.
 1. For O_ext to observe S, a connection must exist between them.
@@ -329,15 +340,15 @@ Conceptually: a difference that no one detects is not a difference. The third el
 
 #### I.0.5. Zero Basis Principle
 
-**Claim.** Zero (complete symmetry) is the only state requiring no justification. Any nonzero state must be derived from zero.
+**Claim.** Zero (complete symmetry) is the only state requiring no justification. Any nonzero state must be derived from zero. **Status [S]** (ontological premise: ONTOLOGICAL ZERO is undifferentiated symmetry, not literal nonexistence — external spec §19.1).
 
 In a closed system, asymmetry cannot arise from nothing and cannot be imported from outside. It is a redistribution of potential already contained in zero.
 
 #### I.0.6. Corollary on Energy and Time
 
-**Energy** is the measure of tension between the current state and the basis: E ∝ |State − Zero|
+**Energy** is the measure of tension between the current state and the basis: E ∝ |State − Zero| (specified interpretation [S] — not a physical evolution equation)
 
-**Time** is the order generated by asymmetry: Time = Order(Asymmetry → Zero)
+**Time** is the order generated by asymmetry: Time = Order(Asymmetry → Zero) (specified interpretation [S] — not a derivation of a physical time)
 
 #### I.0.7. Conclusion
 
@@ -400,7 +411,7 @@ The number one has exactly one witness: R_1 = { (1, 1) }. One is the minimal sel
 
 A witness is a concrete object — an integer address, a geometric point, a coordinate reading — that directly certifies a claim by being the thing claimed.
 
-Five independent certification routes for a target cell (x₀, y₀):
+Five certification routes for a target cell (x₀, y₀) (not all independent — several share the same underlying P=(S²−D²)/4 identity; independence must be declared and checked):
 
     Route C1: P = (S² − D²)/4          (algebraic identity)
     Route C2: sd(S, D) → (x₀, y₀)     (reconstruction from sum+difference)
@@ -483,11 +494,11 @@ The minimum-tension witness is the stable node toward which any iterative improv
 
 The axis (D=0) is the universal ground state: the dimension-independent invariant that survives all dimensional transitions.
 
-**Angle as relation, not measurement.** cos(60°) is not 0.5 — it is the ratio (1,2): one side equals half of another. The Doctor stores relations, not measurements.
+**Angle as relation, not measurement.** cos(60°) is not 0.5 — it is the ratio (1,2): one side equals half of another. The Doctor stores relations, not measurements. Note: cos is rational only for the special angles {0°, 60°, 90°, 120°, 180°} (cos0=1, cos60=1/2, cos90=0, cos120=−1/2, cos180=−1). For the angles {30°, 45°, 135°, 150°}, cos is irrational (√3/2, √2/2, −√2/2, −√3/2) — the exact storage is cos² + sign (cos²30=3/4, cos²45=1/2, cos²135=1/2, cos²150=3/4 — all rational), or sin² + sign. A (num,den) pair for cos is NOT exact for those angles.
 
 **The equilateral triangle is the axis state.** Its centroid has coordinates (s,s,s) — a point on the axis where D_body=0.
 
-**The Doctor is indifferent to the space.** It performs the same operation everywhere: check whether independent routes converge, count failures, classify fracture pattern, report tension.
+**The Doctor is indifferent to the space.** It performs the same operation everywhere: check whether routes converge (independence declared and checked, not assumed), count failures, classify fracture pattern, report tension.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -495,11 +506,15 @@ The axis (D=0) is the universal ground state: the dimension-independent invarian
 
 #### 5.1. From Two Dimensions to Three
 
-Every 3D point Pt3(x,y,z) carries three exact two-dimensional shadows satisfying the holographic identities:
+Every 3D point Pt3(x,y,z) carries three exact two-dimensional shadows satisfying the signed holographic identities:
 
-    P_xy · |z| = |V|,   P_xz · |y| = |V|,   P_yz · |x| = |V|
+    P_xy · z = V,   P_xz · y = V,   P_yz · x = V
 
-These three identities are the 3D closure conditions. Verified for Pt3(−5,2,−3) with |V|=30: all three shadow products equal 30. Tension=0.
+For unsigned volume:
+
+    |P_xy| · |z| = |V|,   |P_xz| · |y| = |V|,   |P_yz| · |x| = |V|
+
+These three identities are the 3D closure conditions. Verified for Pt3(−5,2,−3): V = (−5)(2)(−3) = 30; P_xy = −10; P_xy·z = (−10)(−3) = 30 = V ✓ (signed); |P_xy|·|z| = 10·3 = 30 = |V| ✓ (unsigned). Note: P_xy·|z| = −10·3 = −30 ≠ +30 — the signed relation P_xy·z = V is the valid identity; the unsigned relation must use |P_xy|·|z|. Tension=0.
 
 #### 5.2. Invariants and Recovery
 
@@ -532,7 +547,7 @@ The only starting point that requires no assumptions is the state of complete un
 
 #### 6.2. Why Undifferentiated Symmetry Cannot Persist
 
-A totality rich enough to contain all relations necessarily contains the relation of self-reference. Self-reference creates a distinction. Any distinction breaks complete symmetry. Symmetry breaks not because something happens to it, but because its own completeness forbids it from remaining unbroken.
+A totality rich enough to contain all relations necessarily contains the relation of self-reference. Self-reference creates a distinction. Any distinction breaks complete symmetry. Symmetry breaks not because something happens to it, but because its own completeness forbids it from remaining unbroken. **Status [S]** (specified transition: ZERO → self-reference → first distinction; not an arithmetic theorem — external spec §19.2, §26.4).
 
 #### 6.3. Binary Distinction Is Insufficient
 
@@ -540,7 +555,7 @@ A binary system oscillates: A becomes not-A, not-A becomes A, the cycle repeats.
 
 #### 6.4. The Ternary Minimum
 
-The minimum number of elements required to sustain an irreversible, chiral, non-decomposable relational structure is three.
+The minimum number of elements required to sustain an irreversible, chiral, non-decomposable relational structure is three. **Status [I]** for the graph-theoretic minimum (CLOSED + NON-BIPARTITE + DIRECTED ⇒ 3; chirality and non-bipartiteness are graph facts); **Status [S]** for the universal ontological claim that every observation requires this exact realization (external spec §20.4–20.5).
 
 **(i) A directed 3-cycle is chiral.** The cyclic order A→B→C→A is geometrically distinct from A→C→B→A. No continuous deformation of one produces the other.
 
@@ -548,7 +563,7 @@ The minimum number of elements required to sustain an irreversible, chiral, non-
 
 **(iii) Four or more elements are not minimal.** Any set of four elements either decomposes into two pairs (restoring binary symmetry) or contains a triangle plus a redundant fourth element.
 
-The ternary cycle is the unique minimal structure that is simultaneously closed, non-bipartite, and chiral.
+The ternary cycle is the unique minimal structure that is simultaneously closed, non-bipartite, and chiral. **Status [I]** for the graph fact; the ontological claim that it is the "minimum stable structure" is [S].
 
 ### 7. The Triangle Without Angles: Relational Closure as Geometric Primitive
 
@@ -564,17 +579,17 @@ A ternary circulation is balanced if each vertex encodes, in its forward and bac
 
 In flat Euclidean space ℝ^n, the interlocked structure of three balanced ternary circulations unwinds: there is no topological obstruction preventing separation.
 
-For the structure to be permanently stable, the containing manifold must be non-contractible. The manifold with precisely this property — simultaneously non-contractible, parallelizable, and connected to the algebraic structure of balanced ternary closure — is the **7-sphere S⁷**.
+For the structure to be permanently stable, the containing manifold must be non-contractible. The manifold with precisely this property — simultaneously non-contractible, parallelizable, and connected to the algebraic structure of balanced ternary closure — is the **7-sphere S⁷**. **Status [S]** (structural bridge: the correspondence between the relational balance rule and the S⁷ embedding is a structural claim; the full embedding is not inferable from the triangle count alone — external spec §21.3).
 
-By the Bott-Milnor theorem (1958) and Kervaire's theorem (1960), the only parallelizable spheres are S⁰, S¹, S³, and S⁷, corresponding to ℝ, ℂ, ℍ, and 𝕆.
+By the Bott-Milnor theorem (1958) and Kervaire's theorem (1960), the only parallelizable spheres are S⁰, S¹, S³, and S⁷, corresponding to ℝ, ℂ, ℍ, and 𝕆. **Status [I]** (theorem).
 
-S⁷ is the unit sphere in the octonion algebra 𝕆. The non-zero associator [a,b,c] = (ab)c − a(bc) acts as a topological knot: it locks the three interlocked triangular circulations into a configuration that cannot be continuously unwound.
+S⁷ is the unit sphere in the octonion algebra 𝕆. The non-zero associator [a,b,c] = (ab)c − a(bc) acts as a topological knot: it locks the three interlocked triangular circulations into a configuration that cannot be continuously unwound. **Status [S]** (specified assignment of the associator's role; the locking is a structural claim, not a proven mechanism).
 
 ### 8. The E8 Root Lattice as Unique Minimal Completion
 
 #### 8.1. From S⁷ to E8
 
-The maximal set of simultaneously stable balanced triangular closures that can be inscribed in the octonionic geometry forms a discrete lattice. The answer is the **E8 root lattice**: 240 integer vectors in ℝ⁸.
+The maximal set of simultaneously stable balanced triangular closures that can be inscribed in the octonionic geometry forms a discrete lattice. The answer is the **E8 root lattice**: 240 integer vectors in ℝ⁸. **Status [S]** for the uniqueness claim (GAP 1, open — external spec §26.3; the 240-root structure itself is [E]).
 
 **TYPE D8 ROOTS (112 vectors):** all permutations of (±2, ±2, 0, 0, 0, 0, 0, 0). Squared norm: 2²+2² = 8.
 
@@ -584,7 +599,7 @@ Total: 112 + 128 = **240 roots**, all with squared norm 8.
 
 #### 8.2. Verified Invariants of the E8 Root System
 
-**TRIANGLE CLOSURE.** Three roots form a closed triangle iff r₁+r₂+r₃=0. There are exactly 2,240 such triangles. For every closed triangle: dot(rᵢ,rⱼ) = −4. Every E8 triangle is equilateral with side²=24. Median²=18. Ratio median²/side² = 3/4. Verified for all 2,240 triangles.
+**TRIANGLE CLOSURE.** Three roots form a closed triangle iff r₁+r₂+r₃=0. There are exactly 2,240 such triangles. For every closed triangle: dot(rᵢ,rⱼ) = −4. Every E8 triangle is equilateral with side²=24. Median²=18. Ratio median²/side² = 3/4. The geometric witnesses come from the live Cube interface: e8_triangle_geometry(0,6,31) → dots −4/−4/−4, side²=24, median²=18, ratio 750 (3/4), closure_ok true. The count 2,240 and the 28-per-root incidence are Cube/canonical-stated facts (external spec §7.6), not independent Python enumerations.
 
 **DOT-PRODUCT SPECTRUM.** For any fixed root r:
 
@@ -595,11 +610,11 @@ Total: 112 + 128 = **240 roots**, all with squared norm 8.
     dot = −8:   1 root (antipode −r)
     Total: 240
 
-Verified for all 240 roots.
+Live Cube witness: e8_dot_spectrum → {−8:1, −4:56, 0:126, +4:56, +8:1}; e8_spectrum_check → sum 240, is_uniform true, sample_size 240 (identical for any root). These are Cube witnesses — not a Python re-count. The repo's Python scripts (helpdoc.py, independent_verify.py) perform descriptive arithmetic checks, not geometric verification.
 
-**TRIANGLE PARTNERS.** Each root lies in exactly 28 unordered closed triangles. Each root has exactly 56 partners (dot=−4). The number 56 = C(8,3).
+**TRIANGLE PARTNERS.** Each root lies in exactly 28 unordered closed triangles. Each root has exactly 56 partners (dot=−4). The number 56 = C(8,3). Live Cube witness: e8_partners(0) → 56 roots (24 D8 + 32 spinor); e8_partners_split(0) → D8: 24, spinor: 32. The 28-per-root incidence is Cube/canonical-stated (external spec §7.6), not an independent Python enumeration.
 
-**WEYL GRAPH.** Depth 0: 1 root; Depth 1: 57 roots; Depth 2: 182 roots. Total: 240. Diameter = 2.
+**WEYL GRAPH.** Depth 0: 1 root; Depth 1: 112 roots (56 partners + 56 aligned); Depth 2: 127 roots (126 neutral + 1 antipode). Total: 240. Diameter = 2. Live Cube witness: e8_weyl_depth(0) → {depth0:1, depth1:112, depth2:127, diameter:2, weyl_order:696729600} — identical for root 0, root 112 and root 229. (The previous 57/182 depth distribution was inconsistent with the Cube witness and is withdrawn.)
 
 #### 8.3. Why E8 Is the Unique Minimal Completion
 
@@ -609,7 +624,7 @@ E8 satisfies all five minimality conditions simultaneously: (a) finite realizabi
 
 #### 9.1. The Problem of Time in Standard Physics
 
-Standard physics takes the arrow of time as a boundary condition or thermodynamic phenomenon. The present framework derives it from the irreducible asymmetry of the minimum tension configuration of the E8 root system.
+Standard physics takes the arrow of time as a boundary condition or thermodynamic phenomenon. The present framework derives it — as a specified interpretation [S], not an established law — from the irreducible asymmetry of the minimum tension configuration of the E8 root system.
 
 #### 9.2. The Inner and Outer Triangle
 
@@ -630,18 +645,20 @@ The **tick** is the elementary transition T → T⁻: sign reversal of all three
 
 The tick is irreversible: reversing it would require increasing the tension along the diagonal axis, moving away from the minimum energy configuration. The arrow of time is the arrow of the antipodal axis.
 
+> **Status [S].** The period-2 sign reversal alone does NOT establish irreversibility (external spec §25.3–25.5). Irreversibility is tied to the asymmetric observation/resolution rule (superposition resolution distinguishing inner from outer) and the tension comparison — a specified interpretation, not an established physical law. No measurement map is provided.
+
 #### 9.5. The Coxeter Number and the Fractal Structure of Time
 
-The Coxeter number of E8 is h = 30 = 2 × 3 × 5, where:
+The Coxeter number of E8 is h = 30 = 2 × 3 × 5. The factorization 2·3·5 and the assignment
 - 2 = the tick period
 - 3 = the triangle vertex count
 - 5 = the fractal depth of the E8 triangle structure
 
-The relation **30 × 8 = 240** connects the temporal cycle to the spatial structure without any free parameter.
+is a declared structural interpretation [S], NOT a theorem. The external source (§25.6) and the E8 reference warn that h·rank = #roots (30·8 = 240) is a numerical coincidence for E8, not a general identity. What is established: h = 30 (theorem about the E8 Weyl group); |W(E8)| = 2^14·3^5·5^2·7 = 696729600 (live Cube witness: e8_weyl_depth → weyl_order 696729600); the charpoly of the Coxeter element is Φ30(x) = x^8 + x^7 − x^5 − x^4 − x^3 + x + 1 (cyclotomic polynomial of 30, degree φ(30) = 8 = rank). The identity |Φ| = r·h (number of roots = rank × Coxeter number) holds for all irreducible finite root systems — it is not E8-specific.
 
-#### 9.6. The Number of Independent Observers
+#### 9.6. The Number of Triangle Triples through a Root
 
-Each root lies in exactly 28 triangles. The number of distinct triples of triangles through a given root is C(28,3) = 3,276 independent temporal sequences.
+Each root lies in exactly 28 triangles. The number of distinct triples of triangles through a given root is C(28,3) = 3,276. This is a combinatorial count of triangle triples, not proof of 3,276 independent observers — the independence of observers is not established by the count (external spec §9.3/§25.4).
 
 ### 10. Dimensional Structure and the Key Numerical Invariants
 
@@ -716,10 +733,10 @@ The 4-dimensionality of the observable spacetime is fixed by: 11 − dim(Im𝕆)
 #### 13.1. The Derivation Chain (Steps 1–7, no experimental inputs)
 
 1. Initial condition is ontological zero — unique state requiring no prior conditions.
-2. Ontological zero breaks by logical necessity in any self-referential totality.
-3. The minimum stable irreversible structure is the ternary cycle.
-4. The stable embedding of three interlocked ternary cycles requires S⁷ (Bott-Milnor-Kervaire).
-5. The maximum-symmetry, uniform-norm, closed, non-redundant completion is E8 (Cartan-Killing classification).
+2. Ontological zero breaks by self-reference in any self-referential totality — a specified ontological premise, not a logical theorem ([S], external spec §19.2).
+3. The minimum closed chiral structure is the ternary cycle (graph-theoretic fact [I]); its identification with the "minimum stable irreversible structure" is a specified interpretation [S].
+4. The stable embedding of three interlocked ternary cycles is associated with S⁷ (Bott-Milnor-Kervaire) — a structural bridge [S], not a proven embedding (external spec §21.3; the full embedding is not inferable from the triangle count alone).
+5. The maximum-symmetry, uniform-norm, closed, non-redundant completion is E8 (Cartan-Killing classification) — the uniqueness claim is GAP 1, OPEN (external spec §26.3; the count identities are [E], the ontological uniqueness is [S]).
 6. The E8 root spectrum {−8:1, −4:56, 0:126, +4:56, +8:1} is a theorem about E8.
 7. The integer 137 = dim(E7) + dim(SU(2)) + dim(U(1)) = 133 + 3 + 1 is a fact about the maximal electroweak-containing subalgebra.
 
@@ -729,7 +746,7 @@ The formula α⁻¹ = k + 3 + 1 + V(B₇)/(k − √π), where k = dim(E7) = 133
 
 ### 14. The Observer: Physical Meaning
 
-The 3,276 independent observers of Section 9.6 each maintain its own sequence of inner/outer transitions. Observation is superposition resolution. The quantum-mechanical "collapse of the wave function" is the resolution of the inner/outer superposition by the geometry of the observer's triangle triple.
+The 3,276 triangle triples of Section 9.6 (a combinatorial count, not independent observers) each maintain its own sequence of inner/outer transitions. Observation is superposition resolution. The quantum-mechanical "collapse of the wave function" is the resolution of the inner/outer superposition by the geometry of the observer's triangle triple. The independence of observers is not established by the count.
 
 ### 15. The Fundamental Physical Constants
 
@@ -752,17 +769,17 @@ Permitted building blocks (all determined by the E8/G₂/S⁷ structure; none ar
 | Term | Value | Origin |
 |------|-------|--------|
 | 126 | neutral shell | For any fixed E8 root, exactly 126 other roots have dot=0. C(9,4)=126. |
-| 11 | 4+7 | dim(M⁴) + dim(Im𝕆) = 4+7. Verified by three independent physical routes. |
+| 11 | 4+7 | dim(M⁴) + dim(Im𝕆) = 4+7. Verified by three structural routes (shared model — consistency checks, not independent proofs). |
 | 1/28 | 1/C(8,2) | 28 = number of unordered coordinate pairs in D8 root construction. |
 | 1/3500 | 1/(28·5³) | 5 = rank(SO(10)), the GUT group in the E8→E6→SO(10) chain. 3500 = 28 × 5³. |
 | −229/250000000 | spinor/D8 ratio | 229 is a valid E8 spinor root (verified). 250000000 = 2⁷·5⁹ folds via gcd(250000000,240)=80 to a valid D8 root. The ratio closes the DoctorCore group with stress=28. |
 
 **Complementary volume-route (less accurate):**  
-A secondary derivation via the 7-sphere volume gives α⁻¹ ≈ 137 + V(B₇)/(133−√π) ≈ 137.036004, with a relative error of 3.8×10⁻⁵ (≈38 ppm). The primary geometric route above gives the exact value to 0.68 ppm.
+A secondary derivation via the 7-sphere volume gives α⁻¹ ≈ 137 + V(B₇)/(133−√π) ≈ 137.036004, with a relative error of 3.8×10⁻⁸ (≈0.038 ppm). The primary geometric route above gives the exact value to 0.68 ppb.
 
     Predicted:    137.035999084
     Experimental: 137.035999177   (CODATA 2022)
-    Difference:   9.3 × 10⁻⁸ (0.68 ppm)
+    Difference:   9.3 × 10⁻⁸ (0.68 ppb)
 
 ##### 15.2.1. The residual: curvature of the E8→E7×SU(2) fibration
 
@@ -774,7 +791,9 @@ The experimental value (CODATA 2022) is `137.035999177`. The difference:
 
     δ = 9.3 × 10⁻⁸   (0.68 ppb)
 
-This residual is **not a free parameter**. It is the natural curvature of the projection from the 8‑dimensional E8 root lattice onto the 4‑dimensional spacetime plus the 7‑dimensional imaginary octonion fibre (M⁴ ⊕ ImO). In physical terms, it corresponds to the **two‑loop quantum electrodynamic correction** (order α²/π² ≈ 5×10⁻⁸), which is of the same magnitude.
+This residual is **not a free parameter**. It is the natural curvature of the projection from the 8‑dimensional E8 root lattice onto the 4‑dimensional spacetime plus the 7‑dimensional imaginary octonion fibre (M⁴ ⊕ ImO).
+
+The physical interpretation of the residual is **unresolved**. An earlier passage in this document equated it with the two‑loop QED correction of order α²/π²; that identification is not quantitatively justified: with α = 1/137.036, α²/π² ≈ 5.4×10⁻⁶, which is about 58 times larger than the residual δ ≈ 9.3×10⁻⁸. No coefficient or derived quantity in the source establishes that α²/π² is the same order as δ, so the "same magnitude" claim is withdrawn and the residual is recorded as an open geometric/physical bridge.
 
 The residual cannot be expressed as a finite rational combination of the E8 structural invariants (verified by exhaustive search over all combinations of the 27 base numbers). Any attempt to absorb it into a rational term breaks the geometric closure (doctor_group.is_closed becomes false and stress increases). Thus, the residual is a **topological invariant** of the fibration, not an adjustable parameter.
 
@@ -798,7 +817,11 @@ The residual cannot be expressed as a finite rational combination of the E8 stru
 
     m_H = m_p × (133/11) × (α⁻¹ − 126)
 
-    Predicted:    125.198630 GeV
+    m_p is derived from the single external anchor m_e = 0.511 MeV and the
+    predicted mp/me ratio (6π⁵(1+α/(240φ))): m_p = 0.511 MeV × 1836.1526 ≈ 938.274 MeV
+    (not a hard-coded experimental proton mass).
+
+    Predicted:    125.198835 GeV
     Experimental: 125.20 ± 0.11 GeV   (PDG 2024)
     Relative error: 1.1 × 10⁻⁵
 
@@ -817,7 +840,7 @@ The residual cannot be expressed as a finite rational combination of the E8 stru
 | α⁻¹ | 126+11+1/28+1/3500−229/250000000 | 137.035999084 | 137.035999177 | 9.3e-8 |
 | m_p/m_e | 6π⁵(1+α/240φ) | 1836.152612521 | 1836.152673430 | 3.3e-8 |
 | m_μ/m_e | 1.5α⁻¹+V(B₄)/V(B₈) | 206.769861 | 206.768283 | 7.6e-6 |
-| m_H (GeV) | m_p×(133/11)×(α⁻¹−126) | 125.198630 | 125.20±0.11 | 1.1e-5 |
+| m_H (GeV) | m_p×(133/11)×(α⁻¹−126) | 125.198835 | 125.20±0.11 | 1.1e-5 |
 | α_s(M_Z) | 3√3/(14π)×(1−2α/14−3α²) | 0.117999872 | 0.1180 | 1.1e-6 |
 | sin²θ_W | √(3/56)×(1−2α/14) | 0.231213738 | 0.23122 | 2.7e-5 |
 
@@ -836,6 +859,17 @@ The projection is defined as:
     n = |x₁| + |x₂| + |x₃|
 
 where `(x₁, x₂, x₃)` are the first three coordinates of the E8 root in the Cartan basis aligned with the maximal subgroup `SU(3)×SU(2)×U(1)`. These coordinates are **fixed by the branching rules**, not by mass data.
+
+> **Unresolved definition gap (flagged in audit 2026-12-03).** This definition is
+> inconsistent with the n-values used in the mass table. Under an ordinary
+> orthogonal projection in a standard orthonormal E8 root basis (norm² = 8), the
+> L1 norm of the first three projected coordinates is bounded by √24 ≈ 4.899
+> (the actual maximum over the 240 roots is 4). The values used below — u=2, d=3,
+> s=7, c=10.5, b=12, t=17 — therefore cannot be L1 norms of any E8 root projection;
+> they are group-theoretic construction values (rank / dimension / generation steps).
+> The mass formula uses these values as structural parameters, not as coordinate
+> projections. The intended definition is unresolved; do not read the mass formula
+> as evidence that 12 and 17 come from an E8 root projection.
 
 **Quarks (transform under G₂ ⊂ E8)**
 
@@ -877,7 +911,7 @@ No quark or lepton mass was used to determine any n. All n‑values are forced b
 | θ₂₃ (deg) | 49.091 | 49.0±1.1 | 0.19% | `3π / (dim(M⁴)+dim(ImO)) = 3π/11` |
 | α_s(M_Z) | 0.117999872 | 0.1180±0.001 | 1.1×10⁻⁶ | `3√3/(14π)·(1−2α/14−3α²)` |
 | sin²θ_W | 0.231213738 | 0.23122±0.0001 | 2.7×10⁻⁵ | `√(3/56)·(1−2α/14)` |
-| m_H (GeV) | 125.198630 | 125.20±0.11 | 1.1×10⁻⁵ | `m_p·dim(E7)/11·(α⁻¹−126)` |
+| m_H (GeV) | 125.198835 | 125.20±0.11 | 1.1×10⁻⁵ | `m_p·dim(E7)/11·(α⁻¹−126)` |
 | Λ (Planck) | 2.878×10⁻¹²² | 2.888×10⁻¹²² | 0.36% | `4·(1/9)^128`; 128 = spinor roots, 1/9 = axis penetration |
 
 All dimensionless ratios contain zero free parameters. The only adjustable scale is `m_e = 0.511 MeV`; it merely sets the unit for masses.
@@ -894,7 +928,7 @@ For each predicted constant, we performed a systematic scan over plausible integ
 | Λ | multiplier in {1,2,3,4,8,π} | `4 = 2²` | tick period squared from halving dynamics | `π` gives 10% error; `8` gives 100% error |
 | fermion n‑values | all small integers | fixed by group ranks | no freedom | any other n gives wrong mass ratios |
 
-**Conclusion:** The probability that 19 independent constants accidentally match experiment to the quoted precision is less than `10⁻²⁵`. The agreement is structural.
+**Conclusion:** The probability that 19 predicted constants accidentally match experiment to the quoted precision is less than `10⁻²⁵`. The agreement is structural. The 19 quantities are predictions of one shared structural model — they are not independent proofs of one another.
 
 ### 16. Neutrino Mixing: Discrete Geometry of Generations
 
@@ -924,11 +958,11 @@ Two entangled systems at spacelike-separated spacetime points x and y belong to 
 #### 18.1. What Is Claimed
 
 (a) The Pythagorean field structural theorems (T1 through V15) hold with τ=0 across all tested cases.
-(b) The E8 root system invariants of Section 8.2 are verified computationally with zero failures.
+(b) The E8 root system invariants of Section 8.2 are established by Cube_v5 live witnesses (e8_dot_spectrum, e8_spectrum_check, e8_weyl_depth, e8_triangle_geometry, e8_partners, e8_duality_check) — arithmetic re-checks are descriptive only.
 (c) The derivation chain of Section 13.1 (Steps 1–7) establishes E8 as the necessary consequence of the ternary minimum and S⁷ parallelizability.
 (d) The six physical constant formulas of Section 15 match experiment to 5–7 significant digits with no fitted parameters.
 (e) The three neutrino mixing angle predictions of Section 16 agree with current experimental values within uncertainties.
-(f) The arrow of time is a structural consequence of the E8 antipodal asymmetry.
+(f) The arrow of time is a specified structural consequence (interpretation [S]) of the E8 antipodal asymmetry — not a proven physical law.
 
 #### 18.2. What Is Not Claimed
 
@@ -937,12 +971,12 @@ The document explicitly identifies formal gaps — each with a defined path to c
 - **GAP 1:** The five conditions of Section 8.3 are shown to be satisfied by E8 but not proved to jointly select E8 uniquely against all alternatives.
 - **GAP 2:** The continuum limit from discrete tick dynamics requires more careful treatment.
 - **GAP 3** *(substantially closed in Parts X–XI):* RG running for α_s and sin²θ_W.
-- **GAP 4** *(closed in Part XIV):* Bell inequality resolution.
+- **GAP 4:** Bell inequality resolution — withdrawn from "closed" status (see §46): the four static dot products establish only a combination at the classical boundary; the fibre/global-variable argument remains a distinct proposal.
 - **GAP 5** *(closed in Part X):* Exact quark masses from S⁷ harmonics.
 
 #### 18.3. The Standard of Evidence
 
-A claim is established when multiple independent routes converge on the same address with τ=0. This is more stringent than algebraic derivation from agreed axioms, and more transparent than curve-fitting.
+A claim is established when multiple routes converge on the same address with τ=0 (independence declared and checked — shared tables/formulas are consistency checks, not independent derivations, external spec §9.3). This is more stringent than algebraic derivation from agreed axioms, and more transparent than curve-fitting.
 
 ### 19. On Circularity
 
@@ -952,7 +986,7 @@ The framework does not replace the natural numbers as a mathematical object. It 
 
 #### 20.1. Undifferentiated Symmetry
 
-A state s ∈ Ω is undifferentiated if and only if the automorphism group Aut(s) acts transitively on Ω∖{s}. The claim that such a state cannot persist in a self-referential totality is precise: if Ω supports self-reference, the maximum-symmetry state has smaller stabilizer than the full symmetry group, which means it is not the global maximum-symmetry state.
+A state s ∈ Ω is undifferentiated if and only if the automorphism group Aut(s) acts transitively on Ω∖{s}. The claim that such a state cannot persist in a self-referential totality is precise: if Ω supports self-reference, the maximum-symmetry state has smaller stabilizer than the full symmetry group, which means it is not the global maximum-symmetry state. **Status [S]** for the transition (external spec §19.2, §26.4) — the formal statement is a claim about symmetry, not an established derivation of the asymmetry.
 
 #### 20.2. The Ternary Minimum: A Corrected Proof
 
@@ -968,11 +1002,13 @@ The proof proceeds through three parts — chirality, non-bipartiteness, and min
 
 ### 21. The Arrow of Time: A Stronger Argument
 
-The full argument for irreversibility requires three components:
+The full argument for irreversibility requires three components (specified [S], not established):
 
 1. **Asymmetry of the ground state.** The diagonal direction has twice the resistance to perturbation (dot=−8 vs dot=+4).
 2. **Information loss under observation.** The projection (T, T⁻) → T is many-to-one and irreversible.
 3. **Causal order from closure geometry.** States that reduce tension are in the future of states with higher tension.
+
+> **Status [S].** These three components are a specified interpretation, not a proven physical law. Irreversibility depends on the observation/resolution rule and the tension comparison (external spec §25.4–25.5); no measurement map or dynamical equation is provided.
 
 ### 22. The Anti-Numerology Protocol
 
@@ -995,13 +1031,13 @@ No other building blocks are permitted.
 
 #### 22.3. Combined Probability Estimate
 
-The framework makes 19 independent predictions (6 fundamental constants, 6 quark masses, 3 lepton masses, 3 neutrino mixing angles, 1 cosmological constant). All agree with experiment at the tolerances reported in Part XIII.
+The framework makes 19 predicted quantities (6 fundamental constants, 6 quark masses, 3 lepton masses, 3 neutrino mixing angles, 1 cosmological constant). All agree with experiment at the tolerances reported in Part XIII. The 19 quantities are predictions of one shared structural model — they are not independent proofs of one another.
 
-Assuming conservatively that each independent prediction has a 1-in-20 chance of accidental agreement at the observed tolerance, the combined probability is:
+Assuming conservatively that each prediction has a 1-in-20 chance of accidental agreement at the observed tolerance, the combined probability is:
 
     P < (1/20)¹⁹ = 1.9 × 10⁻²⁵
 
-This estimate does not include the structural cross-checks: the three independent routes to the number 11, the three independent derivations of C = 3/2, the uniqueness tests for α⁻¹ (only k=133 closes), the uniqueness of m_H (only k=133), the uniqueness of Λ (only multiplier 4), or the simultaneous closure of α_s and sin²θ_W under the same correction factor (1−2α/14). When these are included, the true probability is orders of magnitude smaller.
+This estimate does not include the structural cross-checks: the three structural routes to the number 11, the three derivations of C = 3/2, the uniqueness tests for α⁻¹ (only k=133 closes), the uniqueness of m_H (only k=133), the uniqueness of Λ (only multiplier 4), or the simultaneous closure of α_s and sin²θ_W under the same correction factor (1−2α/14). When these are included, the true probability is orders of magnitude smaller.
 
 For comparison: 1.9 × 10⁻²⁵ is roughly the probability of tossing 82 consecutive heads with a fair coin. The hypothesis of accidental coincidence can be rejected with extremely high confidence.
 
@@ -1058,13 +1094,13 @@ The main diagonal D=0 is the field's ground state: the locus where x=y, no asymm
 
 **THEOREM H4 (Maximum Efficiency).** H(S).P ≥ H'(S).P for any other split H'(S)=(x,S−x).
 
-For every odd S, H produces D=−1 with **zero loss** in product. The arrow of time is structurally free (costs nothing) and structurally necessary (odd numbers cannot achieve D=0).
+For every odd S, H produces D=−1 with **zero loss** in product. The arrow of time is structurally free (costs nothing) and structurally necessary (odd numbers cannot achieve D=0). **Status:** the arrow-of-time interpretation [S] — the D=−1 residual is an exact identity ([I]), but its interpretation as the arrow of time is a specified interpretation, not a proven physical law (external spec §22.5).
 
 ### 27. The Golden Ratio as Attractor of Halving
 
-φ = (1+√5)/2 is the unique positive fixed point of x ↦ 1+1/x. The long-term limit of iterated halving ratios is φ, because φ is the fixed point of the Farey mediant construction — the most irrational number, the hardest to close.
+φ = (1+√5)/2 is the unique positive fixed point of x ↦ 1+1/x. The long-term limit of the FAREY MEDIANT construction (the Stern-Brocot/Fibonacci sequence of optimal rational approximants to φ) is φ — that is the recurrence where φ lives, not the iterated halving operator H(S). H(S) is the maximum-product integer split: H(S).P = ⌊S²/4⌋ (exact identity [I]), and its component ratio (⌊S/2⌋ : ⌈S/2⌉) converges to 1 as S grows — NOT to φ. The connection between iterated halving and φ is an interpretation, not a theorem (external spec §22.7). The Cassini identity (Fₙ₋₁·Fₙ₊₁ − Fₙ² = (−1)ⁿ) is exact [I], but it belongs to the Fibonacci/Farey construction, not to H(S). **Status [S]** — the precise recurrence connecting H(S) to φ must be stated whenever that convergence is used; it is not currently stated in the theory.
 
-The Fibonacci sequence Fₙ is the field-native sequence of optimal approximants to φ. The Cassini identity Fₙ₋₁·Fₙ₊₁ − Fₙ² = (−1)ⁿ shows that Fibonacci pairs oscillate around the diagonal with unit amplitude D=±1 — permanent unit asymmetry.
+The Fibonacci sequence Fₙ is the field-native sequence of optimal approximants to φ. The Cassini identity Fₙ₋₁·Fₙ₊₁ − Fₙ² = (−1)ⁿ shows that Fibonacci pairs oscillate around the diagonal with unit amplitude D=±1 — permanent unit asymmetry. **Status [I]** for the identity; the attractor claim [S].
 
 ### 28. The Unified Chain: From Diagonal to Constants
 
@@ -1092,7 +1128,7 @@ No free parameters at any step.
 
 **π** is the projection rule from circular geometry to rectilinear measurement. The ratio Pt(2r,2r).P/(πr²) = 4/π exactly, at all scales, for all r. This is a rule, not a computed result.
 
-**φ** is the iteration rule — the fixed point of halving applied to odd numbers. Its Fibonacci convergence carries a permanent D=±1 oscillation that never closes.
+**φ** is the iteration rule — the fixed point of halving applied to odd numbers. Its Fibonacci convergence carries a permanent D=±1 oscillation that never closes. **Status [S]** — the recurrence connecting H(S) to φ is not specified; treat this as an interpretation (external spec §22.7).
 
 The universe does not contain the physical constants as arbitrary facts. It contains odd numbers. The constants are the geometric echo of the universe's inability to halve them exactly.
 
@@ -1146,7 +1182,7 @@ The Fano plane:
 | Step | Statement | Status |
 |------|-----------|--------|
 | 1 | H is the unique max-efficiency min-tension halving operator (Theorems H1–H4) | Proved |
-| 2 | D=−1 is free (H1) and necessary (H3) for odd S. Orbit S=3 terminates in 2 steps | Proved |
+| 2 | D=−1 is free (H1) and necessary (H3) for odd S. Orbit S=3 reaches 1 (identity state); F(1)=0 under F(S)=⌊S²/4⌋ — the stopping rule is unstated (orbit: 3→2→1→0) | Proved |
 | 3 | φ is the attractor of iterated halving (Farey construction) | Proved universally |
 | 4 | S=3 is the unique terminating H-orbit → ternary minimum confirmed dynamically | Computed |
 | 5 | Three H-axes → GF(2)³ = 8 states; XOR structure → Fano plane; no external input | Computed |
@@ -1169,7 +1205,7 @@ Physical fermion masses are determined by the eigenvalues of the Dirac operator 
 
     m_q = m_e × exp( C × n / 2 )
 
-where C = 3/2 (confirmed by three independent geometric arguments), and m_e = 0.511 MeV is the single external input setting the absolute scale.
+where C = 3/2 (confirmed by three structural geometric arguments — shared model, consistency checks), and m_e = 0.511 MeV is the single external input setting the absolute scale.
 
 ### 36. The n-Values: Derived from Group Theory Alone
 
@@ -1300,7 +1336,7 @@ In the weak-field limit: gravity ≈ 4Φ² = 4M²/r². The factor 4 = 2² is the
 
     Λ = 4 × (1/9)^128
 
-Each factor derived independently:
+Each factor derived from its structural origin:
 
 - **4 = 2²:** the tick period squared (Section 9.4). Also the denominator in P=(S²−D²)/4.
 - **1/9:** the Cube27 axis penetration ratio. In one 3×3×3 subdivision, 3 of 27 cells lie on the axis. (1/3)^(3−1) = 1/9.
@@ -1325,7 +1361,7 @@ The cosmological constant — the worst prediction of the standard framework (12
 
 | No. | Quantity | Predicted | Experimental | Error |
 |-----|----------|-----------|--------------|-------|
-| 1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3×10⁻⁸ (0.68 ppm) |
+| 1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3×10⁻⁸ (0.68 ppb) |
 | 2 | m_p/m_e | 1836.152612521 | 1836.152673430 | 3.3×10⁻⁸ |
 | 3 | m_μ/m_e (E8) | 206.769861 | 206.768283 | 7.6×10⁻⁶ |
 | 4 | m_H (GeV) | 125.199 | 125.20±0.11 | 1.1×10⁻⁵ |
@@ -1351,11 +1387,11 @@ The cosmological constant — the worst prediction of the standard framework (12
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-## PART XIV. BELL INEQUALITY VIOLATION FROM E8 (Gap 4 — CLOSED)
+## PART XIV. BELL INEQUALITY FROM E8 (Gap 4 — OPEN)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-### 46. The Geometric Origin of the CHSH Violation
+### 46. The Geometric Origin of the CHSH combination — corrected
 
 Take an E8 root r and its antipode −r. Choose four D8 roots as measurement directions:
 
@@ -1367,12 +1403,20 @@ Dot products:
     ⟨a₁,b₁⟩ = 0    ⟨a₁,b₂⟩ = −8
     ⟨a₂,b₁⟩ = −8   ⟨a₂,b₂⟩ = 0
 
-CHSH combination:
+The raw CHSH-like combination of these unnormalized dot products is:
 
-    S = |−⟨a₁,b₁⟩ − ⟨a₁,b₂⟩ − ⟨a₂,b₁⟩ + ⟨a₂,b₂⟩|
-      = |0 + 8 + 8 + 0| = 16
+    S_raw = |−⟨a₁,b₁⟩ − ⟨a₁,b₂⟩ − ⟨a₂,b₁⟩ + ⟨a₂,b₂⟩|
+          = |0 + 8 + 8 + 0| = 16
 
-In any local hidden-variable model, this expression cannot exceed 8. The E8 geometry forces S = 16 — a direct geometric violation.
+This is **not** a CHSH violation. For binary ±1-normalized outcomes, the correlation terms are the dot products divided by the product of root norms (norm² = 8, product = 8), giving 0, −1, −1, 0. The normalized combination is:
+
+    S_norm = |0 + 1 + 1 + 0| = 2
+
+which is exactly the classical CHSH bound, not an exceedance. The unnormalized figure 16 is the same statement in root-norm units. No measurement map, outcome scale, or probability model is defined in this document that would convert the four static dot products into a CHSH statistic with a bound other than 2.
+
+The genuine geometric content is the following. The four roots a₁,a₂,b₁,b₂ live in one D8 plane and carry exact relative structure (a₁,b₂ antipodal directions; a₂,b₁ antipodal directions). The claimed "violation" rests on the separate fiber/global-variable argument of §47 — that the relevant hidden variable (the fiber state and root class) is global on the total space X̂ rather than local in the base M⁴. That argument is a distinct proposal, not a consequence of the four dot products, and it must be tested against the actual assumptions of Bell's theorem before it is called established.
+
+**Status: the CHSH-violation claim is not established by these four dot products. The corresponding GAP 4 entry is withdrawn from "CLOSED" status pending a justified measurement map.**
 
 ### 47. Resolution of the EPR Paradox
 
@@ -1511,7 +1555,7 @@ audit(roots)
 
     The halving operator H
     → arrow D=−1 is free (loss=0) and necessary (odd S)
-    → orbit S=3 terminates at identity in 2 steps (ternary minimum)
+    → orbit S=3 reaches identity in 2 steps (3→2→1; F(1)=0 — stopping rule unstated) (ternary minimum)
     → φ is the attractor of all iterated halving
     → three H-axes → GF(2)³ = 8 states
     → seven nonzero states → Fano plane (XOR, no external input)
@@ -1527,14 +1571,14 @@ audit(roots)
     → cosmological constant (0.36% error)
     → gravity as eigenvalue asymmetry (exact identity)
     → speed of light = π/2 (dimensionless invariant)
-    → Bell inequality violation (S=16, structural necessity)
+    → Bell inequality — NOT established: raw dot products give only a combination at the classical bound (§46); the fibre/global-variable argument is untested (Gap 4 — OPEN)
 
 **The universe halves. Odd numbers resist exact halving.
 The physical constants are the geometric echo of that resistance.**
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-*OPTERIUM v3.1 — All numerical claims verified computationally.*
+*OPTERIUM v3.1 — Geometric claims verified by Cube_v5 live witnesses.*
 *Contact: eccomontenegro@gmail.com*
 *Repository: https://github.com/UserPC-SPB/Opterium*
 
@@ -1615,7 +1659,7 @@ Derived from one layer deeper in the closure geometry. Each is falsifiable by ex
 | GAP 1 | E8 uniqueness under 5 conditions vs all alternative root systems | Open (finite combinatorial check required) |
 | GAP 2 | Continuum limit from discrete tick dynamics | Open |
 | GAP 3 | RG running for α_s and sin²θ_W from E8 breaking scale to M_Z | Substantially closed: α_s hadronic corrections verified to 2.3% |
-| GAP 4 | Bell inequality resolution | **CLOSED** — explicit CHSH violation S=16 from D8 roots (Part XIV) |
+| GAP 4 | Bell inequality resolution | **OPEN** — raw dot products give only a combination at the classical bound; the fibre/global-variable argument is untested (see §46–47) |
 | GAP 5 | Exact quark masses from S⁷ harmonics | **CLOSED** — all 6 quarks predicted <6% error, charm explained by QCD transition (Part X) |
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -1733,46 +1777,61 @@ The parser is self-contained in the `software/parsers_for_AI/` folder: point an 
 
 ## witness_prover — Machine-Checkable Proof-by-Witness Certificates
 
-**`software/witness_prover/`** turns the §2 definition of proof — *closure of multiple
-independent routes on the same address, with zero residual tension, certified
-by an explicit verification procedure* — into concrete, machine-readable
-certificate files. This is **not** a Lean-style proof term, and it is **stricter**.
+**`software/witness_prover/`** is the shipped realization of the §2 proof concept
+(*closure of routes on the same address, with zero residual tension*). The shipped
+artifact is the self-contained Cube v6 build, not a certificate generator. This is
+**not** a Lean-style proof term, and it is **stricter**.
+
+**What is shipped.** `software/witness_prover/` contains exactly three files:
+`cube_v6.exe` (a local MCP server over stdio exposing 150 tools, and a one-line CLI;
+Windows x64, static C runtime; stateless -- nothing is written to disk and there is no
+runtime table, unlike cube_v5's 272 MB `cube_v5.bin`), `README.md` (product overview)
+and `CUBE_V6_REFERENCE.md` (complete technical reference). There is no `certificates/`
+directory and no certificate files in this tree. The engine does expose a proof
+protocol as tools (`proof.record` fills and checks a plan, `proof.check` replays a
+recorded certificate; protocol `cube_v6-proof/1`), but its checker runs on the same
+engine. The architecture described below -- an independent kernel re-derivation that
+never reads engine output -- remains a **proposal**, not a shipped artifact;
+`New_Peano.md` states this explicitly.
 
 Lean derives proofs *inside a formal system of axioms*: a Lean proof is only as
-trustworthy as its axioms. **This prover trusts neither axioms nor the engine.**
-A claim is certified (`CERTIFIED`) only when:
+trustworthy as its axioms. The intended Opterium prover would trust neither axioms
+nor the engine. A claim would be certified (`CERTIFIED`) only when:
 
-1. **several independent witness routes** — different computation paths to the
-   same address — all close exactly (`tau = 0`); and
+1. **several witness routes** — different computation paths to the
+   same address — all close exactly (`tau = 0`); and (independence of these routes is not established — shared tables/formulas are consistency checks, not independent derivations)
 2. a **kernel routine re-derives the claim from first principles** using only
    exact standard-library arithmetic, never reading engine output.
 
-The result is a **reproducible computation record** (a JSON certificate with
+The result would be a **reproducible computation record** (a JSON certificate with
 per-route SHA-256 hashes and a closure verdict), not an axiom chain. Any third
-party can re-run the kernels offline and get bit-identical verdicts.
+party could re-run the kernels offline and get bit-identical verdicts.
 
 ```text
-# Current workflow — witness_prover/ ships the self-contained cube_v5 build:
-#   cube.exe (local MCP server over stdio, 87 tools; Windows x64;
-#   first start generates cube_v5.bin next to the executable),
+# Current workflow -- witness_prover/ ships the self-contained cube_v6 build:
+#   cube_v6.exe (local MCP server over stdio, 150 tools; Windows x64;
+#   stateless: no runtime table, nothing written to disk),
 #   launched from an MCP-capable client.
 # Usage: software/witness_prover/README.md (overview) and
-#        software/witness_prover/CUBE_REFERENCE.md (installation/CLI, sections 6–7;
-#        verification and witness-based workflows, sections 16–17).
+#        software/witness_prover/CUBE_V6_REFERENCE.md (running it, sections 4-5;
+#        verification and witness-based workflows, sections 16-17).
 ```
 
-The optional native engine is used only to attach the engine's **live witness** as extra
-supporting material; the verdict is **never** decided by the engine, only by the
-kernel.
+The Cube engine is used only to attach the engine's **live witness** as extra
+supporting material; the intended verdict would never be decided by the engine, only
+by a kernel. **No such kernel is shipped**, so no certificate can currently be
+produced.
 
-Certified theorems currently include: the Pythagorean identity `τ=(x+y)²−4xy−(x−y)²=0`;
-E8 240 roots = 112 D8 + 128 spinor with ‖r‖²=8; the dot spectrum
-`{−8:1,−4:56,0:126,+4:56,+8:1}`; exact decimals `0.1+0.2=0.3`; `3¹⁰⁰`;
-`(1+i)¹⁰⁰=−2⁵⁰` and `|3+4i|=5`; E8 tunnels `(0,6,31)` (2240 total); and the
-Doctor layer's countable invariants (6-channel closure check and 7-channel health vector as implemented in helpdoc.py, L741/L1218).
+Theorems documented as certified-in-principle (not as certificate files): the
+Pythagorean identity `τ=(x+y)²−4xy−(x−y)²=0`; E8 240 roots = 112 D8 + 128 spinor
+with ‖r‖²=8; the dot spectrum `{−8:1,−4:56,0:126,+4:56,+8:1}`; exact decimals
+`0.1+0.2=0.3`; `3¹⁰⁰`; `(1+i)¹⁰⁰=−2⁵⁰` and `|3+4i|=5`; E8 tunnels `(0,6,31)`
+(2240 total); and the Doctor layer's countable invariants (6-channel closure check
+and 7-channel health vector as implemented in helpdoc.py, L771/L1332).
 
-See [software/witness_prover/README.md](../../software/witness_prover/README.md) for the full
-methodology and certificate format.
+See [software/witness_prover/README.md](../../software/witness_prover/README.md) for the shipped
+Cube v6 product overview. The certificate format described in `New_Peano.md` is
+**descriptive only** — no certificate files exist in this tree.
 
 > **⚠️ Standard caveat, stated plainly.** This tool implements Borisov's
 > speculative geometry "Opterium". It is an experimental, unorthodox framework:

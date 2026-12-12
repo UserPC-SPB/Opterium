@@ -21,7 +21,7 @@
 
 ## A.3 Mass formula
 
-- The exponential mass formula `m = m_e · exp( (3/2) · n / 2 )` arises from the **geodesic distance** in the Cartan subalgebra from the electron (n=0) to the fermion's Cartan weight. The factor `3/2` is the ratio `N_gen / rank(G₂)` and is fixed by three independent routes (Casimir of SU(2)_L, rank ratio, spin‑1 Dirac shift).
+- The exponential mass formula `m = m_e · exp( (3/2) · n / 2 )` arises from the **geodesic distance** in the Cartan subalgebra from the electron (n=0) to the fermion's Cartan weight. The factor `3/2` is the ratio `N_gen / rank(G₂)` and is fixed by three structural routes (Casimir of SU(2)_L, rank ratio, spin‑1 Dirac shift) — shared model, consistency checks, not independent proofs (external spec §9.3).
 
 ## A.4 Cosmological constant
 

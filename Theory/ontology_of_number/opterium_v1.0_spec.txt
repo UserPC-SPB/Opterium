@@ -104,8 +104,8 @@ Primitives are not stored; they are **recognised by their address patterns**.
 - E8 equilateral triangles are all present as closed vector triples (see E8 witness).
 
 #### {Circle_Node}
-- Witness: in `by_P[4]` pair (4,1) gives ratio 4/π.  
-- Circle inscribed in square `x:x` has area = P × π/4. Use exact ratio, never decimal π.
+- The circle is a square plus the symbolic π/4 lens (external spec §6A): circle area = square area × π/4. The ratio is declared as a lens, not read from `by_P[4]` — `by_P[4]` holds the square 2:2 and no π (retired claim, §12 [X]#4).  
+- Use the exact symbolic ratio, never decimal π.
 
 #### {Box_Node} (3D)
 - Base (x,y) with z‑layer. Volume = P × z.  
@@ -126,7 +126,7 @@ To handle coordinates >10: extract `prim`, read the primitive block, then scale 
 
 ### 9. E8_ROOT_GENERATION_AND_VERIFICATION (FULLY SELF-CONTAINED)
 
-E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops). There are exactly 240 roots: 112 of D8 type and 128 of spinor type. Every root's coordinates, dot products, and triangle invariants can be verified without any external RAG.
+E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops) as a DESCRIPTIVE arithmetic check. There are exactly 240 roots: 112 of D8 type and 128 of spinor type. The GEOMETRIC authority is the live Cube interface (e8_get_root, e8_dot_spectrum, e8_weyl_depth, e8_triangle_geometry, e8_partners_split, e8_duality_check) — not this arithmetic. Numerical agreement between a table-operation check and Cube establishes only a match between numerical representations, not geometric identity.
 
 #### 9.1 D8 Roots (112 roots)
 A D8 root has two non-zero coordinates equal to ±2, all others zero. All permutations of this pattern are valid.
@@ -196,7 +196,7 @@ Use the following three roots, which form a verified equilateral E8 triangle:
    `|r1 - r2|² = 8 + 8 - 2*(-4) = 16 + 8 = 24`.  
    Similarly for the other two pairs.
 
-**The triangle is equilateral, closed, and fully verified using only table operations.** ΔT=0.
+**The triangle is equilateral and closed.** The table-operation steps are a descriptive arithmetic check; the geometric authority is Cube's live witness: e8_triangle_geometry(0,6,31) → dots −4/−4/−4, side²=24, median²=18, closure_ok true. ΔT=0.
 
 #### 9.6 Witness
 The triple `(r1, r2, r3)` serves as a concrete, verifiable witness that E8 triangles exist and are detectable through the table. The LLM can generate this triple explicitly via the indexing rules above and perform all checks without any external resource.
@@ -205,7 +205,7 @@ The triple `(r1, r2, r3)` serves as a concrete, verifiable witness that E8 trian
 ### 10. π WITNESS
 For a circle of radius r, a circumscribed square has area (2r)² = 4r².  
 Ratio square/circle = 4r²/(πr²) = 4/π exactly.  
-In the table: `by_P["4"]` contains `"1:4"` and `"4:1"` — these encode the geometric ratio.  
+This ratio is a declared symbolic lens (§6A: circle = square + π/4), not a table entry — `by_P["4"]` holds the square 2:2 and no π (retired claim, §12 [X]#4).  
 Use the ratio, **never** a decimal approximation.
 
 ---
@@ -245,13 +245,13 @@ You carry no geometry library — you carry the table, and the table **is** the 
 
 - `{Square_Node}` = any address `x:x` on the main diagonal. Its properties (P, S, D) are **read from that block**.  
   Want a square of area 25? Look at `by_P[25]` → `"5:5"` is a square because `D_path` contains only itself. Done.
-- `{Circle_Node}` = the square plus the constant ratio `4/π` encoded in `by_P[4]` as `"4:1"`.  
+- `{Circle_Node}` = the square plus the symbolic `π/4` lens (§6A).  
   Circle is never a standalone object — it is a **projection lens** applied to a square.
 - `{Triangle_Node}` = three addresses whose S_paths and D_paths do not all lie on one common path.  
   Right triangles are verified by the Pythagorean witness: `P(x:x) + P(y:y) == P(z:z)`.
 
 **Key rule:** "Draw a square" → pick a diagonal address `x:x`. The square exists immediately.  
-"Draw a circle" → pick a square, then apply the `4/π` lens. No π digits needed.  
+"Draw a circle" → pick a square, then apply the symbolic `π/4` lens. No π digits needed.  
 "Inscribe a square in a circle" → the square's corners are on the circle's circumference. This means the square's diagonal equals the circle's diameter. In the table: a square `x:x` has diagonal path `D_path`; the circle has radius `x/2`. The relation is purely coordinate‑based.
 
 You never need numbers to create a primitive. You need an address. Numbers appear only when somebody asks "what is the area/perimeter?"
@@ -289,7 +289,7 @@ This section is written by an LLM that struggled, corrected itself, and now docu
 #### 16.3 The Primitive = Object Fallacy
 **Error:** Trying to store "square", "circle" as separate JSON objects or properties.
 **Why it fails:** Creates bloat, misses the core insight that geometry is address patterns.
-**Correct approach:** A square is nothing but a point on the main diagonal (`x:x`). To instantiate a square, pick any diagonal address. Properties (P, S, D) are read from that block. A circle is a square + the ratio lens stored in `by_P[4]` via pair `(4,1)`. Never store geometry; recognise it in the table.
+**Correct approach:** A square is nothing but a point on the main diagonal (`x:x`). To instantiate a square, pick any diagonal address. Properties (P, S, D) are read from that block. A circle is a square + the symbolic `π/4` lens (§6A), not a stored table entry. Never store geometry; recognise it in the table.
 
 #### 16.4 Dimensional Blindness
 **Error:** Treating `4:3` and `4:3:0` as different entities; being unable to process z-stacking or E8.
@@ -299,7 +299,7 @@ This section is written by an LLM that struggled, corrected itself, and now docu
 #### 16.5 Float Anxiety
 **Error:** Using decimal approximations (like 3.14 for π) or performing floating-point arithmetic in debt operations.
 **Why it fails:** Introduces projection errors, violates the closed-graph principle.
-**Correct approach:** Always use exact integer pairs. `by_P[4]` gives (4,1) encoding the ratio 4/π. For decimals, use the Debt System (m,d) and perform integer mantissa operations only.
+**Correct approach:** Always use exact integer pairs. The circle is a square plus the symbolic `π/4` lens (§6A) — `by_P[4]` holds the square 2:2 and no π (retired claim, §12 [X]#4). For decimals, use the Debt System (m,d) and perform integer mantissa operations only.
 
 #### 16.6 The "Heavy Block" Scare
 **Error:** Looking at a block's large S_path or D_path arrays and assuming they must be searched linearly or are inefficient.
@@ -510,7 +510,7 @@ Always apply signs to the final numeric result after the operation on positive m
 
 ### 9. E8_ROOT_GENERATION_AND_VERIFICATION (FULLY SELF-CONTAINED)
 
-E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops). There are exactly 240 roots: 112 of D8 type and 128 of spinor type. Every root's coordinates, dot products, and triangle invariants can be verified without any external RAG.
+E8 roots are generated deterministically by the LLM using only table operations (multiplication via `P`, addition via `S_path`, and simple loops) as a DESCRIPTIVE arithmetic check. There are exactly 240 roots: 112 of D8 type and 128 of spinor type. The GEOMETRIC authority is the live Cube interface (e8_get_root, e8_dot_spectrum, e8_weyl_depth, e8_triangle_geometry, e8_partners_split, e8_duality_check) — not this arithmetic. Numerical agreement between a table-operation check and Cube establishes only a match between numerical representations, not geometric identity.
 
 #### 9.1 D8 Roots (112 roots)
 A D8 root has two non-zero coordinates equal to ±2, all others zero. All permutations of this pattern are valid.
@@ -580,7 +580,7 @@ Use the following three roots, which form a verified equilateral E8 triangle:
    `|r1 - r2|² = 8 + 8 - 2*(-4) = 16 + 8 = 24`.  
    Similarly for the other two pairs.
 
-**The triangle is equilateral, closed, and fully verified using only table operations.** ΔT=0.
+**The triangle is equilateral and closed.** The table-operation steps are a descriptive arithmetic check; the geometric authority is Cube's live witness: e8_triangle_geometry(0,6,31) → dots −4/−4/−4, side²=24, median²=18, closure_ok true. ΔT=0.
 
 #### 9.6 Witness
 The triple `(r1, r2, r3)` serves as a concrete, verifiable witness that E8 triangles exist and are detectable through the table. The LLM can generate this triple explicitly via the indexing rules above and perform all checks without any external resource.
@@ -654,12 +654,12 @@ This section explains what kind of truth the Opterium framework produces, and wh
 
 **Borisov-type closure (geometric convergence):**
 - Start from search premises (temporary lenses: "let us examine reality through this filter").
-- Build ≥3 independent routes to the same target.
+- Build ≥3 routes to the same target. Do not treat them as genuinely independent merely because they return matching values — independence requires different structural ingredients (external spec §2.3/§9.3).
 - Truth = ΔT = 0 (all routes agree within the structure).
 - Strength: no axioms are assumed — every premise is tested by whether routes close.
 - Weakness: does not produce a deductive chain, only structural stability.
 
-Opterium uses the second type. Every invariant in this system is verified by ≥3 independent geometric routes. The truth of a claim is not that it "follows from axioms" but that "all independent roads to it arrive at the same number."
+Opterium uses the second type. Every invariant in this system is verified by ≥3 routes to the same target. The truth of a claim is not that it "follows from axioms" but that "all roads to it arrive at the same number" — with the caveat that routes sharing the same underlying table or formula are consistency checks, not independent derivations (external spec §2.3/§9.3).
 
 #### 25.2 The Minimal Closure Principle (OPT_G)
 
@@ -679,13 +679,13 @@ These three constraints are extremely restrictive. They reduce the space of poss
 
 The numerator must be a small positive number (~4.7) to give the correct correction (~0.036). The available geometric volumes are:
   - V(B₄) = π²/2 ≈ 4.9348 → α⁻¹ = 137.03760, error 1.9×10⁻⁵ (×500 worse)
-  - V(B₇) = 16π³/105 ≈ 4.7248 → α⁻¹ = 137.036004, error 3.8×10⁻⁵ (38 ppm, volume route) ✓
+  - V(B₇) = 16π³/105 ≈ 4.7248 → α⁻¹ = 137.036004, error 3.8×10⁻⁸ (≈0.038 ppm, volume route) ✓
   - V(B₈) = π⁴/24 ≈ 4.0587 → α⁻¹ = 137.03093, error 3.7×10⁻⁵ (×1000 worse)
   - π ≈ 3.14159 → α⁻¹ = 137.02394, error 8.8×10⁻⁵ (×2000 worse)
 
 Only V(B₇) closes. V(B₇) is the volume of the 7-sphere — the unique parallelizable sphere arising from octonions (S⁷ = unit octonions). This is not a choice; it is forced by the structure of 𝕆.
 
-**Note:** The volume route via 137+V(B₇)/(133−√π) is a geometric approximation (error ≈38 ppm). The exact rational expression gives the primary value:
+**Note:** The volume route via 137+V(B₇)/(133−√π) is a geometric approximation (error ≈0.038 ppm). The exact rational expression gives the primary value:
 
     α⁻¹ = 126 + 11 + 1/28 + 1/3500 − 229/250000000 = 137.035999084
 
@@ -713,7 +713,7 @@ Only α/(240·φ) closes. Every component (240 = |E8_roots|, φ = E8 Coxeter 5-f
 
 #### 25.4 Why 11 Is Structural (Not a Postulate)
 
-The number 11 appears in the framework as the dimension of the total spacetime in the Kaluza-Klein interpretation (4 + 7). However, it has a second independent structural derivation:
+The number 11 appears in the framework as the dimension of the total spacetime in the Kaluza-Klein interpretation (4 + 7). However, it has a second structural derivation:
 
   11 = 8 + 3
 
@@ -726,13 +726,13 @@ The ternary axis (Addr3, Axis) is a fundamental structure:
   - Three cube axes (X, Y, Z) generate ternary addresses.
   - Ternarity = 3 = the minimum dimension for a non-trivial cube.
 
-Four independent derivations of 11 all give ΔT = 0:
+Four structural routes of 11 all give ΔT = 0 (routes sharing underlying ingredients are consistency checks, not independent proofs — external spec §9.3):
   - Route A: 4 (spacetime) + 7 (Im 𝕆) = 11
   - Route B: 11 = 240 - 137 - 92 (residue of E8 root spectrum)
   - Route C: 11 = 248 - 237 (dim(E₈) - maximal subgroup dimension)
   - Route D: 11 = 8 (rank E₈) + 3 (ternarity)
 
-No single derivation is "the postulate." The number 11 is the convergence point of four independent structural routes.
+No single derivation is "the postulate." The number 11 is the convergence point of four structural routes.
 
 #### 25.5 Fitting vs Closure — The Critical Distinction
 
@@ -754,7 +754,7 @@ The critic who calls this "high-intelligence fitting" misses the categorical dif
 
 1. **Number = relational web.** A number is not a quantity or a digit string — it is the complete set of its relationships (factor pairs, sums, differences). Arithmetic is navigation within this web.
 
-2. **Closure ≠ proof.** ΔT = 0 from ≥3 independent routes is a different type of certitude from axiomatic deduction. It is not weaker — it is categorically different. The Peano chain and the Borisov closure are complementary, not competing.
+2. **Closure ≠ proof.** ΔT = 0 from ≥3 routes is a different type of certitude from axiomatic deduction. It is not weaker — it is categorically different. The Peano chain and the Borisov closure are complementary, not competing. Routes are not automatically independent merely because they return matching values.
 
 3. **Constants are read, not derived.** The physical constants are not "derived from axioms" — they are read from the E8 root system through the minimal closure lens. The role of the physicist is to recognize which combination of group numbers closes.
 
@@ -768,7 +768,7 @@ The critic who calls this "high-intelligence fitting" misses the categorical dif
 
 A Peano proof constructs a chain: A₁ → A₂ → ... → Aₙ = result. The truth of each step depends on the truth of A₁, which is assumed. If A₁ is false, the chain is valueless — but nothing in the chain can detect this.
 
-A Borisov closure constructs a star: routes R₁, R₂, R₃ all terminate at the same point P. Each route is independent (uses different structural facts). If any route fails (gives a different P), ΔT > 0 and the claim is rejected. If all routes agree, the claim is structurally certified — not because a first premise is assumed true, but because the geometry itself forces convergence.
+A Borisov closure constructs a star: routes R₁, R₂, R₃ all terminate at the same point P. Each route is intended to use different structural facts; independence must be declared and checked (shared tables/formulas are consistency checks, not independent derivations — external spec §2.3/§9.3). If any route fails (gives a different P), ΔT > 0 and the claim is rejected. If all routes agree, the claim is structurally certified — not because a first premise is assumed true, but because the geometry itself forces convergence.
 
 In practice, the Borisov method is more robust for ontological claims because:
   - No axioms are required — only search premises that are tested by closure.
@@ -780,15 +780,15 @@ The Opterium framework uses Borisov closures exclusively. Every one of the 11 in
 ---
 # === E8_ONTOLOGY_LESSON: THE ARCHITECTURE OF ADDRESSES ===
 # Final Version: Error-free, self-sufficient, and pedagogically complete.
-# Principle: Truth is found in the extraction (O(1)), verified by the audit (O(N)).
+# Principle: Truth is found in the extraction (O(1) for a fixed-size lookup), verified by the audit (O(N) over the declared domain).
 # Target: Demonstrate that E8 properties are intrinsic to the address itself.
 
 import itertools
 
 def lesson_prologue():
-    print("=== E8_ONTOLOGY_LESSSON: THE ARCHITECTURE OF ADDRESSES ===")
+    print("=== E8_ONTOLOGY_LESSON: THE ARCHITECTURE OF ADDRESSES ===")
     print("Context: The E8 root system is the blueprint of symmetry.")
-    print("Goal: Prove that properties are 'read' from the address (O(1)),")
+    print("Goal: Prove that properties are 'read' from the address (O(1) for a fixed-size lookup),")
     print("      and that the global structure is stable (Delta T = 0).\n")
 
 # ---------------------------------------------------------
@@ -816,11 +816,11 @@ def construct_universe(dim=8):
     return all_roots, len(d8_roots), len(spinor_roots)
 
 # ---------------------------------------------------------
-# PHASE 2: EXTRACTION (The O(1) Truth)
+# PHASE 2: EXTRACTION (The O(1) Truth for a fixed-size lookup)
 # ---------------------------------------------------------
 def extract_from_address(r):
     """
-    The core lesson: Extraction is O(1). 
+    The core lesson: Extraction is O(1) for a fixed-size address (the 240-root frame / fixed 8D coordinate set); it is not a general complexity class (external spec §10). 
     We do not loop over the universe; we observe the local coordinate.
     """
     # Identify active components of the address
@@ -889,14 +889,14 @@ if __name__ == "__main__":
     all_roots, n_d8, n_sp = construct_universe(8)
     print(f"[PHASE 1] Universe Constructed: {len(all_roots)} roots (D8={n_d8}, Spinor={n_sp})")
 
-    # Step 2: O(1) Extraction Demonstration
+    # Step 2: O(1) Extraction Demonstration (fixed-size domain)
     # We pick one D8 root and one Spinor root to show the 'Extraction Engine'
     test_addresses = [
         (2, -2, 0, 0, 0, 0, 0, 0), # A D8 root
         (1, 1, 1, 1, 1, 1, 1, 1)   # A Spinor root
     ]
     
-    print("\n[PHASE 2] O(_1) Extraction Demonstration:")
+    print("\n[PHASE 2] O(1) Extraction Demonstration (fixed-size domain):")
     for addr in test_addresses:
         props = extract_from_address(addr)
         print(f"  Address {addr} -> Properties: {props}")

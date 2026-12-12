@@ -261,7 +261,7 @@ Opterium's standard of evidence emphasizes at least three independent routes. In
 
 A strong independence claim requires that the routes rely on different structural ingredients or derivations. If three tools read the same precomputed table, their agreement establishes consistency of the table's outputs, not three independent derivations of the underlying mathematical fact.
 
-This is explicitly recognized in the Cube v5 reference. Its verification workflow distinguishes:
+This is explicitly recognized in the Cube v6 reference. Its verification workflow distinguishes:
 
 - address witnesses;
 - structural closure for a specific input;
@@ -761,9 +761,9 @@ Its purpose is practical and directly relevant to AI-assisted research:
 
 The navguard code also contains a small ternary workflow-state mechanism using three state fields. This is a software workflow implementation. It can reflect the project's broader preference for ternary state descriptions, but the existence of this state machine is not, by itself, a proof of the ontological ternary minimum.
 
-## 6.4. Cube v5
+## 6.4. Cube v6
 
-The `software/witness_prover/` directory currently ships the self-contained Cube v5 executable and its documentation. The README describes a Windows x64 MCP server exposing 87 tools.
+The `software/witness_prover/` directory currently ships the self-contained Cube v6 executable and its documentation. The README describes a Windows x64 MCP server exposing 150 tools (it is also a one-line CLI, stateless: nothing is written to disk).
 
 The tool families include:
 
@@ -776,7 +776,7 @@ The tool families include:
 - vector operations;
 - verification and symbolic tools.
 
-The canonical Cube documentation describes the execution model as address reads from a precomputed table. The runtime does not independently derive every result by performing conventional arithmetic at the moment of the call. It resolves the requested operation to a stored table entry or structural address.
+The canonical Cube documentation describes the execution model as address reads: the engine resolves the requested operation to an address relation and reads the stored relations of the integer web, rather than performing conventional floating-point arithmetic. Whether a specific result is a stored read or a computed route is an implementation detail the reference deliberately does not pin down.
 
 That execution model is meaningful within Cube's own semantics. It also sets a limit on what the software output establishes. A successful response proves that the particular build returned the stated address or verdict. It does not independently prove the mathematical truth of the relation represented by that address.
 
@@ -786,7 +786,7 @@ The Cube reference itself documents this boundary and reports discrepancies betw
 
 The earlier description of witness_prover as an independent certification protocol that rejects Lean or Coq is too strong for the current tree.
 
-The current directory contains Cube v5 and a detailed witness-based workflow. The reference does not establish a general certificate generator that independently proves arbitrary mathematical claims, and it explicitly states that no cryptographically hashed certificates are present in this tree.
+The current directory contains Cube v6 and a detailed witness-based workflow. The engine exposes proof tools (`proof.record`, `proof.check`) that replay routes on the same engine, but the reference does not establish a general certificate generator that independently proves arbitrary mathematical claims, and no certificate files are present in this tree.
 
 The intended witness philosophy can complement proof assistants, but the software currently available should not be described as a completed replacement for Lean, Coq, or other formal systems.
 
@@ -1011,7 +1011,7 @@ The denominator also needs a derivation that is independent of the target decima
 
 The theory should show the exact structural operation that produces the ratio, explain the appearance of the denominator before comparing with the experimental value, and provide an out-of-sample uniqueness argument. If the term is a curvature or fibration correction, its geometric definition should replace the appearance of an unexplained large integer—not merely be named as its interpretation after the formula has been selected.
 
-The numerical residual should also be stated consistently. The difference between the quoted prediction and CODATA value is about \(9.3\times10^{-8}\), corresponding to approximately 0.68 ppb relative error. It is not 0.68 ppm. The comparison with \(\alpha^2/\pi^2\) must be corrected quantitatively.
+The numerical residual is stated consistently: the difference between the quoted prediction and CODATA value is about \(9.3\times10^{-8}\), corresponding to approximately 0.68 ppb relative error. It is not 0.68 ppm. The \(\alpha^2/\pi^2\) comparison has been corrected quantitatively and withdrawn — with α = 1/137.036, α²/π² ≈ 5.4×10⁻⁶, about 58 times larger than the residual δ ≈ 9.3×10⁻⁸, so the two are not of the same order (applied in Borisov_K_theory.md §9.3 and CRITIQUE.md §4). The residual is recorded as an open geometric/physical bridge, not a fitted parameter.
 
 ## POINT 5. THE ELECTRON MASS ANCHOR AND ABSOLUTE CALIBRATION
 
@@ -1162,7 +1162,7 @@ The Cube reference's own distinction between table agreement and general mathema
 
 ## 8.7. Prediction count and verification coverage
 
-The main theory's prediction table lists 19 quantities. The current `independent_verify.py` script prints comparisons for six quark masses, three lepton masses (including the electron, which is the dimensional anchor), three neutrino mixing angles, five fundamental quantities (α⁻¹, \(m_p/m_e\), \(lpha_s\), \(\sin^2	heta_W\), and the Higgs mass), and the cosmological constant. This is 18 displayed comparisons, but it does not map one-to-one to the 19-row theory table: the script displays the electron anchor and the individual muon and tau masses, whereas the theory table also lists \(m_\mu/m_e\) and \(m_	au/m_\mu\) as separate quantities. Those ratios can be calculated from the displayed masses, but they are not separate rows in the script's output. A public summary should state exactly which quantities are calculated directly, which are derived from other displayed quantities, and which are supplied as reference data. “Nineteen predictions” should not be taken to mean that one script independently derives and verifies all nineteen as separate outputs from first principles.
+The main theory's prediction table lists 19 quantities. The current `independent_verify.py` script prints comparisons for six quark masses, three lepton masses (including the electron, which is the dimensional anchor), three neutrino mixing angles, five fundamental quantities (α⁻¹, \(m_p/m_e\), \(\alpha_s\), \(\sin^2	heta_W\), and the Higgs mass), and the cosmological constant. This is 18 displayed comparisons, but it does not map one-to-one to the 19-row theory table: the script displays the electron anchor and the individual muon and tau masses, whereas the theory table also lists \(m_\mu/m_e\) and \(m_	au/m_\mu\) as separate quantities. Those ratios can be calculated from the displayed masses, but they are not separate rows in the script's output. A public summary should state exactly which quantities are calculated directly, which are derived from other displayed quantities, and which are supplied as reference data. “Nineteen predictions” should not be taken to mean that one script independently derives and verifies all nineteen as separate outputs from first principles.
 
 # SECTION 9. WHAT IS ESTABLISHED, WHAT IS COMPUTED, AND WHAT REMAINS OPEN
 
@@ -1266,8 +1266,8 @@ The following files are the primary sources for the concepts and audit points di
 - [Independent verification script — `independent_verify.py`](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/Theory/ontology_of_number/independent_verify.py)
 - [Helper and generator documentation — `helpdoc.py`](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/Theory/ontology_of_number/helpdoc.py)
 - [Common critiques — `CRITIQUE.md`](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/Theory/ontology_of_number/CRITIQUE.md)
-- [Cube v5 overview](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/software/witness_prover/README.md)
-- [Cube v5 technical reference](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/software/witness_prover/CUBE_REFERENCE.md)
+- [Cube v6 overview](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/software/witness_prover/README.md)
+- [Cube v6 technical reference](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/software/witness_prover/CUBE_V6_REFERENCE.md)
 - [any_txt_parser overview](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/software/parsers_for_AI/README.md)
 - [navguard quick reference](https://github.com/UserPC-SPB/Opterium/blob/v3.1-clean/software/parsers_for_AI/crates/navguard/HELP.md)
 

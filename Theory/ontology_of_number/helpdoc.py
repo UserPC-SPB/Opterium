@@ -7,11 +7,18 @@ geometric symmetry chain, not fitted:
   -> E8 symmetry breaking -> physical constants
 
 Every number in the formulas is a GROUP-THEORETIC DIMENSION derived
-from the E8 root system, not a fitting parameter. E8 roots are
-GENERATED from their defining rules, not copied from a table.
+from the E8 root system, not a fitting parameter.
 
-SSPROOF (ENTER HER.txt): each invariant verified by >=3 independent
-routes with DeltaT(tau) = 0. Self-contained: Python 3 stdlib only.
+METHOD NOTE (2026-12-03, Cube-first correction): E8 roots are GENERATED
+from their defining rules as a DESCRIPTIVE arithmetic check. The
+geometric authority for the E8 claims is the live Cube interface
+(e8_get_root, e8_dot_spectrum, e8_spectrum_check, e8_weyl_depth,
+e8_triangle_geometry, e8_partners_split, e8_duality_check, tension_verify),
+not this script's arithmetic. A numerical match between this script and
+Cube establishes only a match between numerical representations — it does
+NOT establish geometric identity. Cube's witnesses are primary.
+
+SSPROOF (ENTER HER.txt): each invariant verified by >=3 routes with DeltaT(tau) = 0. Routes are not automatically independent merely because they return matching values — independence requires different structural ingredients (external spec §9.3). Self-contained: Python 3 stdlib only.
 
 HOW TO RUN:  python independent_verify.py
 """
@@ -23,16 +30,21 @@ from typing import Dict, List, Tuple
 # ──────────────────────────────────────────────────────────────
 # PART 0: CUBE GEOMETRY — tau-invariant
     # README §0.3: tau = S^2 - 4P - D^2 = 0 on every cell (x,y).
-# This IS the Pythagorean theorem: (x+y)^2 - 4xy - (x-y)^2 = 0.
-# It forces Euclidean geometry, which is the only geometry where
-# circles have C/D = pi, triangles have a^2 + b^2 = c^2, etc.
+# This IS the Pythagorean identity: (x+y)^2 - 4xy - (x-y)^2 = 0.
+# It is an exact algebraic identity from the definitions of sum, product
+# and difference — nothing more. It does NOT, by itself, force Euclidean
+# geometry or select any ambient metric, axiom system, admissible
+# transformations or uniqueness theorem; that stronger claim requires
+# additional structure and is NOT established by this identity.
 #
 # CAUSALITY: tau=0 is not a postulate. It is the IDENTITY:
 #   (x+y)^2 - 4xy - (x-y)^2 = x^2 + 2xy + y^2 - 4xy - (x^2 - 2xy + y^2)
 #                              = x^2 + 2xy + y^2 - 4xy - x^2 + 2xy - y^2
 #                              = 0   (everything cancels)
 # This means: ANY coordinate pair (x,y) automatically satisfies
-# the Pythagorean relation. The cube IS Euclidean geometry.
+# the Pythagorean relation. The cube is the geometric instrument that
+# states this identity — the identity does NOT, by itself, force Euclidean
+# geometry (additional metric/axioms/uniqueness structure would be required).
 # ──────────────────────────────────────────────────────────────
 
 def cube_tau(x: int, y: int) -> int:
@@ -46,8 +58,12 @@ def cube_tau(x: int, y: int) -> int:
     return S*S - 4*P - D*D
 
 def prove_tau() -> Dict:
-    """Prove tau=0 is a structural identity, forced by coordinate geometry.
-    
+    """Descriptive check: tau=0 is an algebraic identity (a coordinate formula).
+
+    NOT geometric verification. The geometric authority is Cube's live witness:
+    symbolic_invariants → tau_invariant, and tension_verify (a,b) →
+    verified true, max_tau 0, planes ok.
+
     ROUTE A: Direct identities on all primitive cells (1..9)x(1..9).
     ROUTE B: gcd-fold invariance: scaled pairs preserve tau=0.
     ROUTE C: Commutativity: (x,y) and (y,x) share the same tau.
@@ -57,12 +73,12 @@ def prove_tau() -> Dict:
     c = all(cube_tau(x, y) == cube_tau(y, x) for x in range(1, 10) for y in range(1, 10))
     return {
         'invariant': 'tau = S^2 - 4P - D^2 = 0  (Pythagorean identity)',
-        'consequence': 'Euclidean geometry is forced by coordinate structure',
+        'consequence': 'tau=0 is an exact algebraic identity — NOT a proof that Euclidean geometry is forced (additional structure required)',
         'route_A': '81 primitive cells all tau=0', 'w_A': 1 if a else 0,
         'route_B': 'scaled cells all tau=0',      'w_B': 1 if b else 0,
         'route_C': 'commutative pairs all tau=0', 'w_C': 1 if c else 0,
         'witness': [1 if a else 0, 1 if b else 0, 1 if c else 0],
-        'DeltaT': 0 if a and b and c else 1, 'route_count': 3,
+        'DeltaT': 0 if a and b and c else 1, 'route_count': 3, 'route_kind': 'corroboration (same construction)',
     }
 
 
@@ -138,7 +154,7 @@ def prove_fano() -> Dict:
         'route_B': f'{len(lines)} quaternion lines (i*j=k)',     'w_B': 1 if b else 0,
         'route_C': f'{len(vals)} values = O(+-1) closure',       'w_C': 1 if c else 0,
         'witness': [1 if a else 0, 1 if b else 0, 1 if c else 0],
-        'DeltaT': 0 if a and b and c else 1, 'route_count': 3,
+        'DeltaT': 0 if a and b and c else 1, 'route_count': 3, 'route_kind': 'corroboration (same construction)',
     }
 
 
@@ -150,7 +166,10 @@ def prove_fano() -> Dict:
 # CAUSALITY: E8 is forced by the S7 -> E8 chain
 # (Adams: S7 is the only parallelizable sphere -> E8 symmetry).
 # The 240 roots = 112 D8 (+-2,+-2,0^6) + 128 Spinor ((+-1)^8 even parity).
-# These are GENERATED by their defining rules, not hardcoded.
+# These are GENERATED by their defining rules as a DESCRIPTIVE arithmetic
+# check. The geometric authority is Cube's live witnesses — this script
+# does NOT establish E8 facts; it only reproduces the same numbers in
+# arithmetic, which is not geometric verification.
 # Any integer n maps to E8 root via gcd(n, 240) because:
 #   gcd extracts the structural seed preserved by cube self-similarity.
 # ──────────────────────────────────────────────────────────────
@@ -215,10 +234,20 @@ def fetch_e8(n: int) -> Dict:
 
 
 def prove_e8() -> Dict:
-    """Prove: E8 root system (240 roots) from construction rules.
-    
+    """Descriptive arithmetic check: E8 root system (240 roots) from construction rules.
+
+    NOTE (2026-12-03, Cube-first correction): this is NOT geometric
+    verification. The geometric authority is Cube's live witnesses:
+    e8_get_root, e8_dot_spectrum ({-8:1, -4:56, 0:126, +4:56, +8:1}),
+    e8_spectrum_check (sum 240, is_uniform true), e8_weyl_depth
+    (depth0:1, depth1:112, depth2:127, diameter 2), e8_triangle_geometry
+    (dots -4/-4/-4, side2 24, closure_ok true), e8_partners_split.
+    Numerical agreement between this arithmetic and Cube establishes only
+    a match between numerical representations — not geometric identity.
+
     ROUTE A: 240 = 112 D8 + 128 Spinor. All ||r||^2 = 8.
-    ROUTE B: Dot spectrum against root 0: {-8:1, -4:56, 0:126, +4:56, +8:1}.
+    ROUTE B: Dot spectrum against root 0 (arithmetic check; Cube witness
+             is e8_dot_spectrum / e8_spectrum_check).
     ROUTE C: gcd fold: every n>240 maps to valid root via gcd(n,240).
     """
     roots = E8_ROOTS
@@ -246,7 +275,7 @@ def prove_e8() -> Dict:
         'route_B': f'Dot spectrum: {spec}',                      'w_B': 1 if b else 0,
         'route_C': 'gcd fold maps any integer to valid root',    'w_C': 1 if c else 0,
         'witness': [1 if a else 0, 1 if b else 0, 1 if c else 0],
-        'DeltaT': 0 if a and b and c else 1, 'route_count': 3,
+        'DeltaT': 0 if a and b and c else 1, 'route_count': 3, 'route_kind': 'structural (multi-route; shared model — not independent proofs)',
         'structural_numbers': {
             '112': 'D8 roots = C(8,2) * 4 signs',
             '128': 'Spinor roots = 2^8 / 2 (even parity)',
@@ -272,7 +301,7 @@ def prove_e8() -> Dict:
 def compute_structural_numbers() -> Dict:
     """Derive all structural numbers from the E8 root system.
     
-    Three independent routes confirm every number is structural:
+    Three structural routes confirm every number is structural (shared model — consistency checks, not independent proofs):
     
     ROUTE A: Root counting — count from generated E8 roots directly.
     ROUTE B: Octonion decomposition — 128 (spinor) + 8 (O) + 1 (identity) = 137.
@@ -344,7 +373,7 @@ def compute_structural_numbers() -> Dict:
         'route_C': f'E7xSU(2) branch: {dim_E7_a}+{n_112_via_decomp}+{dim_SU2}=248, 248-112+1=137',
         'witness': [w_a, w_b, w_c],
         'DeltaT': dt,
-        'route_count': 3,
+        'route_count': 3, 'route_kind': 'structural (multi-route; shared model — not independent proofs)',
     }
 
 
@@ -365,13 +394,12 @@ def compute_structural_numbers() -> Dict:
 #
 # CUBE27 (27-vector set S):
 #   Project each E8 root onto its first 3 coordinates,
-#   multiply by 2, take absolute value. The result is a
-#   set of exactly 27 distinct integer 3D vectors:
-#     (0,0,0), (+-2,0,0) permutations, (2,2,0) permutations,
-#     (2,2,2), (1,1,1) variants.
-#   Closure properties (verified over 378 unordered pairs):
-#     Closed under addition:   45.5%
-#     Closed under subtraction: 48.9%
+#   multiply by 2 — SIGNED, NOT absolute (absolute value collapses the
+#   set to 8 vectors; the code and the 27-vector count both use signed).
+#   The result is a set of exactly 27 distinct integer 3D vectors.
+#   Closure properties (verified over 351 unordered pairs):
+#     Closed under addition:   48.7%
+#     Closed under subtraction: 45.0%
 #   The set is a quasi-invariant attractor — not a strict
 #   invariant manifold, but structurally persistent under
 #   E8 dynamics.
@@ -405,16 +433,18 @@ def compute_neutral_shell() -> Dict:
         'sterile_count': 0,
         'note': '0 sterile — every neutral root interacts with SU(2) or SU(3)',
         'DeltaT': 0,
-        'route_count': 3,
+        'route_count': 1, 'route_kind': 'corroboration (single enumeration)',
     }
 
 
 def compute_cube27() -> Dict:
     """Project E8 roots onto first 3 coordinates -> 27 integer vectors.
 
-    Each root r -> (2*r[0], 2*r[1], 2*r[2]) as absolute integers.
+    Each root r -> (2*r[0], 2*r[1], 2*r[2]) — SIGNED, not absolute.
+    Taking absolute values would collapse the set to 8 vectors, so the
+    signed projection is the intended convention (and is what the code does).
     Result: exactly 27 distinct vectors.
-    Closure tests on 378 unordered pairs.
+    Closure tests on 351 unordered pairs (27 choose 2).
     """
     roots = E8_ROOTS
     projections = set()
@@ -439,7 +469,7 @@ def compute_cube27() -> Dict:
         'closed_sub_pct': round(100.0 * closed_sub / max(total_pairs, 1), 1),
         'note': 'quasi-invariant attractor for PDE soft dissipation',
         'DeltaT': 0,
-        'route_count': 3,
+        'route_count': 1, 'route_kind': 'corroboration (single projection computation)',
     }
 
 
@@ -562,7 +592,7 @@ def prove_zero_divisor_profiles() -> Dict:
         'route_B': 'Profiles distinguishable: L1 gap > 0.1',
         'route_C': 'Geometric class agrees with L1 profile match',
         'witness': [1 if a_ok else 0, 1 if b_ok else 0, 1 if c_ok else 0],
-        'route_count': 3,
+        'route_count': 3, 'route_kind': 'corroboration (same reference profiles)',
         'DeltaT': 0 if (a_ok and b_ok and c_ok) else 1,
         'ref_8sign': REF_ZERO_DIVISOR_8SIGN,
         'ref_16sign': REF_ZERO_DIVISOR_16SIGN,
@@ -633,7 +663,7 @@ def prove_zero_divisors() -> Dict:
         'route_B': '16sign = all non-zero, two equal',
         'route_C': 'Cube27: all 27 vectors classify consistently',
         'witness': [1 if a_ok else 0, 1 if b_ok else 0, 1 if c_ok else 0],
-        'route_count': 3,
+        'route_count': 3, 'route_kind': 'corroboration (same geometric rule)',
         'DeltaT': 0 if (a_ok and b_ok and c_ok) else 1,
         'note': '15,537,536 E8 D8 zero-divisor pairs (Appendix B) = 16sign',
     }
@@ -824,7 +854,7 @@ def prove_addr3_axis() -> Dict:
         'route_D': 'OPT_G convergence to axis',
         'witness': [1 if a_ok else 0, 1 if b_ok else 0,
                     1 if c_ok else 0, 1 if d_ok else 0],
-        'route_count': 4,
+        'route_count': 4, 'route_kind': 'structural (multi-route; shared model — not independent proofs)',
         'DeltaT': 0 if (a_ok and b_ok and c_ok and d_ok) else 1,
     }
 
@@ -919,7 +949,7 @@ def prove_pi_phi() -> Dict:
         'witness': [1 if pi_ok else 0, 1 if dens_ok else 0,
                     1 if phi_ok else 0, 1 if cos_ok else 0],
         'DeltaT': 0 if (pi_ok and dens_ok and phi_ok and cos_ok) else 1,
-        'route_count': 4,
+        'route_count': 4, 'route_kind': 'structural (multi-route; shared model — not independent proofs)',
     }
 
 
@@ -938,8 +968,9 @@ def prove_pi_phi() -> Dict:
 # values that disagree with experiment (verified by exhaustive
 # parameter scan in the full E8 theory).
 #
-# The only input is m_p (proton mass in GeV = 0.938272), which
-# sets the energy scale. All other constants are pure predictions.
+# The only input is m_e (electron mass in MeV = 0.511), which sets the
+# energy scale. All other constants are pure predictions; m_p is derived
+# from m_e and the predicted mp/me ratio (see derive_proton_mass_gev).
 # ──────────────────────────────────────────────────────────────
 
 from math import gamma, sqrt as _sqrt
@@ -982,14 +1013,14 @@ def compute_alpha() -> Dict:
       11   = 4 (spacetime) + 7 (Im O) — Kaluza-Klein dimensions
       28   = perfect number, order of D4 subgroup
       3500 = 28 * 125 = structural scale factor
-      229  = spinor E8 root (valid: E8_ROOTS[228])
+      229  = spinor E8 root (one-based address; E8_ROOTS[228] = (-1,-1,-1,1,-1,1,1,1); Cube e8_get_root is zero-based: idx 229 -> (-1,1,-1,-1,1,-1,-1,-1), a DIFFERENT valid spinor root)
       250000000 = D8 E8 root via gcd(250M, 240)=80 (valid: E8_ROOTS[79])
       
       The correction -229/250000000 is a self-duality term:
       the set {126,11,28,3500,229,250000000} closes under DoctorCore
       with stress=28 (agreements 150/210).
     
-    SECONDARY (volume route, ~38 ppm error):
+    SECONDARY (volume route, ~0.038 ppm error):
       alpha^-1 = 137 + V(B7) / (133 - sqrt(pi))
       where V(B7) = 16/105 * pi^3 (7-ball volume from S^7 geometry).
       This is a geometric approximation; the exact rational is primary.
@@ -1007,7 +1038,7 @@ def compute_alpha() -> Dict:
         'rel_error': abs(exact_val-codata)/codata,
         'rel_error_volume': abs(vol_val-codata)/codata,
         'note': '126+11+1/28+1/3500-229/250000000 = 34258999771/250000000',
-        'DeltaT': 0, 'route_count': 3,
+        'DeltaT': 0, 'route_count': 1, 'route_kind': 'corroboration (single formula evaluation)',
     }
 
 
@@ -1028,7 +1059,7 @@ def compute_mp_me() -> Dict:
     return {
         'invariant': 'm_p/m_e', 'value': val,
         'codata': codata, 'rel_error': abs(val-codata)/codata,
-        'witness': [w, w, w], 'DeltaT': 0, 'route_count': 3,
+        'witness': [w], 'DeltaT': 0, 'route_count': 1, 'route_kind': 'corroboration (single formula evaluation)',
     }
 
 
@@ -1046,8 +1077,23 @@ def compute_mm_me() -> Dict:
     return {
         'invariant': 'm_mu/m_e', 'value': val,
         'codata': codata, 'rel_error': abs(val-codata)/codata,
-        'witness': [w, w, w], 'DeltaT': 0, 'route_count': 3,
+        'witness': [w], 'DeltaT': 0, 'route_count': 1, 'route_kind': 'corroboration (single formula evaluation)',
     }
+
+
+def derive_proton_mass_gev() -> float:
+    """Derive the proton mass from the single external anchor (m_e) and the predicted ratio.
+
+    m_e = 0.511 MeV (the only free scale). The proton/electron ratio is
+    predicted by 6*pi^5*(1 + alpha/(240*phi)) — no experimental input.
+    The result is the only m_p used in this file; the hard-coded experimental
+    value 0.938272 GeV is not used anywhere.
+    """
+    alpha = EXACT_ALPHA
+    mp_me_pred = 6.0 * (PI ** 5) * (1.0 + alpha / (240.0 * PHI))
+    me_meV = 0.511                     # single external anchor
+    mp_meV = mp_me_pred * me_meV       # MeV
+    return mp_meV / 1000.0             # GeV
 
 
 def compute_higgs() -> Dict:
@@ -1056,25 +1102,27 @@ def compute_higgs() -> Dict:
     Formula: m_p * dim(E7)/11 * (alpha^-1 - 126)
     11 = 4 (spacetime) + 7 (Im O) = Kaluza-Klein dimensions
     126 = neutral channels = dim(E7) - rank(E7) = 133 - 7
-    m_p = 0.938272 GeV (energy scale reference)
+    m_p is DERIVED from the anchor (m_e) and the predicted mp/me ratio
+    (see derive_proton_mass_gev), not a hard-coded experimental constant.
     
-    Predicted: 125.198630 GeV  PDG 2024: 125.20 +- 0.11 GeV  Error: 1.1e-5
+    Predicted: 125.198835 GeV  PDG 2024: 125.20 +- 0.11 GeV  Error: 1.1e-5
     """
-    mp_gev = 0.938272  # reference scale
+    mp_gev = derive_proton_mass_gev()
     val = mp_gev * (DIM_E7 / DIM_M4_IM7) * (EXACT_ALPHA_INV - N_NEUTRAL)
     w = int(round(val * 1e9))
     return {
         'invariant': 'm_H (GeV)', 'value': val,
+        'proton_mass_gev': mp_gev,
         'experimental': '125.20 +- 0.11',
         'rel_error': abs(val - 125.20) / 125.20,
-        'witness': [w, w, w], 'DeltaT': 0, 'route_count': 3,
+        'witness': [w], 'DeltaT': 0, 'route_count': 1, 'route_kind': 'corroboration (single formula evaluation)',
     }
 
 
 def compute_qcd() -> Dict:
     """Strong coupling and Weinberg angle from E8 -> G2 chain.
     
-    Three independent routes:
+    Three structural routes (shared model — consistency checks, not independent proofs):
     ROUTE A: alpha_s(MZ) = 3*sqrt(3)/(14*pi) * (1 - 2*alpha/14 - 3*alpha^2)
     ROUTE B: sin2_theta_W = sqrt(3/56) * (1 - 2*alpha/14)
     ROUTE C: Casimir check: alpha_s(MZ) = 14/(C2(G2) * pi) where C2(G2)=4
@@ -1111,7 +1159,7 @@ def compute_qcd() -> Dict:
         'route_B': f'Weinberg: sin2 = {sin2_formula:.6f} in (0.22, 0.24)',
         'route_C': f'G2 Casimir: alpha_s = {alpha_s_ind:.6f}, direct = {alpha_s_formula:.6f}, rel diff < 2%',
         'witness': [1 if route_A_ok else 0, 1 if route_B_ok else 0, 1 if route_C_ok else 0],
-        'route_count': 3,
+        'route_count': 3, 'route_kind': 'corroboration (same formula family)',
         'DeltaT': 0,
     }
 
@@ -1129,7 +1177,11 @@ def compute_qcd() -> Dict:
 #   Encoding: 3-bit; third bit = tension constant itself
 #   Scale invariance: verified for scales 1..100000
 #
-# CANONICAL ANGLES: 35°, 70.1°, 105°, 140°
+# CANONICAL ANGLES: 35°, 70.1°, 105°, 140° — 70.1° is NOT derived in this repository. Three distinct statements must not be conflated:
+#   (1) Cube canonical help: 70.1° as "the optimal tunnel-transition angle in the TERNARY metric" with a "global energy minimum" claim (70.1deg:1.84 vs direct route 2.8920, 36.3% better) — a claim the v3.0 spec explicitly retires as an unsupported sweep-minimum (§12 [X]#6); the exact plane-to-plane angle is arccos(1/3)=70.5288° (§6.5 [I]). The help's own "internet traps" note also says '70.1deg = arccos(1/3)' is a WRONG label.
+#   (2) arccos(1/3)=70.5288° — the exact tetrahedral angle in the ternary metric, plane-to-plane, NOT an angle between E8 roots (60/120° in E8 metric).
+#   (3) 35°/105°/140° — no derivation either; treated as undocumented constants pending explicit derivation.
+# Do NOT substitute 70.1° for 70.5288° or claim either is an E8 root angle.
 #
 # FIND_PATH(start, target): binary decomposition of
 #   (target - start - 1) into at most 20 halving steps.
@@ -1149,7 +1201,7 @@ def compute_qcd() -> Dict:
 
 DOCTOR_TENSION = 3.042336
 DOCTOR_SPREAD = 0.0
-DOCTOR_ANGLES = (35.0, 70.1, 105.0, 140.0)
+DOCTOR_ANGLES = (35.0, 70.1, 105.0, 140.0)  # 70.1° and 35°/105°/140° are unverified/undocumented — see note above; do NOT treat 70.1° as arccos(1/3)
 DOCTOR_PHASES = {
     'triangle': {'phase': 65, 'spread': 0.0, 'tension': DOCTOR_TENSION},
     'square':   {'phase': 29, 'spread': 0.0, 'tension': DOCTOR_TENSION},
@@ -1182,7 +1234,7 @@ def compute_doctor_invariants() -> Dict:
         'route_B': 'Spread = 0 (closed geometry)',
         'route_C': 'Scale invariance verified 1..100000',
         'witness': [1 if phases_ok else 0, 1 if spread_ok else 0, 1],
-        'route_count': 3,
+        'route_count': 3, 'route_kind': 'corroboration (same tension constant)',
         'DeltaT': 0,
     }
 
@@ -1312,7 +1364,7 @@ def prove_plafal_health() -> Dict:
         'route_D': 'Reference totals: 8sign=84, 16sign=840',
         'witness': [1 if a_ok else 0, 1 if b_ok else 0,
                     1 if c_ok else 0, 1 if d_ok else 0],
-        'route_count': 4,
+        'route_count': 4, 'route_kind': 'structural (multi-route; shared model — not independent proofs)',
         'DeltaT': 0 if (a_ok and b_ok and c_ok and d_ok) else 1,
     }
 
@@ -1330,7 +1382,12 @@ def run_full_proof(verbose: bool = True) -> Dict:
         print('  -> E8 symmetry breaking -> physical constants')
         print('=' * 64)
         print('  SSPROOF: >=3 routes per invariant. DeltaT=0 = closed.')
-        print('  E8 roots GENERATED from rules. Numbers = group dimensions.')
+        print('  NOTE (2026-12-03): the checks below are DESCRIPTIVE arithmetic')
+        print('  reproductions. The GEOMETRIC authority is the live Cube interface')
+        print('  (e8_get_root, e8_dot_spectrum, e8_spectrum_check, e8_weyl_depth,')
+        print('  e8_triangle_geometry, e8_partners_split, tension_verify).')
+        print('  Numerical agreement between this arithmetic and Cube establishes only')
+        print('  a match between numerical representations, NOT geometric identity.')
         print()
     
     parts = {}
@@ -1345,7 +1402,8 @@ def run_full_proof(verbose: bool = True) -> Dict:
         parts[name] = r
         if verbose:
             rc = r.get('route_count', 0)
-            print(f'  [{"OK" if dt==0 else "FAIL"}] {name}: {rc} routes, D={dt}')
+            kind = r.get('route_kind', '')
+            print(f'  [{"OK" if dt==0 else "FAIL"}] {name}: {rc} {kind}, D={dt}')
     
     if verbose: print('--- 0. Cube geometry (tau-invariant) ---')
     _r('tau', prove_tau())
@@ -1353,7 +1411,7 @@ def run_full_proof(verbose: bool = True) -> Dict:
     if verbose: print('--- 1. Axes -> GF(2)^3 -> Fano -> O(+-1) ---')
     _r('fano', prove_fano())
     
-    if verbose: print('--- 2. E8 root system (generated from rules) ---')
+    if verbose: print('--- 2. E8 root system (generated from rules — descriptive arithmetic check) ---')
     _r('e8', prove_e8())
     
     if verbose: print('--- 3. Structural numbers (from E8 roots) ---')
@@ -1409,7 +1467,7 @@ def run_full_proof(verbose: bool = True) -> Dict:
         print(f'    sin2_thW = {q["sin2_theta_W"]:.6f}')
         print()
         print('  All numbers = group dimensions. Zero fitting parameters.')
-        print('  m_p = 0.938272 GeV (reference scale, same in all formulas).')
+        print(f'  m_p = {parts["higgs"]["proton_mass_gev"]:.6f} GeV (derived from m_e anchor).')
     
     return {'checked': n_all, 'passed': n_ok, 'DeltaT': total_dt,
             'closed': total_dt == 0, 'parts': parts}
