@@ -1,2 +1,6 @@
 # local agent workspace (pipeline relay artifacts)
 /_relay/
+
+# Windows shortcut files are not repository content
+*.lnk
+

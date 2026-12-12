@@ -15,10 +15,12 @@ Programs kept in this repository, apart from the theory files in `Theory/`.
 ## witness_prover
 
 - Path: `witness_prover/`
-- Implements machine-checkable proof certificates for Opterium.
-- Contains 3 files (`cube.exe`, `README.md`, `CUBE_REFERENCE.md`) and no subdirectories.
-- Focuses on epistemology and explicit verification procedures for proof closure.
-- Provides concrete, machine-readable, re-checkable certificate files.
+- The cube_v6 exact-math engine: one self-contained executable (`cube_v6.exe`, 150 MCP tools over stdio, CLI too) with its product README and full reference.
+- Implements machine-checkable proof certificates for Opterium (`cert.*`, `proof.record` / `proof.check`, `claims.list`, `tension.verify`).
+- Contains 3 files (`cube_v6.exe`, `README.md`, `CUBE_V6_REFERENCE.md`) and no subdirectories.
+- Stateless: nothing is written to disk, no runtime table (cube_v5 needed a 272 MB one).
+- Windows x64, static C runtime: no VC++ redistributable, no installer, no network.
+- Focuses on epistemology and explicit verification procedures for proof closure; provides concrete, machine-readable, re-checkable certificate files.
 
 ## toolfmt
 
@@ -46,7 +48,7 @@ Programs kept in this repository, apart from the theory files in `Theory/`.
 ### Map
 - `software/parsers_for_AI/`: Rust workspace containing `src`, `crates`, `docs`, `examples`, `scripts`, `tests`, `.cargo`, and the unified executable `software/parsers_for_AI/any_txt_parser.exe`.
 - `software/parsers_for_AI/README.md`: AI-first usage guide; `HELP.md` is the CLI/template reference and `FULL_GUIDE.md` the long guide.
-- `software/witness_prover/`: proof-by-witness certificates provided by `software/witness_prover/cube.exe`; see `software/witness_prover/README.md` and `software/witness_prover/CUBE_REFERENCE.md`.
+- `software/witness_prover/`: the cube_v6 engine (`software/witness_prover/cube_v6.exe`) -- exact math, E8 geometry, Doctor diagnostics and proof-by-witness certificates; see `software/witness_prover/README.md` and `software/witness_prover/CUBE_V6_REFERENCE.md`.
 - `software/toolfmt/`: Rust workspace for tool-output formatting and the MCP gateway; ships `software/toolfmt/toolfmt.exe` (v3.1.3, Windows x64; a Linux x86_64 build is also released); gateway usage in `software/toolfmt/crates/toolfmt/README.md`, authoritative spec in `software/toolfmt/crates/toolfmt/SPEC.md`; the folder `README.md` documents the bundled `any_txt_parser` root crate; requires `any_txt_parser` (`software/parsers_for_AI/`).
 - `software/README.md`: Top-level description for the software folder.
 
@@ -54,11 +56,12 @@ Programs kept in this repository, apart from the theory files in `Theory/`.
 
 | path | lines | ~tokens |
 |---|---|---|
-| `software/README.md` | 80 | ~700 |
+| `software/README.md` | 83 | ~1 400 |
 | `software/parsers_for_AI/README.md` | 143 | ~2 050 |
 | `software/parsers_for_AI/HELP.md` | 238 | ~5 050 |
 | `software/parsers_for_AI/FULL_GUIDE.md` | 626 | ~7 950 |
-| `software/witness_prover/README.md` | 125 | ~1 450 |
+| `software/witness_prover/README.md` | 423 | ~6 100 |
+| `software/witness_prover/CUBE_V6_REFERENCE.md` | 2529 | ~29 300 |
 | `software/toolfmt/README.md` | 163 | ~1 600 |
 | `software/toolfmt/crates/toolfmt/README.md` | 153 | ~1 800 |
 | `software/toolfmt/crates/toolfmt/SPEC.md` | 711 | ~8 400 |
@@ -73,6 +76,7 @@ Programs kept in this repository, apart from the theory files in `Theory/`.
 - `software/parsers_for_AI/any_txt_parser.exe` is the only executable; navguard is compiled into it, so there is no `navguard.exe`.
 - The parser binary is Windows x64; MCP clients must pass `--root`.
 - `software/toolfmt/toolfmt.exe` is a second executable (the gateway); it needs `any_txt_parser` and is built from the bundled workspace in `software/toolfmt/`.
+- `software/witness_prover/cube_v6.exe` is the third executable: it is stateless (no runtime table, nothing written to disk) and answers both as an MCP server on stdio and as a one-line CLI.
 - Text files are UTF-8, many with BOM.
 - Branch is `v3.1-clean`.
 - `_relay/` at repo root is a local AI-agent workspace, gitignored, and may be absent.
