@@ -9,7 +9,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | root | 3 | 25.2 | 6429 | 2 | 0 | 1 | read the 3 root docs; everything else lives in the zones below |
 | software/toolfmt | 267 | 6772.3 | 346546 | 129 | 5 | 133 | Rust tool + its source/tests; read src/docs, skip binaries and fixtures |
 | software/parsers_for_AI | 200 | 7955.5 | 262916 | 71 | 5 | 124 | parser tool + tests/docs; skip the .exe and fixture data |
-| software/witness_prover | 3 | 1689.2 | 35374 | 1 | 1 | 1 | 3 files; CUBE_V6_REFERENCE.md is structure-only, read by headings |
+| software/witness_prover | 3 | 1689.6 | 35469 | 1 | 1 | 1 | 3 files; CUBE_V6_REFERENCE.md is structure-only, read by headings |
 | Theory/agent-data-circuit | 159 | 1028.5 | 235015 | 144 | 2 | 13 | theory + agent circuit notes; large docs are structure-only |
 | Theory/ontology_of_number | 20 | 537.5 | 137604 | 16 | 4 | 0 | number-ontology theory; large docs are structure-only |
 | software | 1 | 5.6 | 1441 | 1 | 0 | 0 | top-level software/ file (README); read fully |
@@ -503,8 +503,8 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 
 | path | L | KB | ~tok | mode |
 |---|---|---|---|---|
-| software/witness_prover/CUBE_V6_REFERENCE.md | 2529 | 114.4 | 29281 | structure-only |
-| software/witness_prover/README.md | 423 | 23.8 | 6093 | safe |
+| software/witness_prover/CUBE_V6_REFERENCE.md | 2531 | 114.8 | 29391 | structure-only |
+| software/witness_prover/README.md | 423 | 23.7 | 6078 | safe |
 | software/witness_prover/cube_v6.exe | - | 1551.0 | - | skip (binary) |
 
 ## Zone: Theory/agent-data-circuit

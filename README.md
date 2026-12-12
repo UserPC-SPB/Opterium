@@ -59,7 +59,7 @@ Internally audited 2026-10-21 (structure, links, token budgets, artifact/referen
 | `software/toolfmt/crates/toolfmt/SPEC.md` | 711 | ~8 800 |
 | `software/witness_prover/README.md` | 423 | ~6 100 |
 | `software/witness_prover/cube_v6.exe` | — | — |
-| `software/witness_prover/CUBE_V6_REFERENCE.md` | 2529 | ~29 300 |
+| `software/witness_prover/CUBE_V6_REFERENCE.md` | 2531 | ~29 400 |
 
 Parser reference docs are budgeted in `software/README.md` (`HELP.md` ~5 050, `FULL_GUIDE.md` ~7 950). The parser binary (6.4 MB) and `software/witness_prover/cube_v6.exe` (1.6 MB) are not text reading targets and are excluded from the token budget.
 

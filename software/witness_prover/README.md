@@ -25,7 +25,7 @@ Nothing is downloaded, nothing needs Python, and there is no network access.
 | the claims | [The claims registry](#the-claims-registry) |
 | what it cannot do | [Honest limits](#honest-limits) |
 
-The deep technical reference ships beside this readme: `CUBE_V6_REFERENCE.md` -- the model, the MCP protocol, the agent guide, every tool with its real answer, workflows, formats, errors, performance, limits and the proof protocol. It is generated from the executable itself (`tools/build_reference.py` in the development repository), so it cannot drift from the code.
+The deep technical reference ships beside this readme: `CUBE_V6_REFERENCE.md` -- the model, the MCP protocol, the agent guide, every tool with its real answer, workflows, formats, errors, performance, limits and the proof protocol. It is generated from the executable itself, so it cannot drift from the code.
 
 ## The model
 
