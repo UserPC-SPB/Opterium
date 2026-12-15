@@ -91,6 +91,11 @@ For a general introduction, read `outside_AI_opinion.md` completely. It is the p
 
 ## Resilient batch protocol for AI tool-calls
 
-When an agent runs a packet of many tool calls (benchmarks, sweeps, audits), use the resilient pattern: per-item error isolation with deterministic IDs, a streaming JSONL journal (crash-proof results), one verdict classifier, health-probe respawn, and an auto-repair retry ledger with machine-readable error classes.
+- Problem: in a packet of N tool calls the first error aborts the whole run; in-memory results die with the process; blind retries hammer permanent errors and mask real ones.
+- Method (per item): isolate -> deterministic id (`index:tool`) -> append result to JSONL journal immediately -> single verdict classifier by machine-readable error class -> health-probe respawn of the session -> repair ledger (retry cap=1): only `-32602` / `[ERROR] ... expected arguments|missing` are auto-rebuilt from reference examples; garbage/unknown/domain rejects -> `PERMANENT`, no retry.
+- Proof (2026-12-15, live cube_v6): 8-call packet with planted failures -> ledger {OK:5, PERMANENT:3}, journal 10 lines, respawns 0, repaired calls re-verified against reference answers.
+- Files: `software/witness_prover/benchmark/{BATCH_PROTOCOL.md, resilient_batch.py, demo_journal.jsonl, demo_ledger.json}`.
 
-Reference implementation + live demo (planted failures auto-repaired from reference examples): [software/witness_prover/benchmark/BATCH_PROTOCOL.md](software/witness_prover/benchmark/BATCH_PROTOCOL.md) — proven in practice on the cube_v6 150-tool benchmark run of 2026-12-15.
+## Complete self-contained benchmark of cube_v6 (all 150 tools)
+
+Read `software/witness_prover/benchmark/CUBE_V6_COMPLETE_BENCHMARK.md` for the full picture in one file: identity, environment, methodology, per-tool latency + accuracy table (150/150 verified), stress limits, and an explicit verdict on whether this binary adds value over a model's native arithmetic arsenal. Raw phase data sits next to it (`phase*.json`).
