@@ -42,14 +42,14 @@ Internally audited 2026-10-21 (structure, links, token budgets, artifact/referen
 | `Theory/agent-data-circuit/SPEC.md` | 1182 | ~12 900 |
 | `Theory/ontology_of_number/APPENDIX_MATH.md` | 30 | ~400 |
 | `Theory/ontology_of_number/AnchorFile_SuperTable_v1.0.json` | 98 | ~2 600 |
-| `Theory/ontology_of_number/Borisov_K_theory.md` | 1841 | ~29 000 |
+| `Theory/ontology_of_number/Borisov_K_theory.md` | 1845 | ~30 000 |
 | `Theory/ontology_of_number/CRITIQUE.md` | 42 | ~1 100 |
-| `Theory/ontology_of_number/New_Peano.md` | 361 | ~7 400 |
-| `Theory/ontology_of_number/README.md` | 79 | ~1 300 |
-| `Theory/ontology_of_number/helpdoc.py` | 1477 | ~16 900 |
-| `Theory/ontology_of_number/independent_verify.py` | 511 | ~6 300 |
-| `Theory/ontology_of_number/nav_index.md` | 355 | ~5 100 |
-| `Theory/ontology_of_number/opterium_v1.0_spec.txt` | 908 | ~13 800 |
+| `Theory/ontology_of_number/New_Peano.md` | 361 | ~7 000 |
+| `Theory/ontology_of_number/README.md` | 81 | ~1 400 |
+| `Theory/ontology_of_number/helpdoc.py` | 1486 | ~17 000 |
+| `Theory/ontology_of_number/independent_verify.py` | 521 | ~7 000 |
+| `Theory/ontology_of_number/nav_index.md` | 358 | ~5 000 |
+| `Theory/ontology_of_number/opterium_v1.0_spec.txt` | 828 | ~13 000 |
 | `Theory/ontology_of_number/outside_AI_opinion.md` | 1274 | ~20 000 |
 | `Theory/ontology_of_number/readme_supplement.md` | 285 | ~3 900 |
 | `software/README.md` | 83 | ~1 400 |
