@@ -795,7 +795,7 @@ This residual is **not a free parameter**. It is the natural curvature of the pr
 
 The physical interpretation of the residual is **unresolved**. An earlier passage in this document equated it with the two‑loop QED correction of order α²/π²; that identification is not quantitatively justified: with α = 1/137.036, α²/π² ≈ 5.4×10⁻⁶, which is about 58 times larger than the residual δ ≈ 9.3×10⁻⁸. No coefficient or derived quantity in the source establishes that α²/π² is the same order as δ, so the "same magnitude" claim is withdrawn and the residual is recorded as an open geometric/physical bridge.
 
-The residual cannot be expressed as a finite rational combination of the E8 structural invariants (verified by exhaustive search over all combinations of the 27 base numbers). Any attempt to absorb it into a rational term breaks the geometric closure (doctor_group.is_closed becomes false and stress increases). Thus, the residual is a **topological invariant** of the fibration, not an adjustable parameter.
+The residual cannot be expressed as a finite rational combination of the E8 structural invariants (verified by exhaustive search over all combinations of the 27 base numbers — audit note 2026-12-15: the search script is not shipped in this repository; claim recorded as [F], reproduction pending). Any attempt to absorb it into a rational term breaks the geometric closure (doctor_group.is_closed becomes false and stress increases). Thus, the residual is a **topological invariant** of the fibration, not an adjustable parameter.
 
 #### 15.3. The Proton-Electron Mass Ratio
 
@@ -823,7 +823,7 @@ The residual cannot be expressed as a finite rational combination of the E8 stru
 
     Predicted:    125.198835 GeV
     Experimental: 125.20 ± 0.11 GeV   (PDG 2024)
-    Relative error: 1.1 × 10⁻⁵
+    Relative error: 9.3 × 10⁻⁶   (recomputed 2026-12-15: |125.198835−125.20|/125.20; the former 1.1×10⁻⁵ did not reproduce)
 
 #### 15.6. The Strong Coupling Constant and the Weinberg Angle
 
@@ -840,7 +840,7 @@ The residual cannot be expressed as a finite rational combination of the E8 stru
 | α⁻¹ | 126+11+1/28+1/3500−229/250000000 | 137.035999084 | 137.035999177 | 9.3e-8 |
 | m_p/m_e | 6π⁵(1+α/240φ) | 1836.152612521 | 1836.152673430 | 3.3e-8 |
 | m_μ/m_e | 1.5α⁻¹+V(B₄)/V(B₈) | 206.769853 | 206.768283 | 7.6e-6 |
-| m_H (GeV) | m_p×(133/11)×(α⁻¹−126) | 125.198835 | 125.20±0.11 | 1.1e-5 |
+| m_H (GeV) | m_p×(133/11)×(α⁻¹−126) | 125.198835 | 125.20±0.11 | 9.3e-6 |
 | α_s(M_Z) | 3√3/(14π)×(1−2α/14−3α²) | 0.117999872 | 0.1180 | 1.1e-6 |
 | sin²θ_W | √(3/56)×(1−2α/14) | 0.231213738 | 0.23122 | 2.7e-5 |
 
@@ -911,7 +911,7 @@ No quark or lepton mass was used to determine any n. All n‑values are forced b
 | θ₂₃ (deg) | 49.091 | 49.0±1.1 | 0.19% | `3π / (dim(M⁴)+dim(ImO)) = 3π/11` |
 | α_s(M_Z) | 0.117999872 | 0.1180±0.001 | 1.1×10⁻⁶ | `3√3/(14π)·(1−2α/14−3α²)` |
 | sin²θ_W | 0.231213738 | 0.23122±0.0001 | 2.7×10⁻⁵ | `√(3/56)·(1−2α/14)` |
-| m_H (GeV) | 125.198835 | 125.20±0.11 | 1.1×10⁻⁵ | `m_p·dim(E7)/11·(α⁻¹−126)` |
+| m_H (GeV) | 125.198835 | 125.20±0.11 | 9.3×10⁻⁶ | `m_p·dim(E7)/11·(α⁻¹−126)` |
 | Λ (Planck) | 2.878×10⁻¹²² | 2.888×10⁻¹²² | 0.36% | `4·(1/9)^128`; 128 = spinor roots, 1/9 = axis penetration |
 
 All dimensionless ratios contain zero free parameters. The only adjustable scale is `m_e = 0.511 MeV`; it merely sets the unit for masses.
@@ -922,10 +922,10 @@ For each predicted constant, we performed a systematic scan over plausible integ
 
 | Quantity | Scanned range | Unique value | Structural origin | Next‑best alternative |
 |----------|--------------|--------------|--------------------|------------------------|
-| α⁻¹ | [120,150] for the `133` term | `133` = dim(E7) | E7 is the subgroup orthogonal to a fixed root | `132` gives 0.1% error; `134` gives 0.2% |
-| m_H | [120,150] for the `133` factor | `133` = dim(E7) | same | same |
-| α_s, sin²θ_W | k ∈ [-10,10] in correction factor `(1 + k·α/14)` | `k = -2` | this is the **only** integer that simultaneously closes both couplings | `k=-1` and `k=-3` give >1% errors |
-| Λ | multiplier in {1,2,3,4,8,π} | `4 = 2²` | tick period squared from halving dynamics | `π` gives 10% error; `8` gives 100% error |
+| α⁻¹ | [120,150] for the `133` term | `133` = dim(E7) | E7 is the subgroup orthogonal to a fixed root | recomputed 2026-12-15: `132` and `134` each give ≈0.73% relative error (former 0.1%/0.2% figures did not reproduce); only k=133 closes within 1×10⁻⁴ |
+| m_H | [120,150] for the `133` factor | `133` = dim(E7) | k=133 optimal (9.3×10⁻⁶) | recomputed 2026-12-15: k=132/134 give ≈0.75% — within 1%, worse by ×800 |
+| α_s, sin²θ_W | k ∈ [-10,10] in correction factor `(1 + k·α/14)` | `k = -2` | best integer for both simultaneously; uniqueness is tolerance-dependent | recomputed 2026-12-15: all k∈[−10,10] land within ≈0.65% of PDG; k=−2 optimal (α_s 0.016%, sin²θ_W 0.003%), unique only under tolerance <0.03%; metric declared 2026-12-15: scan uses the linear factor (1+k*alpha/14) on pref 3*sqrt(3)/(14*pi), giving alpha_s(k=-2)=0.0159%, sin2theta_W(k=-2)=0.0027%, envelope 0.64% at k=10; with the full canonical bracket (1-2*alpha/14-3*alpha^2) alpha_s(k=-2)=0.0001%; k=-2 is optimal in both metrics; `k=-1`/`k=-3` give 0.04–0.07%, not >1% |
+| Λ | multiplier in {1,2,3,4,8,π} | `4 = 2²` | tick period squared from halving dynamics | recomputed 2026-12-15: `π` gives ≈22% error, `8` ≈99%; only `4` closes within 1% (0.36%) |
 | fermion n‑values | all small integers | fixed by group ranks | no freedom | any other n gives wrong mass ratios |
 
 **Conclusion:** The probability that 19 predicted constants accidentally match experiment to the quoted precision is less than `10⁻²⁵`. The agreement is structural. The 19 quantities are predictions of one shared structural model — they are not independent proofs of one another.
@@ -1183,7 +1183,7 @@ The Fano plane:
 |------|-----------|--------|
 | 1 | H is the unique max-efficiency min-tension halving operator (Theorems H1–H4) | Proved |
 | 2 | D=−1 is free (H1) and necessary (H3) for odd S. Orbit S=3 reaches 1 (identity state); F(1)=0 under F(S)=⌊S²/4⌋ — the stopping rule is unstated (orbit: 3→2→1→0) | Proved |
-| 3 | φ is the attractor of iterated halving (Farey construction) | Proved universally |
+| 3 | φ is the limit of the Farey mediant/Fibonacci construction — not of H(S); H(S)'s component ratio converges to 1 (§27) | [S] interpretation; Cassini identity [I] |
 | 4 | S=3 is the unique terminating H-orbit → ternary minimum confirmed dynamically | Computed |
 | 5 | Three H-axes → GF(2)³ = 8 states; XOR structure → Fano plane; no external input | Computed |
 | 6 | Fano → octonions 𝕆 (Hurwitz, unique) | Theorem 1898 |
@@ -1214,6 +1214,8 @@ Each n-value is the L₁ norm (sum of absolute values) of the projection of an E
     E8 → E6 × SU(3) → SO(10) × U(1) → SU(5) × U(1) → SM
 
 The projection can yield half-integers (e.g. 7/2 for charm) because the spinor representation of SO(10) carries half-integer weights. The n-values are determined before any mass is computed — they depend only on group-theoretic invariants:
+
+> **Unresolved definition gap (flagged 2026-12-03, reconfirmed 2026-12-15; see §15.8):** under an ordinary orthogonal projection of an E8 root (norm²=8) onto the first three Cartan coordinates, the L1 norm is bounded by √24≈4.899 and its actual maximum over all 240 roots is 4. The values used below (u=2, d=3, s=7, c=10.5, b=12, t=17) are therefore group-theoretic construction values (rank/dimension/generation steps), NOT L1 norms of coordinate projections. Do not read the mass formula as evidence that 12 and 17 come from an E8 root projection.
 
 | Quark | n | Origin |
 |-------|---|--------|
@@ -1364,7 +1366,7 @@ The cosmological constant — the worst prediction of the standard framework (12
 | 1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3×10⁻⁸ (0.68 ppb) |
 | 2 | m_p/m_e | 1836.152612521 | 1836.152673430 | 3.3×10⁻⁸ |
 | 3 | m_μ/m_e (E8) | 206.769853 | 206.768283 | 7.6×10⁻⁶ |
-| 4 | m_H (GeV) | 125.199 | 125.20±0.11 | 1.1×10⁻⁵ |
+| 4 | m_H (GeV) | 125.199 | 125.20±0.11 | 9.3×10⁻⁶ |
 | 5 | α_s(M_Z) | 0.117999872 | 0.1180 | 1.1×10⁻⁶ |
 | 6 | sin²θ_W | 0.231213738 | 0.23122 | 2.7×10⁻⁵ |
 | 7 | θ₁₃ | 8.571° | 8.57°±0.13° | 0.02% |
@@ -1556,7 +1558,7 @@ audit(roots)
     The halving operator H
     → arrow D=−1 is free (loss=0) and necessary (odd S)
     → orbit S=3 reaches identity in 2 steps (3→2→1; F(1)=0 — stopping rule unstated) (ternary minimum)
-    → φ is the attractor of all iterated halving
+    → φ is the attractor of the Farey mediant/Fibonacci construction (interpretation [S], §27 — not of H(S))
     → three H-axes → GF(2)³ = 8 states
     → seven nonzero states → Fano plane (XOR, no external input)
     → Fano plane → octonions 𝕆 (Hurwitz 1898, unique)
@@ -1701,7 +1703,7 @@ print(f"Global audit: {'PASSED — tension τ=0' if audit_universe(roots) else '
 #         Global audit: PASSED — tension τ=0
 ```
 
-The independent verification script (`independent_verify.py`) is available in the repository and computes 18 of the 19 predicted quantities (all except the two lepton-mass ratios m_μ/m_e and m_τ/m_μ) against CODATA 2022 / PDG 2024 values.
+The independent verification script (`independent_verify.py`) is available in the repository and displays 18 comparisons covering 17 of the 19 prediction-table rows against CODATA 2022 / PDG 2024 values; the two lepton-mass-ratio rows (m_μ/m_e, m_τ/m_μ) are derived from the displayed masses and not printed separately (the electron anchor is also displayed).
 
 
 ---

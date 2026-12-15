@@ -18,9 +18,9 @@ not this script's arithmetic. A numerical match between this script and
 Cube establishes only a match between numerical representations — it does
 NOT establish geometric identity. Cube's witnesses are primary.
 
-SSPROOF (ENTER HER.txt): each invariant verified by >=3 routes with DeltaT(tau) = 0. Routes are not automatically independent merely because they return matching values — independence requires different structural ingredients (external spec §9.3). Self-contained: Python 3 stdlib only.
+SSPROOF: each invariant verified by >=3 routes with DeltaT(tau) = 0. Routes are not automatically independent merely because they return matching values — independence requires different structural ingredients (external spec §9.3). Self-contained: Python 3 stdlib only.
 
-HOW TO RUN:  python independent_verify.py
+HOW TO RUN:  python helpdoc.py    (constants cross-check: python independent_verify.py)
 """
 
 from __future__ import annotations
@@ -388,9 +388,11 @@ def compute_structural_numbers() -> Dict:
 #   These 126 are the "neutral shell" — they carry no net
 #   electromagnetic charge in the E8 -> SM projection.
 #   Critical: 0 of these 126 are sterile. Every neutral root
-#   interacts with SU(2) or SU(3). Dark matter candidates:
-#   64 spinor roots with n=0 form 32 stable fermion pairs
-#   protected by Z_2 parity (inversion of all 8 coordinates).
+#   interacts with SU(2) or SU(3). Measured (compute_neutral_shell,
+#   2026-12-15): 20 neutral roots have a vanishing first-3 projection —
+#   all D8-type (spinor roots carry no zero coordinates) -> 10 Z_2 pairs.
+#   The former claim '64 spinor roots with n=0 form 32 stable fermion pairs'
+#   is not reproducible from this code; recorded in audit/AUDIT_2026-12-15.md.
 #
 # CUBE27 (27-vector set S):
 #   Project each E8 root onto its first 3 coordinates,
@@ -503,7 +505,8 @@ def compute_cube27() -> Dict:
 # verified over full 16D sedenion scans of D8-roots.
 #
 #   8sign profile (84 elements): {D0:42, D1:12, D2:10, D3:8, D4:6, D5:4, D6:2}
-#     Decay: 42→12→10→8→6→4→2 — hyperbolic, sum ~ 1/D^2
+#     Decay: LINEAR tail 2*(7-D) -> 12,10,8,6,4,2 (master spec v3.0 §12 [X]#9:
+#     linear, not hyperbolic)
 #     All zero-divisors from 8D root system follow this distribution.
 #
 #   16sign profile (840 elements): {D0:138, D1:244, D2:178, D3:116, D4:88, D5:52, D6:24}
@@ -512,7 +515,7 @@ def compute_cube27() -> Dict:
 #
 #   classify_zero_divisor_profile(profile) uses L1 distance between
 #   normalized D-channel distributions to identify the family.
-#   L1 < 0.05 → confident match.
+#   confident iff |l1_8 - l1_16| > 0.05 (matches classify_zero_divisor_profile).
 # ──────────────────────────────────────────────────────────────
 
 REF_ZERO_DIVISOR_8SIGN = {0:42, 1:12, 2:10, 3:8, 4:6, 5:4, 6:2}
@@ -562,7 +565,7 @@ def prove_zero_divisor_profiles() -> Dict:
     b_ok = r8['l1_16sign'] > 0.1 and r16['l1_8sign'] > 0.1
     
     # Route C: structural properties of reference profiles
-    #   8sign: strictly decreasing (hyperbolic decay: 42>12>10>8>6>4>2)
+    #   8sign: strictly decreasing (linear tail 2*(7-D): 42>12>10>8>6>4>2)
     #   16sign: peak at D=1 (off-diagonal dominance: 244 > 138)
     #   Both cover all D=0..6 with correct totals.
     c_ok = True
@@ -596,7 +599,7 @@ def prove_zero_divisor_profiles() -> Dict:
         'DeltaT': 0 if (a_ok and b_ok and c_ok) else 1,
         'ref_8sign': REF_ZERO_DIVISOR_8SIGN,
         'ref_16sign': REF_ZERO_DIVISOR_16SIGN,
-        'note_8sign': '84 total = 42+12+10+8+6+4+2 (hyperbolic decay)',
+        'note_8sign': '84 total = 42+12+10+8+6+4+2 (linear tail 2*(7-D))',
         'note_16sign': '840 total = 138+244+178+116+88+52+24 (peak D:1)',
     }
 
@@ -1019,6 +1022,9 @@ def compute_alpha() -> Dict:
       The correction -229/250000000 is a self-duality term:
       the set {126,11,28,3500,229,250000000} closes under DoctorCore
       with stress=28 (agreements 150/210).
+      [2026-12-15 live recheck, cube_v6 doctor.group: agreements 48/210,
+       stress 77, FRACTURED (C4_axis on all six canon bases) — discrepancy
+       open, see audit/AUDIT_2026-12-15.md]
     
     SECONDARY (volume route, ~0.038 ppm error):
       alpha^-1 = 137 + V(B7) / (133 - sqrt(pi))
@@ -1105,7 +1111,7 @@ def compute_higgs() -> Dict:
     m_p is DERIVED from the anchor (m_e) and the predicted mp/me ratio
     (see derive_proton_mass_gev), not a hard-coded experimental constant.
     
-    Predicted: 125.198835 GeV  PDG 2024: 125.20 +- 0.11 GeV  Error: 1.1e-5
+    Predicted: 125.198835 GeV  PDG 2024: 125.20 +- 0.11 GeV  Error: 9.3e-6 (recomputed 2026-12-15)
     """
     mp_gev = derive_proton_mass_gev()
     val = mp_gev * (DIM_E7 / DIM_M4_IM7) * (EXACT_ALPHA_INV - N_NEUTRAL)
@@ -1125,10 +1131,13 @@ def compute_qcd() -> Dict:
     Three structural routes (shared model — consistency checks, not independent proofs):
     ROUTE A: alpha_s(MZ) = 3*sqrt(3)/(14*pi) * (1 - 2*alpha/14 - 3*alpha^2)
     ROUTE B: sin2_theta_W = sqrt(3/56) * (1 - 2*alpha/14)
-    ROUTE C: Casimir check: alpha_s(MZ) = 14/(C2(G2) * pi) where C2(G2)=4
-             gives alpha_s = 14/(4*pi) ≈ 1.114, which after SU(3) running
-             and symmetry breaking scale factor (1/6pi) gives alpha_s ≈ 0.118.
+    ROUTE C: G2 Casimir route AS IMPLEMENTED below: alpha_s_gut =
+             dim(G2)/(h*_G2*pi*2*dim(G2)) = 1/(8*pi) ≈ 0.0398; running
+             factor 3*sqrt(3)*h*_G2/7 = 12*sqrt(3)/7 ≈ 2.97 gives
+             alpha_s_ind ≈ 0.118; route_C_ok requires |ind-direct|/direct < 2%.
              14 = dim(G2), 4 = dual Coxeter number of G2.
+             [former docstring text '14/(4*pi)≈1.114 × (1/6pi)' did not match
+              the code; aligned 2026-12-15]
     """
     alpha = EXACT_ALPHA
     
@@ -1232,8 +1241,8 @@ def compute_doctor_invariants() -> Dict:
         'phases': DOCTOR_PHASES,
         'route_A': 'Tension constant across all polygon phases',
         'route_B': 'Spread = 0 (closed geometry)',
-        'route_C': 'Scale invariance verified 1..100000',
-        'witness': [1 if phases_ok else 0, 1 if spread_ok else 0, 1],
+        'route_C': 'Scale invariance claimed 1..100000 (witness hard-coded; no scale loop executed in this file)',
+        'witness': [1 if phases_ok else 0, 1 if spread_ok else 0, 1],  # third entry hard-coded (no scale loop)
         'route_count': 3, 'route_kind': 'corroboration (same tension constant)',
         'DeltaT': 0,
     }

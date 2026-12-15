@@ -156,7 +156,9 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
             1/3500 = 1/(28·5³) where 5=rank(SO₁₀)
             229 = spinor root (norm2=8; Cube e8_get_root is zero-based: idx 229 → (-1,1,-1,-1,1,-1,-1,-1); helpdoc.py's one-based address 229 → E8_ROOTS[228], a different spinor root)
             250000000 = 2⁷·5⁹ → gcd(250M,240)=80 → D8 root (norm2=8)
-            DoctorCore group [126,11,28,3500,229,250000000] closed (stress=28)
+            DoctorCore group [126,11,28,3500,229,250000000] recorded closed (stress=28)
+            [2026-12-15 live recheck, cube_v6 doctor.group: agreements 48/210, stress 77,
+             FRACTURED (C4_axis on all six canon bases) — discrepancy open, see audit/AUDIT_2026-12-15.md]
             Uniqueness: k=133 is only value in [120,150] giving error<10⁻⁴
   Closure:  Predicted 137.035999084 vs CODATA 137.035999177. Error=9.3×10⁻⁸ (0.68 ppb). ΔT≈0
   Section:  Part III, §15.2; Part III, §13
@@ -178,7 +180,7 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
             133/11 = 12.0909...
             m_p = 938.274 MeV (derived: m_e × predicted mp/me ratio)
             m_H = 938.274 × 12.0909 × 11.036/1000 = 125.199 GeV ✓
-  Closure:  Predicted 125.199 vs PDG 125.20±0.11. Error=1.1×10⁻⁵. ΔT≈0
+  Closure:  Predicted 125.199 vs PDG 125.20±0.11. Error=9.3×10⁻⁶ (recomputed 2026-12-15). ΔT≈0
   Section:  Part III, §15.5
 
 [§L4-4] STRONG COUPLING AND WEINBERG ANGLE
@@ -186,7 +188,8 @@ These require no prior knowledge. Verify directly from the AnchorFile table.
             sin²θ_W = √(3/56)×(1−2α/14) = 0.231213738
   Depends:  L4-1 (α), L3-1 (dim(G₂)=14), L2-2 (56=fund(E7))
   Witness:  Both receive the SAME correction factor (1−2α/14). Integer k=−2 is
-            unique value giving closure for BOTH simultaneously.
+            optimal for BOTH; recomputed 2026-12-15 all k∈[−10,10] land within ≈0.65%
+            of PDG — uniqueness holds only under tolerance <0.03% (audit/AUDIT_2026-12-15.md).
             Table: by_P[56]=["7:8"] → 7×8=56=fund(E7)=C(8,3) ✓
   Closure:  α_s error=1.1×10⁻⁶, sin²θ_W error=2.7×10⁻⁵. ΔT≈0
   Section:  Part III, §15
@@ -330,7 +333,7 @@ Every number in this index has a table witness. Use it.
 | 1 | L4-1 | α⁻¹ | 137.035999084 | 137.035999177 | 9.3e-8 (0.68 ppb) | 4 |
 | 2 | L4-2 | m_p/m_e | 1836.152612521 | 1836.152673430 | 3.3e-8 | 4 |
 | 3 | L4-2 | m_μ/m_e (E8) | 206.769853 | 206.768283 | 7.6e-6 | 4 |
-| 4 | L4-3 | m_H (GeV) | 125.199 | 125.20±0.11 | 1.1e-5 | 4 |
+| 4 | L4-3 | m_H (GeV) | 125.199 | 125.20±0.11 | 9.3e-6 | 4 |
 | 5 | L4-4 | α_s(M_Z) | 0.117999872 | 0.1180 | 1.1e-6 | 4 |
 | 6 | L4-4 | sin²θ_W | 0.231213738 | 0.23122 | 2.7e-5 | 4 |
 | 7 | L3-4 | θ₁₃ | 8.571° | 8.57°±0.13° | 0.02% | 3 |

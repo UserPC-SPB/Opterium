@@ -86,8 +86,9 @@ Usage:
 #
 #   IMPORTANT: n-values are determined by the branching rules, not by
 #   any single E8 root vector.  For each n there exist multiple E8
-#   roots whose Cartan projection yields that n.  The E8 root vectors
-#   shown below (e.g. (1,-1,0^6) for u, (1,1,0^6) for d) are examples
+#   roots whose Cartan projection yields that n.  The illustrative pairs
+#   shown below ((1,-1,0,...) for u, (1,1,1,0,...) for d — neither tuple is a
+#   member of the 240 E8 roots; audit 2026-12-15) are examples
 #   that illustrate the projection — they are not unique witnesses.
 #   The true witness is the mass formula itself: the same n-values
 #   with the same C=3/2 reproduce all nine charged fermion masses
@@ -101,12 +102,13 @@ Usage:
 # Quarks (G2 fundamental representation, dim = 7):
 # ---------------------------------------------------------------------
 #   u(2)   = rank(G2) = 2
-#            E8 root projection: (1,-1,0,...) -> sum abs = 2
+#            illustrative pair (NOT an E8 root): |1|+|-1|+|0| = 2
 #            G2 is the automorphism group of the octonions; its rank is
 #            the smallest non-zero n-value.
 #
 #   d(3)   = u + 1
-#            E8 root projection: (1,1,0,...) -> sum abs = 3
+#            illustrative pair (NOT an E8 root): first three ±1 -> sum abs = 3
+#            [former text '(1,1,0,...)' summed to 2, not 3 — fixed 2026-12-15]
 #            The +1 is the unit Halving arrow (Theorem H3 of Part VI):
 #            when the sum S is odd, the most balanced split has D = -1,
 #            and this irreducible difference of 1 separates the up and
@@ -172,8 +174,8 @@ Usage:
 # ---------------------------------------------------------------------
 #   Particle | n-value | Derivation                   | Witness
 #   ---------|---------|------------------------------|-------------------------
-#   u        |   2     | rank(G2)                     | E8 root (1,-1,0^6)
-#   d        |   3     | u + 1 (H-arrow)              | E8 root (1,1,0^6)
+#   u        |   2     | rank(G2)                     | illustrative (1,-1,0^6), not a root
+#   d        |   3     | u + 1 (H-arrow)              | illustrative (1,1,1,0^5), not a root
 #   s        |   7     | dim(Im O)                    | G2-fundamental dim=7
 #   c        |  10.5   | s + lambda_min(S^7)          | Dirac eigenvalue 7/2
 #   b        |  12     | s + rank(SO(10))             | E8 root + 5 shift
@@ -287,10 +289,12 @@ Usage:
 #   alpha^-1:   only the combination 126+11+1/28+1/3500-229/250000000
 #               gives agreement with experiment.  Neighbouring integers
 #               for the 137 base (136, 138) produce errors > 1e-4.
-#   m_H:        only k=133 in the formula m_p * (k/11) * (alpha^-1 - 126)
-#               gives the correct Higgs mass.  k=132 or 134 fail by > 1%.
-#   alpha_s:    only the correction factor (1 - 2*alpha/14) simultaneously
-#               closes for both alpha_s and sin^2(theta_W).
+#   m_H:        k=133 is optimal in m_p*(k/11)*(alpha^-1-126) (rel err 9.3e-6).
+#               Recomputed 2026-12-15: k=132/134 give ~0.75% — within 1%,
+#               worse by x800; the former '>1% failure' claim did not hold.
+#   alpha_s:    the correction factor (1 - 2*alpha/14) is optimal for both.
+#               Recomputed 2026-12-15: all k in [-10,10] land within ~0.65% of
+#               PDG — k=-2 unique only under tolerance <0.03%.
 #   Lambda:     only multiplier 4 in 4*(1/9)^128 gives error < 1%.
 #               1, 2, 3, pi all produce errors > 10%.
 #
@@ -313,6 +317,11 @@ Usage:
 import math
 
 # ================== PREDICTED CONSTANTS (Opterium) ==================
+# Audit 2026-12-15: ALPHA_INV_PRED is computed live from its formula below.
+#   MP_OVER_ME_PRED / ALPHA_S_MZ_PRED / SIN2_THETA_W_PRED are stored predicted
+#   values; recomputation from the geometric formulas matches them to <=1.3e-9.
+#   This script compares stored predictions against experiment; it does not
+#   re-derive each formula end-to-end.
 
 # Fundamental dimensionless constants
 ALPHA_INV_PRED = 126 + 11 + 1/28 + 1/3500 - 229/250000000  # inverse fine-structure constant
@@ -337,8 +346,9 @@ C = 1.5                                 # SU(2)_L Casimir / rank(G2) = 3/2
 
 # Fermion "addresses" (n-values) — from Cartan projections of E8 roots
 # u: ( 1,-1, 0,...) -> sum abs = 2
-# d: ( 1, 1, 0,...) -> 3  (unit Halving arrow)
-# s: ( 2, 2, 3)?? Actually s corresponds to ImO =7 -> (2,2,3) sum=7
+# d: ( 1, 1, 1,...) -> sum abs = 3  (unit Halving arrow; illustrative tuple, NOT an E8 root [fixed 2026-12-15])
+# s: no single-root witness — n(s)=dim(Im O)=7; the tuple (2,2,3)
+#      sums to 7 but is NOT a valid E8 root [placeholder cleaned 2026-12-15]
 # c: (?,?) sum 7 + 7/2 = 10.5 (Dirac floor shift)
 # b: (?,?) sum 7 + 5 = 12 (rank SO10)
 # t: (?,?) sum 7 + 2*5 = 17 (dim G2 + N_gen)
@@ -501,7 +511,7 @@ print(f"\nE8 neutral shell: {E8_NEUTRAL_COUNT} (verified via Opterium root scan)
 print("\n" + "=" * 70)
 print("SUMMARY OF DEVIATIONS")
 print("-" * 70)
-print(f"{'Category':<12} {'Quantity':<8} {'Predicted':>14} {'Experimental':>14} {'Error %':>10} {'Status':<6}")
+print(f"{'Category':<12} {'Quantity':<8} {'Predicted':>14} {'Experimental':>14} {'Err%/Δ':>10} {'Status':<6}")
 print("-" * 70)
 for cat, name, p, e, err, ok in results:
     if cat in ('q', 'l', 'f', 'ν'):
