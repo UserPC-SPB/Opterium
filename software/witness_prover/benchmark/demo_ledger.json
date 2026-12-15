@@ -1,0 +1,51 @@
+{
+ "ledger": {
+  "001:cubint.add": {
+   "status": "OK",
+   "kind": "OK",
+   "msg": "[CLOSED] 7 + 3 = 10 (S of the address (7,3))\n  witness: cell(7,3,0).s_xy = 10"
+  },
+  "002:web.factors": {
+   "status": "OK",
+   "kind": "OK",
+   "msg": "[CLOSED] 420 = 1*420 = 2*210 = 3*140 = 4*105 = 5*84 = 6*70 = 7*60 = 10*42 = 12*35 = 14*30 = 15*28 = "
+  },
+  "003:doctor.all": {
+   "status": "OK",
+   "kind": "OK",
+   "msg": "[CLOSED] canonical domain: every address CLOSED\n  witness: cube.all: every address closed"
+  },
+  "004:fourier.fft": {
+   "status": "OK",
+   "kind": "OK",
+   "repaired_args": {
+    "n": "10",
+    "v": "['1', '2', '3', '4', '5', '6',"
+   }
+  },
+  "005:fourier.dft": {
+   "status": "OK",
+   "kind": "OK",
+   "repaired_args": {
+    "n": "4",
+    "v": "['1', '2', '3', '4']"
+   }
+  },
+  "006:number.parse": {
+   "status": "PERMANENT",
+   "kind": "TOOL_ERR",
+   "msg": "[ERROR] number.parse: bad literal = 'abc!!' (accepted: 42 | -7 | 0.23 | 7/3 | 1b3 (bridge) | 23~-2 ("
+  },
+  "007:no.such.tool": {
+   "status": "PERMANENT",
+   "kind": "TOOL_ERR",
+   "msg": "[ERROR] unknown tool `no.such.tool` -- call tools/list"
+  },
+  "008:cubint.mul": {
+   "status": "PERMANENT",
+   "kind": "TOOL_ERR",
+   "msg": "[ERROR] cubint.mul: bad a = '9999999999999999999999999999999999999999' (expected an exact integer li"
+  }
+ },
+ "restarts": 0
+}

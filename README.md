@@ -87,3 +87,10 @@ For a general introduction, read `outside_AI_opinion.md` completely. It is the p
 - Text files are UTF-8 (many with BOM). Branch: `v3.1-clean`.
 - The parser is one unified executable: `software/parsers_for_AI/any_txt_parser.exe` (CLI + MCP); navguard is compiled into it, so there is no separate `navguard.exe`.
 - `software/toolfmt/` bundles the parser source as its workspace root crate, so it builds standalone; the shipped `toolfmt.exe` hash is in `software/toolfmt/SHA256SUMS.txt`.
+
+
+## Resilient batch protocol for AI tool-calls
+
+When an agent runs a packet of many tool calls (benchmarks, sweeps, audits), use the resilient pattern: per-item error isolation with deterministic IDs, a streaming JSONL journal (crash-proof results), one verdict classifier, health-probe respawn, and an auto-repair retry ledger with machine-readable error classes.
+
+Reference implementation + live demo (planted failures auto-repaired from reference examples): [software/witness_prover/benchmark/BATCH_PROTOCOL.md](software/witness_prover/benchmark/BATCH_PROTOCOL.md) — proven in practice on the cube_v6 150-tool benchmark run of 2026-12-15.

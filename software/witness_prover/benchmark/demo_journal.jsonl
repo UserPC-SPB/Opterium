@@ -1,0 +1,10 @@
+{"id": "001:cubint.add", "attempt": 1, "kind": "OK", "ok": true, "snip": "[CLOSED] 7 + 3 = 10 (S of the address (7,3))\n  witness: cell(7,3,0).s_xy = 10"}
+{"id": "002:web.factors", "attempt": 1, "kind": "OK", "ok": true, "snip": "[CLOSED] 420 = 1*420 = 2*210 = 3*140 = 4*105 = 5*84 = 6*70 = 7*60 = 10*42 = 12*35 = 14*30 = 15*28 = "}
+{"id": "003:doctor.all", "attempt": 1, "kind": "OK", "ok": true, "snip": "[CLOSED] canonical domain: every address CLOSED\n  witness: cube.all: every address closed"}
+{"id": "004:fourier.fft", "attempt": 1, "kind": "MISSING_ARG", "ok": false, "snip": "{'code': -32602, 'message': 'missing argument `v`'}"}
+{"id": "005:fourier.dft", "attempt": 1, "kind": "MISSING_ARG", "ok": false, "snip": "{'code': -32602, 'message': 'missing argument `v`'}"}
+{"id": "006:number.parse", "attempt": 1, "kind": "TOOL_ERR", "ok": false, "snip": "[ERROR] number.parse: bad literal = 'abc!!' (accepted: 42 | -7 | 0.23 | 7/3 | 1b3 (bridge) | 23~-2 ("}
+{"id": "007:no.such.tool", "attempt": 1, "kind": "TOOL_ERR", "ok": false, "snip": "[ERROR] unknown tool `no.such.tool` -- call tools/list"}
+{"id": "008:cubint.mul", "attempt": 1, "kind": "TOOL_ERR", "ok": false, "snip": "[ERROR] cubint.mul: bad a = '9999999999999999999999999999999999999999' (expected an exact integer li"}
+{"id": "004:fourier.fft", "attempt": 2, "kind": "OK", "ok": true, "snip": "[CLOSED] X[0] = 55; X[1] = 1 + 2*zeta + 3*zeta^2 + 4*zeta^3 + 5*zeta^4 + 6*zeta^5 + 7*zeta^6 + 8*zet"}
+{"id": "005:fourier.dft", "attempt": 2, "kind": "OK", "ok": true, "snip": "[CLOSED] X[0] = 10; X[1] = 1 + 2*zeta + 3*zeta^2 + 4*zeta^3; X[2] = 4 + 6*zeta^2; X[3] = 1 + 4*zeta "}
