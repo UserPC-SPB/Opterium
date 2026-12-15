@@ -98,4 +98,4 @@ For a general introduction, read `outside_AI_opinion.md` completely. It is the p
 
 ## Complete self-contained benchmark of cube_v6 (all 150 tools)
 
-Read `software/witness_prover/benchmark/CUBE_V6_COMPLETE_BENCHMARK.md` for the full picture in one file: identity, environment, methodology, per-tool latency + accuracy table (150/150 verified), stress limits, and an explicit verdict on whether this binary adds value over a model's native arithmetic arsenal. Raw phase data sits next to it (`phase*.json`).
+Read `software/witness_prover/benchmark/CUBE_V6_COMPLETE_BENCHMARK.md` for the full picture in one file: identity, environment, methodology, per-tool latency + accuracy table (150/150 verified), stress limits, and an explicit verdict on whether this binary adds value over a model's native arithmetic arsenal. Raw `phase*.json` files next to it are the measurement archive (reproducibility), not required reading — call and return samples for all 150 tools are inside the benchmark file.
