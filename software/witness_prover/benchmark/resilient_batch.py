@@ -13,7 +13,8 @@ Principles (each maps to a real failure from the 2026-12-15 cube_v6 benchmark):
 import json, os, queue, re, subprocess, threading, time
 
 EXE = r"D:\cube_v6\dist\cube_v6\cube_v6.exe"
-BD  = r"C:\Users\eccoa\Desktop\benchmark_data"
+import os as _os
+BD  = _os.environ.get("CUBE_BENCH_DATA", "./benchmark_data")  # raw phase-JSON dir; point at your local copy
 
 # ---------- session ----------
 class Sess:
