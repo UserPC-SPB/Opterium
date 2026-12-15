@@ -15,7 +15,7 @@
   "mtime": "2026-12-12"
  },
  "other_binaries": [
-  "D:\\cube_v6\\target\\release\\{bench_v3,mcp,tools,verify}.exe (отдельные артефакты сборки, вне скоупа)",
+  "D:\\cube_v6\\target\\release\\{bench_v3,mcp,tools,verify}.exe (separate build artifacts, out of scope)",
   "target_check older builds 2026-12-07"
  ],
  "tools": [

@@ -23,7 +23,7 @@
   },
   "web.product": {
    "verdict": "timeout_8s_graceful",
-   "note": "40-значные аргументы -> >8s, процесс жив"
+   "note": "40-digit arguments -> >8 s, process alive"
   },
   "cubint.mul": {
    "verdict": "graceful_reject",

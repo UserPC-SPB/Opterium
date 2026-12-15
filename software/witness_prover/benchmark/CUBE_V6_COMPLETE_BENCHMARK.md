@@ -2,6 +2,15 @@
 
 > Single-file report: identity, environment, methodology, per-tool latency + accuracy for all 150 tools, stress limits, and an explicit verdict on whether this binary beats a model's native arsenal. Everything needed for a decision is inside this file, including live call→return samples (§5b). The `phase*.json` / `phase2_table.md` files next to it are the raw measurement archive (reproducibility evidence) — they are machine-facing and never required reading; full untruncated answers per tool: `../CUBE_V6_REFERENCE.md`. Benchmark date: 2026-12-15.
 
+### Reading order & cost (for agents)
+
+| Priority | File | ~tokens | Role |
+|---|---|---|---|
+| 1 | this file | ~8 900 | authoritative full picture incl. per-tool call→return (§5b) |
+| 2 | `../CUBE_V6_REFERENCE.md` | ~29 300 | untruncated actual answers for every tool — open on demand only |
+| 3 | `BATCH_PROTOCOL.md` + `resilient_batch.py` | ~600 + ~2 300 | run large call packets crash-proof (problem/method/proof) |
+| — | `phase*.json`, `phase2_table.md`, `demo_*` | do not read | raw measurement archive (evidence, reproducibility) |
+
 ## 1. What cube_v6 is
 - One static Windows x64 executable (1 588 224 bytes), engine `opterium_v3_core`, zero dependencies, no network, no disk writes, stateless.
 - 150 tools over exact integer-web route reads: every answer names the closing route in its `witness:` lines and is prefixed `[CLOSED]`.
