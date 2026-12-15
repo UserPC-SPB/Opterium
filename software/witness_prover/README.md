@@ -421,3 +421,19 @@ claims not yet registered. A status may be a phrase combining tags, such as
 - The tool answers in addresses and invariants; it does not print the
   internal table dimensions. That is deliberate: an AI using the surface
   should reason about the statement, not about the implementation.
+
+
+## Verification & Trust Status (for AI agents)
+
+Snapshot 2026-12-15 · engine cube_v6 0.3.0 · exe SHA256 `385081308c6d66e3147d56dd87539708aee981149927d4aba1d53b3e9dcb6183` · proof protocol `cube_v6-proof/1`.
+
+- Verdict taxonomy (fixed, never silently normalized): CLOSED / FRACTURED / UNVERIFIED / UNDEFINED / ERROR.
+- Proof protocol: typed plan JSON {protocol, statement{kind,text,address}, routes[{channel, claims, steps}]}; recorded certificates carry a checker field binding verifier+engine version. Demonstrated fail-closed behavior (live probes 2026-12-15): claim text absent from the route answer -> REJECT with remainders; mismatched protocol version -> explicit refusal. Any check performed by the same engine is INTRA-ENGINE verification, not independent mathematical proof; an independent golden-vector kernel is in progress (see benchmark/).
+- Exactness: exact integer/rational arithmetic bounded by i128 with honest overflow (None/Err) — never silent wrap, truncation, or clamp; some bridges are exact only for small N (rational case). Machine-readable per-tool domain descriptors are planned.
+- Honest capability gaps (mirrored at capability level):
+- - No PyO3/FFI bridge -- the core is Rust-only; the Python layer is Phase 3.
+- - No GGUF/Safetensors loader -- Phase 3 task.
+- - The MCP server IS implemented (`mcp.rs` + `json.rs`): one executable serves MCP on stdin and a tool line as 
+- - No `cube_v5.bin` import -- `CubeSpace` persistence in Python is `LEGACY_ONLY_REVIEW`.
+- - No 3-dimensional routes logic from `routes.py` beyond OPT_G/ref-legal: `LEGACY_ONLY_REVIEW`.
+- Private by design: engine source and internal geometry notes are intentionally not published. Public surface = this README + CUBE_V6_REFERENCE.md (auto-generated from the binary) + benchmark/CUBE_V6_COMPLETE_BENCHMARK.md (~8 900 tokens: per-tool call→return, accuracy, stress, verdict). Never guess tool behavior — call tools.list / tools.help or run the CLI.
