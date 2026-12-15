@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-15",
+ "mode": "mcp-persistent",
+ "warmup": 3,
+ "n": 30,
+ "args_source": "corrected (see recheck_phase2_tools.jsonl)",
+ "tools": {
+  "fourier.dft": {
+   "ok": "30/30",
+   "min_ms": 0.055,
+   "med_ms": 0.06,
+   "p95_ms": 0.094,
+   "max_ms": 0.108
+  },
+  "fourier.fft": {
+   "ok": "30/30",
+   "min_ms": 0.094,
+   "med_ms": 0.099,
+   "p95_ms": 0.121,
+   "max_ms": 0.151
+  },
+  "symbolic.rewrite": {
+   "ok": "30/30",
+   "min_ms": 0.057,
+   "med_ms": 0.06,
+   "p95_ms": 0.083,
+   "max_ms": 0.114
+  }
+ }
+}
