@@ -1,0 +1,3 @@
+{"tool": "fourier.dft", "mode": "mcp", "args": {"n": "4", "v": "1"}, "ok": false, "response_first_240": "[ERROR] fourier.dft: expected arguments [n followed by n values], got 2"}
+{"tool": "fourier.fft", "mode": "mcp", "args": {"n": "10", "v": "1"}, "ok": false, "response_first_240": "[ERROR] fourier.fft: expected arguments [n followed by n values], got 2"}
+{"tool": "symbolic.rewrite", "mode": "mcp", "args": {"expr_type": "tau", "args": "10"}, "ok": false, "response_first_240": "[ERROR] symbolic.rewrite: expected arguments [tau S P D], got 2"}

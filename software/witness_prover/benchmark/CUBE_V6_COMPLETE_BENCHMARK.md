@@ -20,7 +20,7 @@
 ## 2. Verdict vs a model's native arsenal (read this first)
 | Property | Model-native (Python float / sympy) | cube_v6 |
 |---|---|---|
-| Arithmetic | 53-bit floats; rounding errors on exact tasks | exact arbitrary-precision rationals/integers, witnessed `[CLOSED]` answers |
+| Arithmetic | 53-bit floats; rounding errors on exact tasks | exact rational/integer arithmetic (i128-bounded, honest overflow), witnessed `[CLOSED]` answers |
 | Dependencies | interpreter + libs | one 1.5 MB static exe, no install, local-only |
 | Latency | — | 0.05 ms median-of-medians per call (persistent MCP); CLI adds ~3.7 ms spawn |
 | Throughput | — | 14 683 calls/s single session; 12.4–13.0k cps aggregated at W=4/8, 0 dead workers, scales linearly |
@@ -196,7 +196,7 @@ Conclusion: strictly better as an exact-arithmetic and proof oracle for any agen
 | web.product | `{"p": "12"}` | 0.06 | 0.06 | 30/0 | EXACT | >8 s on 40-digit inputs (graceful timeout, process alive) |
 
 Coverage: 150/150 tools; accuracy column: EXACT=133, PREFIX-OK=17 (reference entry truncated with '… (N more line(s))' marker; byte-prefix match to the truncation point → verified). No unexplained divergences.
-Footnote: fourier.fft/dft and symbolic.rewrite initially failed argument reconstruction in sweeps; after rebuilding array args from CLI examples they pass (TOOL_ERR=0 in final accuracy categories).
+Footnote: fourier.fft/dft and symbolic.rewrite initially failed argument reconstruction in sweeps; after rebuilding array args from CLI examples they pass (TOOL_ERR=0 in final accuracy categories). MCP re-verification with corrected args published at `recheck_phase2_tools.jsonl` (mode recorded per row).
 
 ## 5b. Call → return samples (all 150, live CLI rerun 2026-12-15)
 

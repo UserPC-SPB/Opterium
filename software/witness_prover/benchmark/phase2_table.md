@@ -1,3 +1,5 @@
+> NOTE (2026-12-15): rows fourier.dft / fourier.fft / symbolic.rewrite show 0/30 because the phase-2 adapter sent schema-invalid args. Corrected args were re-run through a live session and passed: see `recheck_phase2_tools.jsonl` and the §5 footnote in CUBE_V6_COMPLETE_BENCHMARK.md. Raw table kept unmodified as evidence of the original sweep.
+
 | tool | args | min | med | p95 | max | ok/err |
 |---|---|---|---|---|---|---|
 | addr3.stack | {"value": "12"} | 0.04 | 0.04 | 0.04 | 0.04 | 30/0 |

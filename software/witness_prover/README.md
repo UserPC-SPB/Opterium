@@ -423,17 +423,16 @@ claims not yet registered. A status may be a phrase combining tags, such as
   should reason about the statement, not about the implementation.
 
 
+
+Stage note (2026-12-15): the published `cube_v6.exe` is Rust-only; an FFI crate scaffold exists in the private workspace; the Python facade itself is Phase 3 work.
+
 ## Verification & Trust Status (for AI agents)
 
 Snapshot 2026-12-15 · engine cube_v6 0.3.0 · exe SHA256 `385081308c6d66e3147d56dd87539708aee981149927d4aba1d53b3e9dcb6183` · proof protocol `cube_v6-proof/1`.
 
 - Verdict taxonomy (fixed, never silently normalized): CLOSED / FRACTURED / UNVERIFIED / UNDEFINED / ERROR.
-- Proof protocol: typed plan JSON {protocol, statement{kind,text,address}, routes[{channel, claims, steps}]}; recorded certificates carry a checker field binding verifier+engine version. Demonstrated fail-closed behavior (live probes 2026-12-15): claim text absent from the route answer -> REJECT with remainders; mismatched protocol version -> explicit refusal. Any check performed by the same engine is INTRA-ENGINE verification, not independent mathematical proof; an independent golden-vector kernel is in progress (see benchmark/).
-- Exactness: exact integer/rational arithmetic bounded by i128 with honest overflow (None/Err) — never silent wrap, truncation, or clamp; some bridges are exact only for small N (rational case). Machine-readable per-tool domain descriptors are planned.
-- Honest capability gaps (mirrored at capability level):
-- - No PyO3/FFI bridge -- the core is Rust-only; the Python layer is Phase 3.
-- - No GGUF/Safetensors loader -- Phase 3 task.
-- - The MCP server IS implemented (`mcp.rs` + `json.rs`): one executable serves MCP on stdin and a tool line as 
-- - No `cube_v5.bin` import -- `CubeSpace` persistence in Python is `LEGACY_ONLY_REVIEW`.
-- - No 3-dimensional routes logic from `routes.py` beyond OPT_G/ref-legal: `LEGACY_ONLY_REVIEW`.
-- Private by design: engine source and internal geometry notes are intentionally not published. Public surface = this README + CUBE_V6_REFERENCE.md (auto-generated from the binary) + benchmark/CUBE_V6_COMPLETE_BENCHMARK.md (~8 900 tokens: per-tool call→return, accuracy, stress, verdict). Never guess tool behavior — call tools.list / tools.help or run the CLI.
+- Proof protocol: typed plan JSON {protocol, statement{kind,text,address}, routes[{channel, claims, steps}]}; certificates carry a checker identity binding verifier+engine version. Full probe battery with requests and responses is published at `benchmark/proof_protocol_probes.jsonl` (2026-12-15): absent claim text -> REJECT with remainders; step/args mismatch -> REJECT; foreign protocol version -> explicit refusal. Checks run by the same engine are INTRA-ENGINE verification, not independent mathematical proof; an independent golden-vector kernel is planned on the hardening track.
+- Exactness: exact integer/rational arithmetic bounded by i128 with honest overflow (None/Err) — never silent wrap, truncation, clamping, or extrapolation. A few bridge families are exact only for small rational N. Machine-readable per-tool domain descriptors are planned.
+- Python facade stage: the published build is a single Rust executable; an FFI crate scaffold exists in the private workspace; the Python facade itself is Phase 3 work and is not part of the published binary. This reconciles the `Honest limits` note about the FFI module with the Phase-3 status.
+- Capability gaps (published-build level): no maintained legacy v5 import path; legacy route logic beyond the current closure channels is not implemented.
+- Private by design: engine source and internal geometry notes are intentionally not published. Public surface = this README + CUBE_V6_REFERENCE.md (auto-generated from the binary) + `benchmark/CUBE_V6_COMPLETE_BENCHMARK.md` (~8 900 tokens: per-tool call→return, accuracy, stress, verdict). Result verifiability never requires disclosing how results are produced — tools.list / tools.help / CLI / MCP expose everything needed to check any answer.
