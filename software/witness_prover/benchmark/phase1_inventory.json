@@ -1,0 +1,3426 @@
+{
+ "date": "2026-12-15",
+ "env": {
+  "cpu": "Intel(R) Core(TM) i5-8600K CPU @ 3.60GHz",
+  "ram_gb": 24.0,
+  "os": "Windows 10.0.19045",
+  "python": "3.13.17"
+ },
+ "exe": {
+  "local": "D:\\cube_v6\\dist\\cube_v6\\cube_v6.exe",
+  "github_copy": "C:\\Users\\eccoa\\Desktop\\benchmark_data\\cube_v6_github.exe",
+  "sha256": "385081308c6d66e3147d56dd87539708aee981149927d4aba1d53b3e9dcb6183",
+  "match": true,
+  "size": 1588224,
+  "mtime": "2026-12-12"
+ },
+ "other_binaries": [
+  "D:\\cube_v6\\target\\release\\{bench_v3,mcp,tools,verify}.exe (отдельные артефакты сборки, вне скоупа)",
+  "target_check older builds 2026-12-07"
+ ],
+ "tools": [
+  {
+   "name": "tools.list",
+   "description": "List every tool with its parameters. example: tools.list",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "tools.help",
+   "description": "Explain one tool. example: tools.help cubic",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tool": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "tool"
+    ]
+   }
+  },
+  {
+   "name": "number.parse",
+   "description": "Parse a human number literal into its exact address (rational + debt). example: number.parse 1b3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "literal": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "literal"
+    ]
+   }
+  },
+  {
+   "name": "web.product",
+   "description": "All pairs (u,v) with u*v = p, with their sum and difference. example: web.product 12",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "p": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "p"
+    ]
+   }
+  },
+  {
+   "name": "web.factors",
+   "description": "The full factor web of n (every pair x*y = n). example: web.factors 420",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ]
+   }
+  },
+  {
+   "name": "pair.sum_product",
+   "description": "Find (x,y) with x+y = s and x*y = p by reading their address. example: pair.sum_product 5 6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "s": {
+      "type": "string"
+     },
+     "p": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "s",
+     "p"
+    ]
+   }
+  },
+  {
+   "name": "gcd",
+   "description": "Greatest common divisor of two integers. example: gcd 12 18",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "sqrt",
+   "description": "Exact integer square root with remainder. example: sqrt 10",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ]
+   }
+  },
+  {
+   "name": "root",
+   "description": "Exact integer k-th root with remainder. example: root 125 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "k": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n",
+     "k"
+    ]
+   }
+  },
+  {
+   "name": "prime",
+   "description": "Is n prime (its web has only 1*n)?. example: prime 97",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ]
+   }
+  },
+  {
+   "name": "dna2",
+   "description": "Canonical address of a 2D pair (primitive cell, scale, swap, signs). example: dna2 200 300",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "dnan",
+   "description": "Canonical address of an n-dimensional vector. example: dnan 3 2 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "coord": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "coord"
+    ]
+   }
+  },
+  {
+   "name": "doctor.cell",
+   "description": "Verify one 3D cell across all closure channels. example: doctor.cell 3 4 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z"
+    ]
+   }
+  },
+  {
+   "name": "doctor.all",
+   "description": "Verify every address of the canonical domain. example: doctor.all",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "quadratic",
+   "description": "Solve a*x^2+b*x+c = 0: an address read and the exact discriminant. example: quadratic 1 -5 6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "c": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "name": "cubic",
+   "description": "Solve a*x^3+b*x^2+c*x+d = 0: an address read, then the exact rational route. example: cubic 1 0 -19 -30",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "c": {
+      "type": "string"
+     },
+     "d": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   }
+  },
+  {
+   "name": "bridge.run",
+   "description": "BRIDGE-RUN B4: move an exact integer quantity onto the N-grid (k = 10/N) and back. example: bridge.run 4 1 5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "N": {
+      "type": "string"
+     },
+     "delta": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "N",
+     "delta",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "derive.c",
+   "description": "Light invariant c/v0 = pi/tick from the tick, the spinor depth and the Cube27 penetration, exact. example: derive.c 2 128 1 9",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tick": {
+      "type": "string"
+     },
+     "depth": {
+      "type": "string"
+     },
+     "pen_num": {
+      "type": "string"
+     },
+     "pen_den": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "tick",
+     "depth",
+     "pen_num",
+     "pen_den"
+    ]
+   }
+  },
+  {
+   "name": "e8.decode",
+   "description": "The 8 coordinates of an E8 root address. example: e8.decode 28",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.encode",
+   "description": "The E8 address of 8 coordinates. example: e8.encode 0 2 2 0 0 0 0 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x1": {
+      "type": "string"
+     },
+     "x2": {
+      "type": "string"
+     },
+     "x3": {
+      "type": "string"
+     },
+     "x4": {
+      "type": "string"
+     },
+     "x5": {
+      "type": "string"
+     },
+     "x6": {
+      "type": "string"
+     },
+     "x7": {
+      "type": "string"
+     },
+     "x8": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6",
+     "x7",
+     "x8"
+    ]
+   }
+  },
+  {
+   "name": "e8.dot",
+   "description": "Inner product of two E8 roots. example: e8.dot 0 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     },
+     "j": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i",
+     "j"
+    ]
+   }
+  },
+  {
+   "name": "e8.spectrum",
+   "description": "Dot histogram of one root against all 240. example: e8.spectrum 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.antipode",
+   "description": "The opposite root and the line it belongs to. example: e8.antipode 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.triangle",
+   "description": "The third root of the triangle through two roots. example: e8.triangle 0 6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     },
+     "j": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i",
+     "j"
+    ]
+   }
+  },
+  {
+   "name": "e8.triangles",
+   "description": "The 28 triangles through one root. example: e8.triangles 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "field.octant",
+   "description": "Which octant of space a 3D point occupies. example: field.octant 2 -3 5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z"
+    ]
+   }
+  },
+  {
+   "name": "cube27.descent",
+   "description": "Descend a ternary cell to the main diagonal. example: cube27.descent 0 1 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tx": {
+      "type": "string"
+     },
+     "ty": {
+      "type": "string"
+     },
+     "tz": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "tx",
+     "ty",
+     "tz"
+    ]
+   }
+  },
+  {
+   "name": "lesson.nearest",
+   "description": "The nearest DoctorSelect lesson to an 8D point. example: lesson.nearest 1 0 0 0 0 0 0 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x1": {
+      "type": "string"
+     },
+     "x2": {
+      "type": "string"
+     },
+     "x3": {
+      "type": "string"
+     },
+     "x4": {
+      "type": "string"
+     },
+     "x5": {
+      "type": "string"
+     },
+     "x6": {
+      "type": "string"
+     },
+     "x7": {
+      "type": "string"
+     },
+     "x8": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6",
+     "x7",
+     "x8"
+    ]
+   }
+  },
+  {
+   "name": "lens.circle",
+   "description": "Area of a circle inside a d x d box, symbolic in pi. example: lens.circle 10",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "d": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "d"
+    ]
+   }
+  },
+  {
+   "name": "cd.stage",
+   "description": "Cayley-Dickson stage n (1,2,4,8,16): which laws hold, with a counterexample witness. example: cd.stage 8",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ]
+   }
+  },
+  {
+   "name": "octonion.fano",
+   "description": "The 7 Fano lines of the octonion multiplication (STS(7)). example: octonion.fano",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "octonion.associator",
+   "description": "Associator [a,b,c] = (a*b)*c - a*(b*c) of three octonions (comma literals of 8 ints). example: octonion.associator 1,0,0,0,0,0,0,0 0,1,0,0,0,0,0,0 0,0,0,1,0,0,0,0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "c": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "name": "sedenion.annihilator",
+   "description": "Left annihilator of a 16D sedenion (comma literal): dimension and an exact witness vector. example: sedenion.annihilator 0,-1,0,0,0,0,0,0,0,0,-1,0,0,0,0,0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "e8.partners",
+   "description": "Dot-product census of one E8 root against all 240 (aligned / partners / neutral / self / antipode). example: e8.partners 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.line",
+   "description": "The line of an E8 root: line id and antipode (120 lines of 2 roots). example: e8.line 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.cube8",
+   "description": "CUBE8: 12 roots, 8 tunnels at dot -4, 8 faces at dot +4, 6 axial squares, each verified. example: e8.cube8",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "e8.g2",
+   "description": "G2 root system: 12 roots (6 short, 6 long) and reflection closure. example: e8.g2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "e8.ka",
+   "description": "KA metric marking certificate (125-point BFS against the Gram metric). example: e8.ka",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "cubint.cell",
+   "description": "The address (a,b): stored S = a+b, P = a*b, D = a-b. example: cubint.cell 7 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.add",
+   "description": "Sum of two digits, read from the cell at address (a,b). example: cubint.add 7 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.mul",
+   "description": "Product of two digits, read from the cell at address (a,b). example: cubint.mul 7 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.sub",
+   "description": "Signed difference of two digits, read from the cell at address (a,b). example: cubint.sub 3 7",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.neg",
+   "description": "Negation of a digit, read as the signed difference of the cell at address (0,a). example: cubint.neg 5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "cubint.canon",
+   "description": "Canonical address of a signed pair: base u:v (u<=v) + tag (sx, sy, swapped) and the cell read at u:v. example: cubint.canon -3 7",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.box",
+   "description": "3D closure of a 2D product: box a:b:c volume, unit-layer identity, and every 2D address of the volume. example: cubint.box 3 4 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "c": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "name": "cubint.floordiv",
+   "description": "Floor quotient of two integers through the address (mantissa, debt, phase). example: cubint.floordiv 7 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.truediv",
+   "description": "Exact quotient: a finite base-10 expansion as a decimal, otherwise the fraction. example: cubint.truediv 7 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.mod",
+   "description": "Remainder of the address division, with the phase of the dividend. example: cubint.mod 7 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubint.pow",
+   "description": "Integer power by square-and-multiply over cell products. example: cubint.pow 2 10",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "exp": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "exp"
+    ]
+   }
+  },
+  {
+   "name": "cubint.abs",
+   "description": "Rotate the phase to POS: the mantissa and the debt are unchanged. example: cubint.abs -5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "cubint.witness",
+   "description": "The address of an integer: mantissa, debt, phase and the text form (JSON). example: cubint.witness 250",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "cubint.validate",
+   "description": "Check that the address is canonical: mantissa >= 0 and phase in Z4. example: cubint.validate 250",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "spatial.check_support",
+   "description": "Is there support below (x,y,z)? The floor supports y <= 0 and the MVP layer y = 1. example: spatial.check_support 1 1 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z"
+    ]
+   }
+  },
+  {
+   "name": "spatial.place",
+   "description": "Place an object: it drops to the floor when unsupported (JSON). example: spatial.place 1 3 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     },
+     "obj_type": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z"
+    ]
+   }
+  },
+  {
+   "name": "spatial.move",
+   "description": "Move by (dx,dy,dz) with gravity clamping to the floor (JSON). example: spatial.move 1 2 0 0 -5 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     },
+     "dx": {
+      "type": "string"
+     },
+     "dy": {
+      "type": "string"
+     },
+     "dz": {
+      "type": "string"
+     },
+     "gravity": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z",
+     "dx",
+     "dy",
+     "dz"
+    ]
+   }
+  },
+  {
+   "name": "spatial.align_floor",
+   "description": "Align y to the floor: 0 when y > 0, else y. example: spatial.align_floor 4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "y": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "spatial.distance_xy",
+   "description": "Distance in the X/Y plane (Z ignored). example: spatial.distance_xy 0 0 0 3 4 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x1": {
+      "type": "string"
+     },
+     "y1": {
+      "type": "string"
+     },
+     "z1": {
+      "type": "string"
+     },
+     "x2": {
+      "type": "string"
+     },
+     "y2": {
+      "type": "string"
+     },
+     "z2": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x1",
+     "y1",
+     "z1",
+     "x2",
+     "y2",
+     "z2"
+    ]
+   }
+  },
+  {
+   "name": "spatial.depth_shift",
+   "description": "Shift the Z layer index by a number of layers. example: spatial.depth_shift 2 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "z": {
+      "type": "string"
+     },
+     "layers": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "z",
+     "layers"
+    ]
+   }
+  },
+  {
+   "name": "addr3.stack",
+   "description": "Ternary address stack: each level is the positions of the non-zero trits below. example: addr3.stack 12",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "stack.address",
+   "description": "A stack of slots is one address: trailing zeros keep it, the last non-zero slot is the dimension, a single non-zero slot is a line (axis). example: stack.address 2:3:0:0:8",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "slots": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "slots"
+    ]
+   }
+  },
+  {
+   "name": "neighbors26",
+   "description": "The 26 grid neighbours (6 faces, 12 edges, 8 corners) of the address. example: neighbors26 5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "optg.path",
+   "description": "Containment collapse toward the diagonal, one ternary level per step. example: optg.path 5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "warp.dot",
+   "description": "Dot product as cell products P summed by S (no host hash shortcut). example: warp.dot 1,2,3 4,5,6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "tension.verify",
+   "description": "Stored three-plane tau + face volume + decode residuals of the address (a, b, z). example: tension.verify 3 4 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cascade.fix",
+   "description": "Replace a non-closing stored cell record by the cube's canonical record at the same address. example: cascade.fix 3 4 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cert.cell",
+   "description": "Machine-checkable cell certificate: statement lock, address, stored claim, residuals, derived verdict. example: cert.cell 3 4 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cert.poly",
+   "description": "Machine-checkable quadratic certificate: exact roots, Vieta cell address, discriminant, derived verdict. example: cert.poly 1 -5 6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "c": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "c"
+    ]
+   }
+  },
+  {
+   "name": "cert.e8",
+   "description": "Machine-checkable census of the E8 root system: 240 roots, dot spectrum, 2240 tunnels. example: cert.e8",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "cert.route",
+   "description": "Route certificate: the address recovered three ways (S/D, product web, volume) must agree. example: cert.route 3 4 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "plafal.tension",
+   "description": "Symmetric difference of two plafals by object id: 0 = CLOSED, > 0 = FRACTURED (the base tension of the plafal graph). example: plafal.tension v1:2,2:3 v1:2,2:4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "plafal.compare",
+   "description": "Plafal graph tension: vertex-count mismatch, differing shared values, edge-count mismatch -> ISOMORPHIC / COMPATIBLE / INCOMPATIBLE. example: plafal.compare v1:2,2:3 v2:3,3:4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "plafal.op",
+   "description": "Union, intersection or dock of two plafals; dock keeps the order of the common objects. example: plafal.op union v1:2,2:3 v2:3,3:4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "op": {
+      "type": "string"
+     },
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "op",
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "fourier.dft",
+   "description": "Direct DFT as exact integer coefficients on the zeta basis (X[k] = sum_m x[m] zeta^(k*m)). example: fourier.dft 4 1 2 3 4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "v": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "n",
+     "v"
+    ]
+   }
+  },
+  {
+   "name": "fourier.fft",
+   "description": "The same DFT through the split N = a*b; witness: every output equals the direct DFT. example: fourier.fft 10 1 2 3 4 5 6 7 8 9 10",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "v": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "n",
+     "v"
+    ]
+   }
+  },
+  {
+   "name": "fourier.plan",
+   "description": "The radix plan of N and the multiplication count (direct vs split). example: fourier.plan 10",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n"
+    ]
+   }
+  },
+  {
+   "name": "fourier.address",
+   "description": "The Z4 phase of zeta^k for N = 4: the cube's own quarter turns. example: fourier.address 4 1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "k": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n",
+     "k"
+    ]
+   }
+  },
+  {
+   "name": "mat.mul",
+   "description": "Product of two integer matrices (row literal \"1,2;3,4\"). example: mat.mul 1,2;3,4 5,6;7,8",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "mat.det",
+   "description": "Determinant of a square integer matrix by cofactor expansion. example: mat.det 1,2;3,4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "mat.transpose",
+   "description": "Transpose: the address (i,j) becomes (j,i). example: mat.transpose 1,2;3,4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "ec.discriminant",
+   "description": "The discriminant -16*(4a^3+27b^2) of a cubic curve y^2 = x^3+ax+b. example: ec.discriminant 2 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "ec.points",
+   "description": "All affine points y^2 = x^3+ax+b mod p (prime p): the enumeration of the curve. example: ec.points 2 3 7",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "p": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "p"
+    ]
+   }
+  },
+  {
+   "name": "ec.add",
+   "description": "The group law P+Q on a smooth curve over Z_p (double-and-add base; O for P+(-P)). example: ec.add 2,1 3,1 2 3 7",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "p1": {
+      "type": "string"
+     },
+     "p2": {
+      "type": "string"
+     },
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "p": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "p1",
+     "p2",
+     "a",
+     "b",
+     "p"
+    ]
+   }
+  },
+  {
+   "name": "ec.mul",
+   "description": "Scalar multiple k*P on a smooth curve over Z_p (double-and-add). example: ec.mul 2,1 3 2 3 7",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "point": {
+      "type": "string"
+     },
+     "k": {
+      "type": "string"
+     },
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "p": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "point",
+     "k",
+     "a",
+     "b",
+     "p"
+    ]
+   }
+  },
+  {
+   "name": "batch.run",
+   "description": "One tool over many argument groups: groups split by ';', args by ','. example: batch.run e8.dot 0,0;0,1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tool": {
+      "type": "string"
+     },
+     "groups": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "tool",
+     "groups"
+    ]
+   }
+  },
+  {
+   "name": "claims.list",
+   "description": "The statement catalog: every certifiable statement with its status tag and the routes that close it. example: claims.list cert.cell",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "name": "proof.record",
+   "description": "Fill a plan's steps with the live answers, check it, and return the recorded certificate JSON: ACCEPT or REJECT with the remainders. example: proof.record {\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"cell\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"cert.cell\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"route\",\"claims\":[{\"label\":\"ok\",\"text\":\"\\\"verdict\\\"\"}],\"steps\":[{\"tool\":\"cert.route\",\"args\":[\"2\",\"2\",\"0\"]}]}]}",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "plan"
+    ]
+   }
+  },
+  {
+   "name": "proof.check",
+   "description": "Replay a recorded certificate against the live engine: ACCEPT, or REJECT with every remainder. example: proof.check {\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"cell\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"cert.cell\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"route\",\"claims\":[{\"label\":\"ok\",\"text\":\"\\\"verdict\\\"\"}],\"steps\":[{\"tool\":\"cert.route\",\"args\":[\"2\",\"2\",\"0\"]}]}]}",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "certificate": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "certificate"
+    ]
+   }
+  },
+  {
+   "name": "reset.cube",
+   "description": "Reports ok: v6 is stateless, so there is no mutable space to reset. example: reset.cube",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "vec.add",
+   "description": "Elementwise sum of two equal-length vectors, one cell read per element. example: vec.add 1,2,3 4,5,6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "vec.sub",
+   "description": "Elementwise difference of two equal-length vectors. example: vec.sub 4,5,6 1,2,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "vec.mul",
+   "description": "Elementwise product of two equal-length vectors. example: vec.mul 1,2,3 4,5,6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "vec.sum",
+   "description": "The vector folded by S into one address. example: vec.sum 1,2,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.dot",
+   "description": "Inner product: cell products P, then S. example: vec.dot 1,2,3 4,5,6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "vec.min",
+   "description": "Least address by value order. example: vec.min 3,1,2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.max",
+   "description": "Greatest address by value order. example: vec.max 3,1,2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.scale",
+   "description": "The vector scaled by k (P on every element). example: vec.scale 1,2,3 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "k": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "k"
+    ]
+   }
+  },
+  {
+   "name": "vec.cumsum",
+   "description": "Running prefix sums of the vector. example: vec.cumsum 1,2,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.diff",
+   "description": "Consecutive differences (length n-1). example: vec.diff 1,4,9",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.clip",
+   "description": "Clamp every address into [lo, hi]. example: vec.clip 1,5,9 2 6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "lo": {
+      "type": "string"
+     },
+     "hi": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "lo",
+     "hi"
+    ]
+   }
+  },
+  {
+   "name": "vec.sort",
+   "description": "Value order, ascending or reversed. example: vec.sort 3,1,2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "reverse": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.unique",
+   "description": "First appearance order, duplicates dropped. example: vec.unique 1,2,1,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.mean_x1000",
+   "description": "Mean in debt format: (sum * 1000) // n. example: vec.mean_x1000 1,2,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.variance_x1000",
+   "description": "Variance in debt format: Σ((x*1000 - mean)² // 1000) // n. example: vec.variance_x1000 1,2,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.std_x1000",
+   "description": "Standard deviation in debt format: the integer root of the variance. example: vec.std_x1000 1,2,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.norm",
+   "description": "Euclidean norm: the integer root of Σx². example: vec.norm 3,4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.norm_x1000",
+   "description": "The norm shifted by the debt scale (deprecated in v5). example: vec.norm_x1000 3,4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.normalize_x1000",
+   "description": "Each element * 1000 // norm. example: vec.normalize_x1000 3,4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "vec.normalize_l1_x1000",
+   "description": "Each element * 1000 // Σ|x|. example: vec.normalize_l1_x1000 1,2,3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "random.n",
+   "description": "Deterministic LCG sequence: an address walk, not a random fact. example: random.n 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "seed": {
+      "type": "string",
+      "default": "42"
+     },
+     "bound": {
+      "type": "string",
+      "default": "0"
+     }
+    },
+    "required": [
+     "n"
+    ]
+   }
+  },
+  {
+   "name": "doctor.pair_coords",
+   "description": "14-channel DoctorPair closure between two explicit points. example: doctor.pair_coords 1 2 3 1 2 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x1": {
+      "type": "string"
+     },
+     "y1": {
+      "type": "string"
+     },
+     "z1": {
+      "type": "string"
+     },
+     "x2": {
+      "type": "string"
+     },
+     "y2": {
+      "type": "string"
+     },
+     "z2": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x1",
+     "y1",
+     "z1",
+     "x2",
+     "y2",
+     "z2"
+    ]
+   }
+  },
+  {
+   "name": "doctor.pair",
+   "description": "14-channel DoctorPair between two numbers read as volumes. example: doctor.pair 12 18",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "doctor.full",
+   "description": "Full diagnostic: factors, divisors, 14-channel pair, 6-channel axis closure. example: doctor.full 8",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "doctor.group",
+   "description": "Pairwise closure of a group of values (stress over all routes). example: doctor.group 2,2,4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "values": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "values"
+    ]
+   }
+  },
+  {
+   "name": "doctor.chain",
+   "description": "Run tool calls in order, keep each witness, stop at the first open step. example: doctor.chain e8.dot,0,120;e8.partners,0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "steps": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "steps"
+    ]
+   }
+  },
+  {
+   "name": "symbolic.rewrite",
+   "description": "Rewrite an expression to normal form with the default rule database. example: symbolic.rewrite tau 10 25 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "expr_type": {
+      "type": "string"
+     },
+     "args": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "expr_type"
+    ]
+   }
+  },
+  {
+   "name": "symbolic.invariants",
+   "description": "The invariant database: coordinate symmetry, tau, E8 self dot. example: symbolic.invariants",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "cubcomplex.add",
+   "description": "Gaussian sum (a+bi)+(c+di) in the {1,i} plane of the quaternions. example: cubcomplex.add 1 2 3 4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a_re": {
+      "type": "string"
+     },
+     "a_im": {
+      "type": "string"
+     },
+     "b_re": {
+      "type": "string"
+     },
+     "b_im": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a_re",
+     "a_im",
+     "b_re",
+     "b_im"
+    ]
+   }
+  },
+  {
+   "name": "cubcomplex.sub",
+   "description": "Gaussian difference (a+bi)-(c+di) in the {1,i} plane. example: cubcomplex.sub 3 4 1 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a_re": {
+      "type": "string"
+     },
+     "a_im": {
+      "type": "string"
+     },
+     "b_re": {
+      "type": "string"
+     },
+     "b_im": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a_re",
+     "a_im",
+     "b_re",
+     "b_im"
+    ]
+   }
+  },
+  {
+   "name": "cubcomplex.mul",
+   "description": "Gaussian product: rotation composed with scaling in the {1,i} plane; the norm multiplies. example: cubcomplex.mul 3 4 1 -2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a_re": {
+      "type": "string"
+     },
+     "a_im": {
+      "type": "string"
+     },
+     "b_re": {
+      "type": "string"
+     },
+     "b_im": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a_re",
+     "a_im",
+     "b_re",
+     "b_im"
+    ]
+   }
+  },
+  {
+   "name": "cubcomplex.conj",
+   "description": "Conjugate a+bi -> a-bi: reflection across the real axis (Z4 phase negated). example: cubcomplex.conj 3 4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "re": {
+      "type": "string"
+     },
+     "im": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "re",
+     "im"
+    ]
+   }
+  },
+  {
+   "name": "cubcomplex.abs",
+   "description": "Magnitude |a+bi| = exact integer square root of a^2+b^2 (floor when not a square). example: cubcomplex.abs 3 4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "re": {
+      "type": "string"
+     },
+     "im": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "re",
+     "im"
+    ]
+   }
+  },
+  {
+   "name": "cubcomplex.pow",
+   "description": "Gaussian power (a+bi)^n for n >= 0 by repeated plane rotation. example: cubcomplex.pow 1 1 4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "re": {
+      "type": "string"
+     },
+     "im": {
+      "type": "string"
+     },
+     "exp": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "re",
+     "im",
+     "exp"
+    ]
+   }
+  },
+  {
+   "name": "cubcomplex.neg",
+   "description": "Negate a Gaussian integer: the half turn applied to the address. example: cubcomplex.neg 3 -4",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "re": {
+      "type": "string"
+     },
+     "im": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "re",
+     "im"
+    ]
+   }
+  },
+  {
+   "name": "cubfloat.add",
+   "description": "Fixed-point sum: powers of ten aligned on the minimum debt, exact (no float). example: cubfloat.add 0.1 0.2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubfloat.sub",
+   "description": "Fixed-point difference, exact on the debt representation. example: cubfloat.sub 1.5 0.75",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubfloat.mul",
+   "description": "Fixed-point product: mantissas multiply, debts add -- exact. example: cubfloat.mul 1.5 0.5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubfloat.div",
+   "description": "Exact rational quotient; a finite base-10 expansion is printed as a decimal, otherwise the fraction stays. example: cubfloat.div 1 2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "cubfloat.neg",
+   "description": "Negate a fixed-point number (sign of the mantissa). example: cubfloat.neg 2.5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "cubfloat.abs",
+   "description": "Absolute value of a fixed-point number. example: cubfloat.abs -2.5",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a"
+    ]
+   }
+  },
+  {
+   "name": "rational.add",
+   "description": "Exact rational sum of two literals (any accepted form); a finite base-10 result prints as a decimal. example: rational.add 1/3 1/6",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "rational.sub",
+   "description": "Exact rational difference of two literals; a finite base-10 result prints as a decimal. example: rational.sub 1 1/3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "rational.mul",
+   "description": "Exact rational product of two literals -- (1/3)*3 = 1 without rounding. example: rational.mul 1b3 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "rational.div",
+   "description": "Exact rational quotient of two literals (b != 0); a finite base-10 result prints as a decimal. example: rational.div 1/3 3",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "e8.get_root",
+   "description": "The 8D root vector at an index (JSON list). example: e8.get_root 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.aligned",
+   "description": "The 56 aligned roots (dot +4) of one root as a JSON index list. example: e8.aligned 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.partners_split",
+   "description": "The 56 partners (dot -4) split into D8 and spinor indices (JSON dict). example: e8.partners_split 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.weyl_depth",
+   "description": "Weyl graph depth from a root: degree 112, diameter 2, order 696729600 (JSON dict). example: e8.weyl_depth 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.dot_spectrum",
+   "description": "The global E8 dot spectrum {-8:1, -4:56, 0:126, +4:56, +8:1} (JSON dict). example: e8.dot_spectrum",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  },
+  {
+   "name": "e8.root_dot",
+   "description": "Dot product of two E8 roots (JSON dict). example: e8.root_dot 0 1",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     },
+     "j": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i",
+     "j"
+    ]
+   }
+  },
+  {
+   "name": "e8.distance_matrix",
+   "description": "Squared-distance matrix of a list of E8 roots (JSON matrix, comma list). example: e8.distance_matrix 0,1,2",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "indices": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "indices"
+    ]
+   }
+  },
+  {
+   "name": "e8.triangle_geometry",
+   "description": "Geometry of r_i+r_j+r_k=0: pairwise dots, side^2, median^2, ratio (JSON dict). example: e8.triangle_geometry 0 6 31",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     },
+     "j": {
+      "type": "string"
+     },
+     "k": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i",
+     "j",
+     "k"
+    ]
+   }
+  },
+  {
+   "name": "e8.duality_check",
+   "description": "Every partner p of a root: r+p is a root aligned with r (JSON dict). example: e8.duality_check 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "i": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "i"
+    ]
+   }
+  },
+  {
+   "name": "e8.address",
+   "description": "E8 address (root, depth, debt, octant) of a 3D point and its projected back-point (JSON dict). example: e8.address 2 2 0 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     },
+     "depth": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z"
+    ]
+   }
+  },
+  {
+   "name": "e8.nearest_root",
+   "description": "The E8 root nearest to a 3D point zero-padded to 8D (JSON dict). example: e8.nearest_root 2 2 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string",
+      "default": "0"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "e8.nearest_root_extended",
+   "description": "Nearest root with up to five extra 8D coordinates (JSON dict). example: e8.nearest_root_extended 2 2 0 1 0 0 0 0",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "string"
+     },
+     "y": {
+      "type": "string"
+     },
+     "z": {
+      "type": "string"
+     },
+     "e1": {
+      "type": "string",
+      "default": "0"
+     },
+     "e2": {
+      "type": "string",
+      "default": "0"
+     },
+     "e3": {
+      "type": "string",
+      "default": "0"
+     },
+     "e4": {
+      "type": "string",
+      "default": "0"
+     },
+     "e5": {
+      "type": "string",
+      "default": "0"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "z"
+    ]
+   }
+  },
+  {
+   "name": "e8",
+   "description": "Project a number onto the E8 root lattice (gcd fold above 240). example: e8 250",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "e8.project",
+   "description": "E8 projection of an integer: a direct read of the 240-root table with the gcd fold (JSON dict). example: e8.project 250",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "e8.batch",
+   "description": "E8 projection of a list of integers with kind census and dot3 per value (JSON dict). example: e8.batch 1,2,250",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "values": {
+      "type": "string"
+     },
+     "return_vecs": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "values"
+    ]
+   }
+  },
+  {
+   "name": "e8.stats",
+   "description": "Summary of the norms of a projected list: sum, mean x1000, variance x1000, kinds (JSON dict). example: e8.stats 1,2,250",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "values": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "values"
+    ]
+   }
+  },
+  {
+   "name": "e8.spectrum_check",
+   "description": "The declared E8 spectrum with its sum and uniformity note (JSON dict). example: e8.spectrum_check",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ref_value": {
+      "type": "string",
+      "default": "1"
+     },
+     "sample_size": {
+      "type": "string",
+      "default": "240"
+     }
+    },
+    "required": []
+   }
+  }
+ ],
+ "smoke": {
+  "tools.list": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] tools.list -- List every tool with its parameters.\\ntools.help(tool) -- Explain one tool.\\nn"
+  },
+  "tools.help": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `tool`\"}"
+  },
+  "number.parse": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `literal`\"}"
+  },
+  "web.product": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `p`\"}"
+  },
+  "web.factors": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "pair.sum_product": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `s`\"}"
+  },
+  "gcd": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "sqrt": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "root": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "prime": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "dna2": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "dnan": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `coord`\"}"
+  },
+  "doctor.cell": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "doctor.all": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] canonical domain: every address CLOSED\\n  witness: cube.all: every address closed\"}], \"isErr"
+  },
+  "quadratic": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubic": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "bridge.run": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `N`\"}"
+  },
+  "derive.c": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `tick`\"}"
+  },
+  "e8.decode": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.encode": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x1`\"}"
+  },
+  "e8.dot": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.spectrum": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.antipode": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.triangle": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.triangles": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "field.octant": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "cube27.descent": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `tx`\"}"
+  },
+  "lesson.nearest": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x1`\"}"
+  },
+  "lens.circle": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `d`\"}"
+  },
+  "cd.stage": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "octonion.fano": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] octonion Fano plane: (1,2,3) (1,4,5) (1,6,7) (2,4,6) (2,5,7) (3,4,7) (3,5,6)\\n  witness: 7 l"
+  },
+  "octonion.associator": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "sedenion.annihilator": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "e8.partners": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.line": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.cube8": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] CUBE8: 12 roots; tunnels dot -4: true; faces dot +4: true; axial squares: true\\n  witness: c"
+  },
+  "e8.g2": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] G2: 12 roots (6 short norm 2, 6 long norm 6); reflections stay in the set: true\\n  witness: "
+  },
+  "e8.ka": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] KA metric marking verified: true\\n  witness: the marking's own certificate compares the 125-"
+  },
+  "cubint.cell": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.add": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.mul": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.sub": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.neg": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.canon": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.box": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.floordiv": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.truediv": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.mod": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.pow": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.abs": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.witness": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubint.validate": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "spatial.check_support": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "spatial.place": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "spatial.move": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "spatial.align_floor": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `y`\"}"
+  },
+  "spatial.distance_xy": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x1`\"}"
+  },
+  "spatial.depth_shift": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `z`\"}"
+  },
+  "addr3.stack": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `value`\"}"
+  },
+  "stack.address": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `slots`\"}"
+  },
+  "neighbors26": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `value`\"}"
+  },
+  "optg.path": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `value`\"}"
+  },
+  "warp.dot": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "tension.verify": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cascade.fix": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cert.cell": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cert.poly": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cert.e8": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] {\\\"cert\\\": 1, \\\"kind\\\": \\\"e8_system\\\", \\\"statement\\\": \\\"e8.root_system\\\", \\\"claim\\\": {\\\"root"
+  },
+  "cert.route": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "plafal.tension": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "plafal.compare": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "plafal.op": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `op`\"}"
+  },
+  "fourier.dft": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "fourier.fft": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "fourier.plan": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "fourier.address": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "mat.mul": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "mat.det": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "mat.transpose": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "ec.discriminant": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "ec.points": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "ec.add": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `p1`\"}"
+  },
+  "ec.mul": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `point`\"}"
+  },
+  "batch.run": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `tool`\"}"
+  },
+  "claims.list": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] {\\\"claims\\\": [{\\\"name\\\": \\\"cert.cell\\\", \\\"status\\\": \\\"[F]\\\"}, {\\\"name\\\": \\\"cert.poly\\\", \\\"st"
+  },
+  "proof.record": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `plan`\"}"
+  },
+  "proof.check": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `certificate`\"}"
+  },
+  "reset.cube": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] {\\\"status\\\": \\\"ok\\\", \\\"message\\\": \\\"Nothing to reset: cube_v6 is stateless.\\\"}\\n  witness: t"
+  },
+  "vec.add": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.sub": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.mul": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.sum": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.dot": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.min": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.max": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.scale": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.cumsum": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.diff": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.clip": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.sort": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.unique": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.mean_x1000": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.variance_x1000": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.std_x1000": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.norm": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.norm_x1000": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.normalize_x1000": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "vec.normalize_l1_x1000": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "random.n": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `n`\"}"
+  },
+  "doctor.pair_coords": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x1`\"}"
+  },
+  "doctor.pair": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "doctor.full": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `value`\"}"
+  },
+  "doctor.group": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `values`\"}"
+  },
+  "doctor.chain": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `steps`\"}"
+  },
+  "symbolic.rewrite": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `expr_type`\"}"
+  },
+  "symbolic.invariants": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] {\\\"invariants\\\": {\\\"coord_symmetry\\\": \\\"((?x:?y:?z)[XY] = (?z:?x:?y)[XY])\\\", \\\"tau_invariant"
+  },
+  "cubcomplex.add": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a_re`\"}"
+  },
+  "cubcomplex.sub": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a_re`\"}"
+  },
+  "cubcomplex.mul": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a_re`\"}"
+  },
+  "cubcomplex.conj": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `re`\"}"
+  },
+  "cubcomplex.abs": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `re`\"}"
+  },
+  "cubcomplex.pow": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `re`\"}"
+  },
+  "cubcomplex.neg": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `re`\"}"
+  },
+  "cubfloat.add": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubfloat.sub": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubfloat.mul": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubfloat.div": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubfloat.neg": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "cubfloat.abs": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "rational.add": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "rational.sub": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "rational.mul": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "rational.div": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `a`\"}"
+  },
+  "e8.get_root": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.aligned": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.partners_split": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.weyl_depth": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.dot_spectrum": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] {\\\"-8\\\": 1, \\\"-4\\\": 56, \\\"0\\\": 126, \\\"4\\\": 56, \\\"8\\\": 1}\\n  witness: uniform: the spectra of"
+  },
+  "e8.root_dot": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.distance_matrix": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `indices`\"}"
+  },
+  "e8.triangle_geometry": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.duality_check": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `i`\"}"
+  },
+  "e8.address": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "e8.nearest_root": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "e8.nearest_root_extended": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `x`\"}"
+  },
+  "e8": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `value`\"}"
+  },
+  "e8.project": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `value`\"}"
+  },
+  "e8.batch": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `values`\"}"
+  },
+  "e8.stats": {
+   "verdict": "OK",
+   "snippet": "{\"code\": -32602, \"message\": \"missing argument `values`\"}"
+  },
+  "e8.spectrum_check": {
+   "verdict": "OK",
+   "snippet": "{\"content\": [{\"type\": \"text\", \"text\": \"[CLOSED] {\\\"ref_value\\\": 1, \\\"sample_size\\\": 240, \\\"counts\\\": {\\\"-8\\\": 1, \\\"-4\\\": 56, \\\"0\\\": 126, \\\"4"
+  }
+ }
+}

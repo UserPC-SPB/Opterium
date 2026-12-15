@@ -1,0 +1,99 @@
+{
+ "categories": {
+  "EXACT": 133,
+  "NEAR": 0,
+  "DIFF": 17,
+  "ARG_FAIL": 0,
+  "TOOL_ERR": 0,
+  "RPC_ERR": 0,
+  "TIMEOUT": 0,
+  "NO_ANSWER": 0
+ },
+ "markers": {
+  "cert.e8": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 453
+  },
+  "cert.poly": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 552
+  },
+  "cubic": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 233
+  },
+  "derive.c": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 185
+  },
+  "doctor.chain": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 326
+  },
+  "doctor.full": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 399
+  },
+  "doctor.pair": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 399
+  },
+  "doctor.pair_coords": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 399
+  },
+  "e8.partners": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 285
+  },
+  "fourier.fft": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 399
+  },
+  "pair.sum_product": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 214
+  },
+  "proof.check": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 399
+  },
+  "proof.record": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 399
+  },
+  "quadratic": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 212
+  },
+  "tension.verify": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 399
+  },
+  "tools.help": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 369
+  },
+  "tools.list": {
+   "marker_in_ref": true,
+   "prefix_byte_match": true,
+   "pos": 273
+  }
+ }
+}

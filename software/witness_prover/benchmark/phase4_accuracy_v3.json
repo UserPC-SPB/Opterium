@@ -1,0 +1,215 @@
+{
+ "categories_v3": {
+  "EXACT": 133,
+  "NEAR": 0,
+  "DIFF": 17,
+  "ARG_FAIL": 0,
+  "TOOL_ERR": 0,
+  "RPC_ERR": 0,
+  "TIMEOUT": 0,
+  "NO_ANSWER": 0
+ },
+ "res": {
+  "cert.e8": {
+   "verdict": "DIFF",
+   "args": {},
+   "pos": 453,
+   "exp_full": "[CLOSED] {\"cert\": 1, \"kind\": \"e8_system\", \"statement\": \"e8.root_system\", \"claim\": {\"roots\": 240, \"d8\": 112, \"spinor\": 128, \"norm2\": 8, \"spectrum\": {\"-8\": 1, \"-4\": 56, \"0\": 126, \"4\": 56, \"8\": 1}, \"tunnels\": 2240, \"per_root\": 28}, \"verdict\": \"CLOSED\"} witness: by form: 112 D8 + 128 spinor; by address: 112 + 128; split mismatches 0 witness: every root passes is_root and has norm2 8 witness: tunnels r+s+t=0: 6720 unordered edges / 3 = 2240, 28 per root … (1 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] {\"cert\": 1, \"kind\": \"e8_system\", \"statement\": \"e8.root_system\", \"claim\": {\"roots\": 240, \"d8\": 112, \"spinor\": 128, \"norm2\": 8, \"spectrum\": {\"-8\": 1, \"-4\": 56, \"0\": 126, \"4\": 56, \"8\": 1}, \"tunnels\": 2240, \"per_root\": 28}, \"verdict\": \"CLOSED\"} witness: by form: 112 D8 + 128 spinor; by address: 112 + 128; split mismatches 0 witness: every root passes is_root and has norm2 8 witness: tunnels r+s+t=0: 6720 unordered edges / 3 = 2240, 28 per root witness: spectrum of dot against root 0: \"-8\": 1, \"-4\": 56, \"0\": 126, \"4\": 56, \"8\": 1"
+  },
+  "cert.poly": {
+   "verdict": "DIFF",
+   "args": {
+    "a": "1",
+    "b": "-5",
+    "c": "6"
+   },
+   "pos": 552,
+   "exp_full": "[CLOSED] {\"cert\": 1, \"kind\": \"poly\", \"statement\": \"poly(1,-5,6)\", \"claim\": {\"a\": 1, \"b\": -5, \"c\": 6, \"disc\": 1, \"square\": true, \"roots\": [\"3\", \"2\"], \"cell\": {\"S\": 5, \"P\": 6, \"D\": 1, \"tau\": 0}, \"address\": [3, 2], \"routes\": {\"substitution\": true, \"vieta\": true, \"cube\": true}}, \"verdict\": \"CLOSED\"} witness: disc = b^2 - 4ac = 1; square: true witness: every root is checked by substitution a*r^2 + b*r + c = 0, not by re-using the quadratic formula witness: the cell address is the pair route: S = x+y = -b/a, P = xy = c/a, D = x-y; tau = S^2 - 4P - D^2 … (1 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] {\"cert\": 1, \"kind\": \"poly\", \"statement\": \"poly(1,-5,6)\", \"claim\": {\"a\": 1, \"b\": -5, \"c\": 6, \"disc\": 1, \"square\": true, \"roots\": [\"3\", \"2\"], \"cell\": {\"S\": 5, \"P\": 6, \"D\": 1, \"tau\": 0}, \"address\": [3, 2], \"routes\": {\"substitution\": true, \"vieta\": true, \"cube\": true}}, \"verdict\": \"CLOSED\"} witness: disc = b^2 - 4ac = 1; square: true witness: every root is checked by substitution a*r^2 + b*r + c = 0, not by re-using the quadratic formula witness: the cell address is the pair route: S = x+y = -b/a, P = xy = c/a, D = x-y; tau = S^2 - 4P - D^2 witness: three routes must agree: substitution true, integer cell true, cube record true"
+  },
+  "cubic": {
+   "verdict": "DIFF",
+   "args": {
+    "a": "1",
+    "b": "0",
+    "c": "-19",
+    "d": "-30"
+   },
+   "pos": 233,
+   "exp_full": "[CLOSED] x^3 - 19x - 30 = 0 -> x = -3, -2, 5 [cell(2,3,5) mirror (-,-,+) scale 1] witness: cubic(a=1,b=0,c=-19,d=-30) witness: monic: x^3 + (0)x^2 + (-19)x + (-30) witness: address: cell(2,3,5) mirror=(-,-,+) scale=1 roots=(-2,-3,5) … (5 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] x^3 - 19x - 30 = 0 -> x = -3, -2, 5 [cell(2,3,5) mirror (-,-,+) scale 1] witness: cubic(a=1,b=0,c=-19,d=-30) witness: monic: x^3 + (0)x^2 + (-19)x + (-30) witness: address: cell(2,3,5) mirror=(-,-,+) scale=1 roots=(-2,-3,5) witness: xy: S=-5 D=1 P=6 witness: xz: S=3 D=-7 P=-10 witness: yz: S=2 D=-8 P=-15 witness: doctor: CLOSED witness: verdict: CLOSED"
+  },
+  "derive.c": {
+   "verdict": "DIFF",
+   "args": {
+    "tick": "2",
+    "depth": "128",
+    "pen_num": "1",
+    "pen_den": "9"
+   },
+   "pos": 185,
+   "exp_full": "[CLOSED] c/v0 = pi/2 (tick 2): R = v0 = 3^128/2; c = pi*3^128/2^2 witness: lambda: 3^128 == 9^64 -> true (3^128) witness: R = 1/sqrt(Lambda) = (3^128)/(2) witness: v0 = R = (3^128)/(2) … (3 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] c/v0 = pi/2 (tick 2): R = v0 = 3^128/2; c = pi*3^128/2^2 witness: lambda: 3^128 == 9^64 -> true (3^128) witness: R = 1/sqrt(Lambda) = (3^128)/(2) witness: v0 = R = (3^128)/(2) witness: c = pi*R/tick = pi*(3^128)/(2^2) witness: identity: Lambda*R^2 == 1 -> true witness: ratio: c/v0 = pi/tick = pi/2; depth and penetration cancel"
+  },
+  "doctor.chain": {
+   "verdict": "DIFF",
+   "args": {
+    "steps": "e8.dot,0,120;e8.partners,0"
+   },
+   "pos": 326,
+   "exp_full": "[CLOSED] chain 2/2 CLOSED: e8.dot -> e8.partners witness: step 1 e8.dot: CLOSED -- decode(0) . decode(120) = 0 (norm^2 = 8 each) witness: step 2 e8.partners: CLOSED -- partners (dot = -4) = [6, 7, 10, 11, 14, 15, 18, 19, 22, 23, 26, 27, 30, 31, 34, 35, 38, 39, 42, 43, 46, 47, 50, 51, 113, 141, 142, 143, 144, 145, 146, 147, 1…",
+   "got_full": "[CLOSED] chain 2/2 CLOSED: e8.dot -> e8.partners witness: step 1 e8.dot: CLOSED -- decode(0) . decode(120) = 0 (norm^2 = 8 each) witness: step 2 e8.partners: CLOSED -- partners (dot = -4) = [6, 7, 10, 11, 14, 15, 18, 19, 22, 23, 26, 27, 30, 31, 34, 35, 38, 39, 42, 43, 46, 47, 50, 51, 113, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 239]"
+  },
+  "doctor.full": {
+   "verdict": "DIFF",
+   "args": {
+    "value": "8"
+   },
+   "pos": 399,
+   "exp_full": "[CLOSED] {\"factors\": [2, 2, 2], \"divisors\": [1, 2, 4, 8], \"divisor_count\": 4, \"is_perfect\": false, \"is_abundant\": false, \"is_deficient\": true, \"closed_count\": 2, \"tension\": 0, \"sigma_tension\": -1, \"route_quality\": 60, \"pair\": {\"channels\": {\"P_XY\": \"MISMATCH\", \"P_XZ\": \"MISMATCH\", \"P_YZ\": \"MISMATCH\", \"S_XY\": \"MISMATCH\", \"S_XZ\": \"MISMATCH\", \"S_YZ\": \"MISMATCH\", \"|D|_XY\": \"MATCH\", \"|D|_XZ\": \"MATCH\", \"… witness: 8 read as a volume: the divisor triplet closest to the axis, its ternary stack tension, the 14-channel pair against the axis and the 6-channel axis closure",
+   "got_full": "[CLOSED] {\"factors\": [2, 2, 2], \"divisors\": [1, 2, 4, 8], \"divisor_count\": 4, \"is_perfect\": false, \"is_abundant\": false, \"is_deficient\": true, \"closed_count\": 2, \"tension\": 0, \"sigma_tension\": -1, \"route_quality\": 60, \"pair\": {\"channels\": {\"P_XY\": \"MISMATCH\", \"P_XZ\": \"MISMATCH\", \"P_YZ\": \"MISMATCH\", \"S_XY\": \"MISMATCH\", \"S_XZ\": \"MISMATCH\", \"S_YZ\": \"MISMATCH\", \"|D|_XY\": \"MATCH\", \"|D|_XZ\": \"MATCH\", \"|D|_YZ\": \"MATCH\", \"sgn_XY\": \"MATCH\", \"sgn_XZ\": \"MATCH\", \"sgn_YZ\": \"MATCH\", \"Volume\": \"MISMATCH\", \"Shared\": \"MISMATCH\"}, \"match_count\": 6, \"uncertain_count\": 0, \"mismatch_count\": 8, \"net_score\": -2, \"weighted_score\": -75, \"penalty_multiplier\": 50, \"is_closed\": false, \"verdict\": \"QUARANTINE\"}, \"axis_doctor\": {\"kind\": \"axis_doctor\", \"point\": [2, 2, 2], \"closures\": {\"C1_hxy\": true, \"C2_hxz\": true, \"C3_hyz\": true, \"C4_axis\": true, \"C5_phase\": true, \"C6_dbody\": true}, \"passed\": [\"C1_hxy\", \"C2_hxz\", \"C3_hyz\", \"C4_axis\", \"C5_phase\", \"C6_dbody\"], \"failed\": [], \"tension\": 0, \"on_axis\": true, \"D_body\": 0, \"stack\": [[2, 2, 2]], \"perturbations\": [], \"signature\": \"CLOSED\"}, \"axis_distance\": {\"d_body\": 0, \"phase\": 0, \"s_lin\": 6, \"c_plan\": 12, \"volume\": 8}} witness: 8 read as a volume: the divisor triplet closest to the axis, its ternary stack tension, the 14-channel pair against the axis and the 6-channel axis closure"
+  },
+  "doctor.pair": {
+   "verdict": "DIFF",
+   "args": {
+    "a": "12",
+    "b": "18"
+   },
+   "pos": 399,
+   "exp_full": "[FRACTURED] {\"channels\": {\"P_XY\": \"MISMATCH\", \"P_XZ\": \"MATCH\", \"P_YZ\": \"MISMATCH\", \"S_XY\": \"MISMATCH\", \"S_XZ\": \"MATCH\", \"S_YZ\": \"MISMATCH\", \"|D|_XY\": \"MISMATCH\", \"|D|_XZ\": \"MATCH\", \"|D|_YZ\": \"MISMATCH\", \"sgn_XY\": \"UNCERTAIN\", \"sgn_XZ\": \"MATCH\", \"sgn_YZ\": \"UNCERTAIN\", \"Volume\": \"MISMATCH\", \"Shared\": \"MATCH\"}, \"match_count\": 5, \"uncertain_count\": 2, \"mismatch_count\": 7, \"net_score\": -2, \"weighted_s… witness: 12 = [2, 2, 3] and 18 = [2, 3, 3] as volumes (a*b*c = |v|, closest to the axis); 5 of 14 channels match, verdict QUARANTINE",
+   "got_full": "[FRACTURED] {\"channels\": {\"P_XY\": \"MISMATCH\", \"P_XZ\": \"MATCH\", \"P_YZ\": \"MISMATCH\", \"S_XY\": \"MISMATCH\", \"S_XZ\": \"MATCH\", \"S_YZ\": \"MISMATCH\", \"|D|_XY\": \"MISMATCH\", \"|D|_XZ\": \"MATCH\", \"|D|_YZ\": \"MISMATCH\", \"sgn_XY\": \"UNCERTAIN\", \"sgn_XZ\": \"MATCH\", \"sgn_YZ\": \"UNCERTAIN\", \"Volume\": \"MISMATCH\", \"Shared\": \"MATCH\"}, \"match_count\": 5, \"uncertain_count\": 2, \"mismatch_count\": 7, \"net_score\": -2, \"weighted_score\": -65, \"penalty_multiplier\": 50, \"is_closed\": false, \"verdict\": \"QUARANTINE\"} witness: 12 = [2, 2, 3] and 18 = [2, 3, 3] as volumes (a*b*c = |v|, closest to the axis); 5 of 14 channels match, verdict QUARANTINE"
+  },
+  "doctor.pair_coords": {
+   "verdict": "DIFF",
+   "args": {
+    "x1": "1",
+    "y1": "2",
+    "z1": "3",
+    "x2": "1",
+    "y2": "2",
+    "z2": "3"
+   },
+   "pos": 399,
+   "exp_full": "[CLOSED] {\"channels\": {\"P_XY\": \"MATCH\", \"P_XZ\": \"MATCH\", \"P_YZ\": \"MATCH\", \"S_XY\": \"MATCH\", \"S_XZ\": \"MATCH\", \"S_YZ\": \"MATCH\", \"|D|_XY\": \"MATCH\", \"|D|_XZ\": \"MATCH\", \"|D|_YZ\": \"MATCH\", \"sgn_XY\": \"MATCH\", \"sgn_XZ\": \"MATCH\", \"sgn_YZ\": \"MATCH\", \"Volume\": \"MATCH\", \"Shared\": \"MATCH\"}, \"match_count\": 14, \"uncertain_count\": 0, \"mismatch_count\": 0, \"net_score\": 14, \"weighted_score\": 285, \"penalty_multiplier… witness: 14 channels over canon points (sorted by |coordinate|): 14 of 14 match, verdict PERFECT; each channel is a plane comparison P, S, |D|, sign, volume or shared coordinate",
+   "got_full": "[CLOSED] {\"channels\": {\"P_XY\": \"MATCH\", \"P_XZ\": \"MATCH\", \"P_YZ\": \"MATCH\", \"S_XY\": \"MATCH\", \"S_XZ\": \"MATCH\", \"S_YZ\": \"MATCH\", \"|D|_XY\": \"MATCH\", \"|D|_XZ\": \"MATCH\", \"|D|_YZ\": \"MATCH\", \"sgn_XY\": \"MATCH\", \"sgn_XZ\": \"MATCH\", \"sgn_YZ\": \"MATCH\", \"Volume\": \"MATCH\", \"Shared\": \"MATCH\"}, \"match_count\": 14, \"uncertain_count\": 0, \"mismatch_count\": 0, \"net_score\": 14, \"weighted_score\": 285, \"penalty_multiplier\": 100, \"is_closed\": true, \"verdict\": \"PERFECT\"} witness: 14 channels over canon points (sorted by |coordinate|): 14 of 14 match, verdict PERFECT; each channel is a plane comparison P, S, |D|, sign, volume or shared coordinate"
+  },
+  "e8.nearest_root_extended": {
+   "verdict": "EXACT",
+   "args": {
+    "x": "2",
+    "y": "2",
+    "z": "0",
+    "e1": "1",
+    "e2": "0",
+    "e3": "0",
+    "e4": "0",
+    "e5": "0"
+   }
+  },
+  "e8.partners": {
+   "verdict": "DIFF",
+   "args": {
+    "i": "0"
+   },
+   "pos": 285,
+   "exp_full": "[CLOSED] root 0: 56 aligned (+4), 56 partners (-4), 126 neutral (0), self 1, antipode 1 witness: partners (dot = -4) = [6, 7, 10, 11, 14, 15, 18, 19, 22, 23, 26, 27, 30, 31, 34, 35, 38, 39, 42, 43, 46, 47, 50, 51, 113, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 1… witness: census covers 240 of 240 roots (an E8 root has 56/56/126 partners)",
+   "got_full": "[CLOSED] root 0: 56 aligned (+4), 56 partners (-4), 126 neutral (0), self 1, antipode 1 witness: partners (dot = -4) = [6, 7, 10, 11, 14, 15, 18, 19, 22, 23, 26, 27, 30, 31, 34, 35, 38, 39, 42, 43, 46, 47, 50, 51, 113, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 239] witness: census covers 240 of 240 roots (an E8 root has 56/56/126 partners)"
+  },
+  "fourier.fft": {
+   "verdict": "DIFF",
+   "args": {
+    "n": "10",
+    "v": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ]
+   },
+   "pos": 399,
+   "exp_full": "[CLOSED] X[0] = 55; X[1] = 1 + 2*zeta + 3*zeta^2 + 4*zeta^3 + 5*zeta^4 + 6*zeta^5 + 7*zeta^6 + 8*zeta^7 + 9*zeta^8 + 10*zeta^9; X[2] = 7 + 9*zeta^2 + 11*zeta^4 + 13*zeta^6 + 15*zeta^8; X[3] = 1 + 8*zeta + 5*zeta^2 + 2*zeta^3 + 9*zeta^4 + 6*zeta^5 + 3*zeta^6 + 10*zeta^7 + 7*zeta^8 + 4*zeta^9; X[4] = 7 + 13*zeta^2 + 9*zeta^4 + 15*zeta^6 + 11*zeta^8; X[5] = 25 + 30*zeta^5; X[6] = 7 + 11*zeta^2 + 15*… witness: zeta = e^(-2*pi*i/10); each X[k] is the integer coefficient vector of zeta^0..zeta^(9) witness: the split N = 2*5 reproduces all 10 outputs of the direct DFT",
+   "got_full": "[CLOSED] X[0] = 55; X[1] = 1 + 2*zeta + 3*zeta^2 + 4*zeta^3 + 5*zeta^4 + 6*zeta^5 + 7*zeta^6 + 8*zeta^7 + 9*zeta^8 + 10*zeta^9; X[2] = 7 + 9*zeta^2 + 11*zeta^4 + 13*zeta^6 + 15*zeta^8; X[3] = 1 + 8*zeta + 5*zeta^2 + 2*zeta^3 + 9*zeta^4 + 6*zeta^5 + 3*zeta^6 + 10*zeta^7 + 7*zeta^8 + 4*zeta^9; X[4] = 7 + 13*zeta^2 + 9*zeta^4 + 15*zeta^6 + 11*zeta^8; X[5] = 25 + 30*zeta^5; X[6] = 7 + 11*zeta^2 + 15*zeta^4 + 9*zeta^6 + 13*zeta^8; X[7] = 1 + 4*zeta + 7*zeta^2 + 10*zeta^3 + 3*zeta^4 + 6*zeta^5 + 9*zeta^6 + 2*zeta^7 + 5*zeta^8 + 8*zeta^9; X[8] = 7 + 15*zeta^2 + 13*zeta^4 + 11*zeta^6 + 9*zeta^8; X[9] = 1 + 10*zeta + 9*zeta^2 + 8*zeta^3 + 7*zeta^4 + 6*zeta^5 + 5*zeta^6 + 4*zeta^7 + 3*zeta^8 + 2*zeta^9 witness: zeta = e^(-2*pi*i/10); each X[k] is the integer coefficient vector of zeta^0..zeta^(9) witness: the split N = 2*5 reproduces all 10 outputs of the direct DFT"
+  },
+  "pair.sum_product": {
+   "verdict": "DIFF",
+   "args": {
+    "s": "5",
+    "p": "6"
+   },
+   "pos": 214,
+   "exp_full": "[CLOSED] x + y = 5, x*y = 6 -> x = 2, y = 3 witness: route_a: web=(2,3) sum=5 witness: route_a_vs_route_b: closure: route_a(2,3) == route_b roots (2,3) witness: identity_4P: identity: 4P=24, S^2-D^2=24, residual=0 … (3 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] x + y = 5, x*y = 6 -> x = 2, y = 3 witness: route_a: web=(2,3) sum=5 witness: route_a_vs_route_b: closure: route_a(2,3) == route_b roots (2,3) witness: identity_4P: identity: 4P=24, S^2-D^2=24, residual=0 witness: parity_S_D: parity: (S+d)/2=3, (S-d)/2=2 witness: tag_roundtrip_2d: dna2(2,3).decode==(2,3) witness: centre_form: centre: m=5/2 t_sq=1/4 (4a^2*t_sq = Delta: 4 == 4)"
+  },
+  "proof.check": {
+   "verdict": "DIFF",
+   "args": {
+    "certificate": "{\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"cell\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"cert.cell\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"route\",\"claims\":[{\"label\":\"ok\",\"text\":\"\\\"verdict\\\"\"}],\"steps\":[{\"tool\":\"cert.route\",\"args\":[\"2\",\"2\",\"0\"]}]}]}"
+   },
+   "pos": 399,
+   "exp_full": "[FRACTURED] REJECT (10 remainder(s)); certificate: {\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"checker\":\"\",\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"\",\"output\":\"\",\"witness_hash\":\"\"}]},{\"channel\":\"cell\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"… witness: checker '' is not a cube_v6-verify checker witness: remainder at route 'tension' step 'tension.verify 2 2 0': recorded [] / live [CLOSED] {\"product\": 4, \"verified\": true, \"max_tau\": 0, \"planes\": [{\"plane\": \"xy\", \"ok\": true, \"s\": 4, \"p\": 4,… witness: route 'tension' step 'tension.verify 2 2 0' ends [], not CLOSED: … (7 more line(s); run the example for the full answer)",
+   "got_full": "[FRACTURED] REJECT (10 remainder(s)); certificate: {\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"checker\":\"\",\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"\",\"output\":\"\",\"witness_hash\":\"\"}]},{\"channel\":\"cell\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"cert.cell\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"\",\"output\":\"\",\"witness_hash\":\"\"}]},{\"channel\":\"route\",\"claims\":[{\"label\":\"ok\",\"text\":\"\\\"verdict\\\"\"}],\"steps\":[{\"tool\":\"cert.route\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"\",\"output\":\"\",\"witness_hash\":\"\"}]}]} witness: checker '' is not a cube_v6-verify checker witness: remainder at route 'tension' step 'tension.verify 2 2 0': recorded [] / live [CLOSED] {\"product\": 4, \"verified\": true, \"max_tau\": 0, \"planes\": [{\"plane\": \"xy\", \"ok\": true, \"s\": 4, \"p\": 4, \"d\": 0, \"lhs\": 0, \"rhs\": 0, \"tau\": 0}, {\"plane\": \"xz\", \"ok\": true, \"s\": 2, \"p\": 0, \"d\": 2, \"lhs\": 4, \"rhs\": 4, \"tau\": 0}, {\"plane\": \"yz\", \"ok\": true, \"s\": 2, \"p\": 0, \"d\": 2, \"lhs\": 4, \"rhs\": 4, \"tau\": 0}], \"cell\": {\"s_xy\": 4, \"s_xz\": 2, \"s_yz\": 2, \"d_xy_pos\": 0, \"d_xy_neg\": 0, \"d_xy_sig\": 0, \"d_xz_pos\": 2, \"d_xz_neg\": 0, \"d_xz_sig\": 0, \"d_yz_pos\": 2, \"d_yz_neg\": 0, \"d_yz_sig\": 0, \"p_xy\": 4, \"p_xz\": 0, \"p_yz\": 0, \"web_divs\": [1, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"web_quots\": [4, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"vol_v\": 0, \"vol_av\": 1, \"vol_s3\": 4, \"vol_c3\": 0, \"rotations\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"neighbours\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"inversions\": [0, 0, 0, 0, 0, 0, 0, 0], \"e8_vec8\": [0, 0, 0, 0, 0, 0, 0, 0], \"doctor\": {\"cc\": 0, \"ws\": 0}}} witness: route 'tension' step 'tension.verify 2 2 0' ends [], not CLOSED: witness: route 'tension' claims 'tau' = '\"tau\"' but the answer does not contain it witness: remainder at route 'cell' step 'cert.cell 2 2 0': recorded [] / live [CLOSED] {\"cert\": 1, \"statement\": \"cube.cell(2,2,0)\", \"address\": [2, 2, 0], \"claim\": {\"x\": 2, \"y\": 2, \"z\": 0, \"p_xy\": 4, \"p_xz\": 0, \"p_yz\": 0, \"s_xy\": 4, \"s_xz\": 2, \"s_yz\": 2, \"d_xy\": 0, \"d_xz\": 2, \"d_yz\": 2, \"vol\": 0}, \"residuals\": {\"tau\": 0, \"volume\": 0, \"decode\": 0}, \"verdict\": \"CLOSED\"} witness: route 'cell' step 'cert.cell 2 2 0' ends [], not CLOSED: witness: route 'cell' claims 'tau' = '\"tau\"' but the answer does not contain it witness: remainder at route 'route' step 'cert.route 2 2 0': recorded [] / live [CLOSED] {\"cert\": 1, \"kind\": \"route\", \"statement\": \"cube.route(2,2,0)\", \"address\": [2, 2, 0], \"claim\": {\"sum_diff\": {\"S\": 4, \"D\": 0, \"x\": 2, \"y\": 2}, \"product_web\": {\"P\": 4, \"pairs\": [[1, 4], [2, 2]]}, \"volume\": {\"p_xy_z\": 0, \"p_xz_y\": 0, \"p_yz_x\": 0, \"z\": 0, \"z_source\": \"volume\"}}, \"routes\": {\"sum_diff\": \"closed\", \"product_web\": \"closed\", \"volume\": \"closed\"}, \"verdict\": \"CLOSED\"} witness: route 'route' step 'cert.route 2 2 0' ends [], not CLOSED: witness: route 'route' claims 'ok' = '\"verdict\"' but the answer does not contain it"
+  },
+  "proof.record": {
+   "verdict": "DIFF",
+   "args": {
+    "plan": "{\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"cell\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"cert.cell\",\"args\":[\"2\",\"2\",\"0\"]}]},{\"channel\":\"route\",\"claims\":[{\"label\":\"ok\",\"text\":\"\\\"verdict\\\"\"}],\"steps\":[{\"tool\":\"cert.route\",\"args\":[\"2\",\"2\",\"0\"]}]}]}"
+   },
+   "pos": 399,
+   "exp_full": "[CLOSED] ACCEPT; certificate: {\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"checker\":\"cube_v6-verify 0.3.0 (engine cube_v6 0.3.0)\",\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"CLOSED\",\"output\":\"{\\\"product\\\": 4, \\\"verified\\\": true, \\\"max_tau\\\": 0, \\… witness: every route replayed to its recorded answer and the routes agree on their shared claims",
+   "got_full": "[CLOSED] ACCEPT; certificate: {\"protocol\":\"cube_v6-proof/1\",\"statement\":{\"kind\":\"tau_zero\",\"text\":\"cell_2:2:0\",\"address\":\"2:2:0\"},\"checker\":\"cube_v6-verify 0.3.0 (engine cube_v6 0.3.0)\",\"routes\":[{\"channel\":\"tension\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"tension.verify\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"CLOSED\",\"output\":\"{\\\"product\\\": 4, \\\"verified\\\": true, \\\"max_tau\\\": 0, \\\"planes\\\": [{\\\"plane\\\": \\\"xy\\\", \\\"ok\\\": true, \\\"s\\\": 4, \\\"p\\\": 4, \\\"d\\\": 0, \\\"lhs\\\": 0, \\\"rhs\\\": 0, \\\"tau\\\": 0}, {\\\"plane\\\": \\\"xz\\\", \\\"ok\\\": true, \\\"s\\\": 2, \\\"p\\\": 0, \\\"d\\\": 2, \\\"lhs\\\": 4, \\\"rhs\\\": 4, \\\"tau\\\": 0}, {\\\"plane\\\": \\\"yz\\\", \\\"ok\\\": true, \\\"s\\\": 2, \\\"p\\\": 0, \\\"d\\\": 2, \\\"lhs\\\": 4, \\\"rhs\\\": 4, \\\"tau\\\": 0}], \\\"cell\\\": {\\\"s_xy\\\": 4, \\\"s_xz\\\": 2, \\\"s_yz\\\": 2, \\\"d_xy_pos\\\": 0, \\\"d_xy_neg\\\": 0, \\\"d_xy_sig\\\": 0, \\\"d_xz_pos\\\": 2, \\\"d_xz_neg\\\": 0, \\\"d_xz_sig\\\": 0, \\\"d_yz_pos\\\": 2, \\\"d_yz_neg\\\": 0, \\\"d_yz_sig\\\": 0, \\\"p_xy\\\": 4, \\\"p_xz\\\": 0, \\\"p_yz\\\": 0, \\\"web_divs\\\": [1, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \\\"web_quots\\\": [4, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \\\"vol_v\\\": 0, \\\"vol_av\\\": 1, \\\"vol_s3\\\": 4, \\\"vol_c3\\\": 0, \\\"rotations\\\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \\\"neighbours\\\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \\\"inversions\\\": [0, 0, 0, 0, 0, 0, 0, 0], \\\"e8_vec8\\\": [0, 0, 0, 0, 0, 0, 0, 0], \\\"doctor\\\": {\\\"cc\\\": 0, \\\"ws\\\": 0}}}\",\"witness_hash\":\"fnv1a64:70b02bf827b2c8de\"}]},{\"channel\":\"cell\",\"claims\":[{\"label\":\"tau\",\"text\":\"\\\"tau\\\"\"}],\"steps\":[{\"tool\":\"cert.cell\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"CLOSED\",\"output\":\"{\\\"cert\\\": 1, \\\"statement\\\": \\\"cube.cell(2,2,0)\\\", \\\"address\\\": [2, 2, 0], \\\"claim\\\": {\\\"x\\\": 2, \\\"y\\\": 2, \\\"z\\\": 0, \\\"p_xy\\\": 4, \\\"p_xz\\\": 0, \\\"p_yz\\\": 0, \\\"s_xy\\\": 4, \\\"s_xz\\\": 2, \\\"s_yz\\\": 2, \\\"d_xy\\\": 0, \\\"d_xz\\\": 2, \\\"d_yz\\\": 2, \\\"vol\\\": 0}, \\\"residuals\\\": {\\\"tau\\\": 0, \\\"volume\\\": 0, \\\"decode\\\": 0}, \\\"verdict\\\": \\\"CLOSED\\\"}\",\"witness_hash\":\"fnv1a64:79770fcecf37ff02\"}]},{\"channel\":\"route\",\"claims\":[{\"label\":\"ok\",\"text\":\"\\\"verdict\\\"\"}],\"steps\":[{\"tool\":\"cert.route\",\"args\":[\"2\",\"2\",\"0\"],\"verdict\":\"CLOSED\",\"output\":\"{\\\"cert\\\": 1, \\\"kind\\\": \\\"route\\\", \\\"statement\\\": \\\"cube.route(2,2,0)\\\", \\\"address\\\": [2, 2, 0], \\\"claim\\\": {\\\"sum_diff\\\": {\\\"S\\\": 4, \\\"D\\\": 0, \\\"x\\\": 2, \\\"y\\\": 2}, \\\"product_web\\\": {\\\"P\\\": 4, \\\"pairs\\\": [[1, 4], [2, 2]]}, \\\"volume\\\": {\\\"p_xy_z\\\": 0, \\\"p_xz_y\\\": 0, \\\"p_yz_x\\\": 0, \\\"z\\\": 0, \\\"z_source\\\": \\\"volume\\\"}}, \\\"routes\\\": {\\\"sum_diff\\\": \\\"closed\\\", \\\"product_web\\\": \\\"closed\\\", \\\"volume\\\": \\\"closed\\\"}, \\\"verdict\\\": \\\"CLOSED\\\"}\",\"witness_hash\":\"fnv1a64:1dd4b613e2ef9c0a\"}]}]} witness: every route replayed to its recorded answer and the routes agree on their shared claims"
+  },
+  "quadratic": {
+   "verdict": "DIFF",
+   "args": {
+    "a": "1",
+    "b": "-5",
+    "c": "6"
+   },
+   "pos": 212,
+   "exp_full": "[CLOSED] x^2 - 5x + 6 = 0 -> x = 2, x = 3 witness: route_a: web=(2,3) sum=5 witness: route_a_vs_route_b: closure: route_a(2,3) == route_b roots (2,3) witness: identity_4P: identity: 4P=24, S^2-D^2=24, residual=0 … (3 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] x^2 - 5x + 6 = 0 -> x = 2, x = 3 witness: route_a: web=(2,3) sum=5 witness: route_a_vs_route_b: closure: route_a(2,3) == route_b roots (2,3) witness: identity_4P: identity: 4P=24, S^2-D^2=24, residual=0 witness: parity_S_D: parity: (S+d)/2=3, (S-d)/2=2 witness: tag_roundtrip_2d: dna2(2,3).decode==(2,3) witness: centre_form: centre: m=5/2 t_sq=1/4 (4a^2*t_sq = Delta: 4 == 4)"
+  },
+  "symbolic.rewrite": {
+   "verdict": "TOOL_ERR",
+   "args": {
+    "expr_type": "tau",
+    "args": "10 25 0"
+   },
+   "resp": "[ERROR] symbolic.rewrite: expected arguments [tau S P D], got 2"
+  },
+  "tension.verify": {
+   "verdict": "DIFF",
+   "args": {
+    "a": "3",
+    "b": "4",
+    "z": "0"
+   },
+   "pos": 399,
+   "exp_full": "[CLOSED] {\"product\": 12, \"verified\": true, \"max_tau\": 0, \"planes\": [{\"plane\": \"xy\", \"ok\": true, \"s\": 7, \"p\": 12, \"d\": 1, \"lhs\": 1, \"rhs\": 1, \"tau\": 0}, {\"plane\": \"xz\", \"ok\": true, \"s\": 3, \"p\": 0, \"d\": 3, \"lhs\": 9, \"rhs\": 9, \"tau\": 0}, {\"plane\": \"yz\", \"ok\": true, \"s\": 4, \"p\": 0, \"d\": 4, \"lhs\": 16, \"rhs\": 16, \"tau\": 0}], \"cell\": {\"s_xy\": 7, \"s_xz\": 3, \"s_yz\": 4, \"d_xy_pos\": 0, \"d_xy_neg\": 1, \"d_xy_… witness: cell(3,4,0): three stored planes, face volume and decode all close",
+   "got_full": "[CLOSED] {\"product\": 12, \"verified\": true, \"max_tau\": 0, \"planes\": [{\"plane\": \"xy\", \"ok\": true, \"s\": 7, \"p\": 12, \"d\": 1, \"lhs\": 1, \"rhs\": 1, \"tau\": 0}, {\"plane\": \"xz\", \"ok\": true, \"s\": 3, \"p\": 0, \"d\": 3, \"lhs\": 9, \"rhs\": 9, \"tau\": 0}, {\"plane\": \"yz\", \"ok\": true, \"s\": 4, \"p\": 0, \"d\": 4, \"lhs\": 16, \"rhs\": 16, \"tau\": 0}], \"cell\": {\"s_xy\": 7, \"s_xz\": 3, \"s_yz\": 4, \"d_xy_pos\": 0, \"d_xy_neg\": 1, \"d_xy_sig\": 1, \"d_xz_pos\": 3, \"d_xz_neg\": 0, \"d_xz_sig\": 0, \"d_yz_pos\": 4, \"d_yz_neg\": 0, \"d_yz_sig\": 0, \"p_xy\": 12, \"p_xz\": 0, \"p_yz\": 0, \"web_divs\": [1, 12, 2, 6, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"web_quots\": [12, 1, 6, 2, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"vol_v\": 0, \"vol_av\": 2, \"vol_s3\": 12, \"vol_c3\": 0, \"rotations\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"neighbours\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], \"inversions\": [0, 0, 0, 0, 0, 0, 0, 0], \"e8_vec8\": [0, 0, 0, 0, 0, 0, 0, 0], \"doctor\": {\"cc\": 0, \"ws\": 0}}} witness: cell(3,4,0): three stored planes, face volume and decode all close"
+  },
+  "tools.help": {
+   "verdict": "DIFF",
+   "args": {
+    "tool": "cubic"
+   },
+   "pos": 369,
+   "exp_full": "[CLOSED] cubic(a b c d): Solve a*x^3+b*x^2+c*x+d = 0: an address read, then the exact rational route. parameters: a text, b text, c text, d text example: cubic 1 0 -19 -30 a b c d are integers (a != 0): the address read of the cubic and then the exact rational route. CLOSED only when every root is rational and the address is readable; a rational root set without a re… … (2 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] cubic(a b c d): Solve a*x^3+b*x^2+c*x+d = 0: an address read, then the exact rational route. parameters: a text, b text, c text, d text example: cubic 1 0 -19 -30 a b c d are integers (a != 0): the address read of the cubic and then the exact rational route. CLOSED only when every root is rational and the address is readable; a rational root set without a readable address stays UNVERIFIED (never false), and a negative discriminant is UNDEFINED. example answer: [CLOSED] x^3 - 19x - 30 = 0 -> x = -3, -2, 5 [cell(2,3,5) mirror (-,-,+) scale 1] witness: tool cubic is registered"
+  },
+  "tools.list": {
+   "verdict": "DIFF",
+   "args": {},
+   "pos": 273,
+   "exp_full": "[CLOSED] tools.list -- List every tool with its parameters. tools.help(tool) -- Explain one tool. number.parse(literal) -- Parse a human number literal into its exact address (rational + debt). web.product(p) -- All pairs (u,v) with u*v = p, with their sum and difference. … (147 more line(s); run the example for the full answer)",
+   "got_full": "[CLOSED] tools.list -- List every tool with its parameters. tools.help(tool) -- Explain one tool. number.parse(literal) -- Parse a human number literal into its exact address (rational + debt). web.product(p) -- All pairs (u,v) with u*v = p, with their sum and difference. web.factors(n) -- The full factor web of n (every pair x*y = n). pair.sum_product(s p) -- Find (x,y) with x+y = s and x*y = p by reading their address. gcd(a b) -- Greatest common divisor of two integers. sqrt(n) -- Exact integer square root with remainder. root(n k) -- Exact integer k-th root with remainder. prime(n) -- Is n prime (its web has only 1*n)? dna2(x y) -- Canonical address of a 2D pair (primitive cell, scale, swap, signs). dnan(coord...) -- Canonical address of an n-dimensional vector. doctor.cell(x y z) -- Verify one 3D cell across all closure channels. doctor.all -- Verify every address of the canonical domain. quadratic(a b c) -- Solve a*x^2+b*x+c = 0: an address read and the exact discriminant. cubic(a b c d) -- Solve a*x^3+b*x^2+c*x+d = 0: an address read, then the exact rational route. bridge.run(N delta value) -- BRIDGE-RUN B4: move an exact integer quantity onto the N-grid (k = 10/N) and back. derive.c(tick depth pen_num pen_den) -- Light invariant c/v0 = pi/tick from the tick, the spinor depth and the Cube27 penetration, exact. e8.decode(i) -- The 8 coordinates of an E8 root address. e8.encode(x1..x8) -- The E8 address of 8 coordinates. e8.dot(i j) -- Inner product of two E8 roots. e8.spectrum(i) -- Dot histogram of one root against all 240. e8.antipode(i) -- The opposite root and the line it belongs to. e8.triangle(i j) -- The third root of the triangle through two roots. e8.triangles(i) -- The 28 triangles through one root. field.octant(x y z) -- Which octant of space a 3D point occupies. cube27.descent(tx ty tz) -- Descend a ternary cell to the main diagonal. lesson.nearest(x1..x8) -- The nearest DoctorSelect lesson to an 8D point. lens.circle(d) -- Area of a circle inside a d x d box, symbolic in pi. cd.stage(n) -- Cayley-Dickson stage n (1,2,4,8,16): which laws hold, with a counterexample witness. octonion.fano -- The 7 Fano lines of the octonion multiplication (STS(7)). octonion.associator(a b c) -- Associator [a,b,c] = (a*b)*c - a*(b*c) of three octonions (comma literals of 8 ints). sedenion.annihilator(a) -- Left annihilator of a 16D sedenion (comma literal): dimension and an exact witness vector. e8.partners(i) -- Dot-product census of one E8 root against all 240 (aligned / partners / neutral / self / antipode). e8.line(i) -- The line of an E8 root: line id and antipode (120 lines of 2 roots). e8.cube8 -- CUBE8: 12 roots, 8 tunnels at dot -4, 8 faces at dot +4, 6 axial squares, each verified. e8.g2 -- G2 root system: 12 roots (6 short, 6 long) and reflection closure. e8.ka -- KA metric marking certificate (125-point BFS against the Gram metric). cubint.cell(a b) -- The address (a,b): stored S = a+b, P = a*b, D = a-b. cubint.add(a b) -- Sum of two digits, read from the cell at address (a,b). cubint.mul(a b) -- Product of two digits, read from the cell at address (a,b). cubint.sub(a b) -- Signed difference of two digits, read from the cell at address (a,b). cubint.neg(a) -- Negation of a digit, read as the signed difference of the cell at address (0,a). cubint.canon(a b) -- Canonical address of a signed pair: base u:v (u<=v) + tag (sx, sy, swapped) and the cell read at u:v. cubint.box(a b c) -- 3D closure of a 2D product: box a:b:c volume, unit-layer identity, and every 2D address of the volume. cubint.floordiv(a b) -- Floor quotient of two integers through the address (mantissa, debt, phase). cubint.truediv(a b) -- Exact quotient: a finite base-10 expansion as a decimal, otherwise the fraction. cubint.mod(a b) -- Remainder of the address division, with the phase of the dividend. cubint.pow(a exp) -- Integer power by square-and-multiply over cell products. cubint.abs(a) -- Rotate the phase to POS: the mantissa and the debt are unchanged. cubint.witness(a) -- The address of an integer: mantissa, debt, phase and the text form (JSON). cubint.validate(a) -- Check that the address is canonical: mantissa >= 0 and phase in Z4. spatial.check_support(x y z) -- Is there support below (x,y,z)? The floor supports y <= 0 and the MVP layer y = 1. spatial.place(x y z [obj_type]) -- Place an object: it drops to the floor when unsupported (JSON). spatial.move(x y z dx dy dz [gravity]) -- Move by (dx,dy,dz) with gravity clamping to the floor (JSON). spatial.align_floor(y) -- Align y to the floor: 0 when y > 0, else y. spatial.distance_xy(x1 y1 z1 x2 y2 z2) -- Distance in the X/Y plane (Z ignored). spatial.depth_shift(z layers) -- Shift the Z layer index by a number of layers. addr3.stack(value) -- Ternary address stack: each level is the positions of the non-zero trits below. stack.address(slots) -- A stack of slots is one address: trailing zeros keep it, the last non-zero slot is the dimension, a single non-zero slot is a line (axis). neighbors26(value) -- The 26 grid neighbours (6 faces, 12 edges, 8 corners) of the address. optg.path(value) -- Containment collapse toward the diagonal, one ternary level per step. warp.dot(a b) -- Dot product as cell products P summed by S (no host hash shortcut). tension.verify(a b [z]) -- Stored three-plane tau + face volume + decode residuals of the address (a, b, z). cascade.fix(a b [z]) -- Replace a non-closing stored cell record by the cube's canonical record at the same address. cert.cell(a b [z]) -- Machine-checkable cell certificate: statement lock, address, stored claim, residuals, derived verdict. cert.poly(a b c) -- Machine-checkable quadratic certificate: exact roots, Vieta cell address, discriminant, derived verdict. cert.e8 -- Machine-checkable census of the E8 root system: 240 roots, dot spectrum, 2240 tunnels. cert.route(a b [z]) -- Route certificate: the address recovered three ways (S/D, product web, volume) must agree. plafal.tension(a b) -- Symmetric difference of two plafals by object id: 0 = CLOSED, > 0 = FRACTURED (the base tension of the plafal graph). plafal.compare(a b) -- Plafal graph tension: vertex-count mismatch, differing shared values, edge-count mismatch -> ISOMORPHIC / COMPATIBLE / INCOMPATIBLE. plafal.op(op a b) -- Union, intersection or dock of two plafals; dock keeps the order of the common objects. fourier.dft(n v...) -- Direct DFT as exact integer coefficients on the zeta basis (X[k] = sum_m x[m] zeta^(k*m)). fourier.fft(n v...) -- The same DFT through the split N = a*b; witness: every output equals the direct DFT. fourier.plan(n) -- The radix plan of N and the multiplication count (direct vs split). fourier.address(n k) -- The Z4 phase of zeta^k for N = 4: the cube's own quarter turns. mat.mul(a b) -- Product of two integer matrices (row literal \"1,2;3,4\"). mat.det(a) -- Determinant of a square integer matrix by cofactor expansion. mat.transpose(a) -- Transpose: the address (i,j) becomes (j,i). ec.discriminant(a b) -- The discriminant -16*(4a^3+27b^2) of a cubic curve y^2 = x^3+ax+b. ec.points(a b p) -- All affine points y^2 = x^3+ax+b mod p (prime p): the enumeration of the curve. ec.add(p1 p2 a b p) -- The group law P+Q on a smooth curve over Z_p (double-and-add base; O for P+(-P)). ec.mul(point k a b p) -- Scalar multiple k*P on a smooth curve over Z_p (double-and-add). batch.run(tool groups) -- One tool over many argument groups: groups split by ';', args by ','. claims.list([name]) -- The statement catalog: every certifiable statement with its status tag and the routes that close it. proof.record(plan) -- Fill a plan's steps with the live answers, check it, and return the recorded certificate JSON: ACCEPT or REJECT with the remainders. proof.check(certificate) -- Replay a recorded certificate against the live engine: ACCEPT, or REJECT with every remainder. reset.cube -- Reports ok: v6 is stateless, so there is no mutable space to reset. vec.add(a b) -- Elementwise sum of two equal-length vectors, one cell read per element. vec.sub(a b) -- Elementwise difference of two equal-length vectors. vec.mul(a b) -- Elementwise product of two equal-length vectors. vec.sum(a) -- The vector folded by S into one address. vec.dot(a b) -- Inner product: cell products P, then S. vec.min(a) -- Least address by value order. vec.max(a) -- Greatest address by value order. vec.scale(a k) -- The vector scaled by k (P on every element). vec.cumsum(a) -- Running prefix sums of the vector. vec.diff(a) -- Consecutive differences (length n-1). vec.clip(a lo hi) -- Clamp every address into [lo, hi]. vec.sort(a [reverse]) -- Value order, ascending or reversed. vec.unique(a) -- First appearance order, duplicates dropped. vec.mean_x1000(a) -- Mean in debt format: (sum * 1000) // n. vec.variance_x1000(a) -- Variance in debt format: Σ((x*1000 - mean)² // 1000) // n. vec.std_x1000(a) -- Standard deviation in debt format: the integer root of the variance. vec.norm(a) -- Euclidean norm: the integer root of Σx². vec.norm_x1000(a) -- The norm shifted by the debt scale (deprecated in v5). vec.normalize_x1000(a) -- Each element * 1000 // norm. vec.normalize_l1_x1000(a) -- Each element * 1000 // Σ|x|. random.n(n [seed=42] [bound=0]) -- Deterministic LCG sequence: an address walk, not a random fact. doctor.pair_coords(x1 y1 z1 x2 y2 z2) -- 14-channel DoctorPair closure between two explicit points. doctor.pair(a b) -- 14-channel DoctorPair between two numbers read as volumes. doctor.full(value) -- Full diagnostic: factors, divisors, 14-channel pair, 6-channel axis closure. doctor.group(values) -- Pairwise closure of a group of values (stress over all routes). doctor.chain(steps) -- Run tool calls in order, keep each witness, stop at the first open step. symbolic.rewrite(expr_type [args...]) -- Rewrite an expression to normal form with the default rule database. symbolic.invariants -- The invariant database: coordinate symmetry, tau, E8 self dot. cubcomplex.add(a_re a_im b_re b_im) -- Gaussian sum (a+bi)+(c+di) in the {1,i} plane of the quaternions. cubcomplex.sub(a_re a_im b_re b_im) -- Gaussian difference (a+bi)-(c+di) in the {1,i} plane. cubcomplex.mul(a_re a_im b_re b_im) -- Gaussian product: rotation composed with scaling in the {1,i} plane; the norm multiplies. cubcomplex.conj(re im) -- Conjugate a+bi -> a-bi: reflection across the real axis (Z4 phase negated). cubcomplex.abs(re im) -- Magnitude |a+bi| = exact integer square root of a^2+b^2 (floor when not a square). cubcomplex.pow(re im exp) -- Gaussian power (a+bi)^n for n >= 0 by repeated plane rotation. cubcomplex.neg(re im) -- Negate a Gaussian integer: the half turn applied to the address. cubfloat.add(a b) -- Fixed-point sum: powers of ten aligned on the minimum debt, exact (no float). cubfloat.sub(a b) -- Fixed-point difference, exact on the debt representation. cubfloat.mul(a b) -- Fixed-point product: mantissas multiply, debts add -- exact. cubfloat.div(a b) -- Exact rational quotient; a finite base-10 expansion is printed as a decimal, otherwise the fraction stays. cubfloat.neg(a) -- Negate a fixed-point number (sign of the mantissa). cubfloat.abs(a) -- Absolute value of a fixed-point number. rational.add(a b) -- Exact rational sum of two literals (any accepted form); a finite base-10 result prints as a decimal. rational.sub(a b) -- Exact rational difference of two literals; a finite base-10 result prints as a decimal. rational.mul(a b) -- Exact rational product of two literals -- (1/3)*3 = 1 without rounding. rational.div(a b) -- Exact rational quotient of two literals (b != 0); a finite base-10 result prints as a decimal. e8.get_root(i) -- The 8D root vector at an index (JSON list). e8.aligned(i) -- The 56 aligned roots (dot +4) of one root as a JSON index list. e8.partners_split(i) -- The 56 partners (dot -4) split into D8 and spinor indices (JSON dict). e8.weyl_depth(i) -- Weyl graph depth from a root: degree 112, diameter 2, order 696729600 (JSON dict). e8.dot_spectrum -- The global E8 dot spectrum {-8:1, -4:56, 0:126, +4:56, +8:1} (JSON dict). e8.root_dot(i j) -- Dot product of two E8 roots (JSON dict). e8.distance_matrix(indices) -- Squared-distance matrix of a list of E8 roots (JSON matrix, comma list). e8.triangle_geometry(i j k) -- Geometry of r_i+r_j+r_k=0: pairwise dots, side^2, median^2, ratio (JSON dict). e8.duality_check(i) -- Every partner p of a root: r+p is a root aligned with r (JSON dict). e8.address(x y z [depth]) -- E8 address (root, depth, debt, octant) of a 3D point and its projected back-point (JSON dict). e8.nearest_root(x y [z=0]) -- The E8 root nearest to a 3D point zero-padded to 8D (JSON dict). e8.nearest_root_extended(x y z [e1..e5=0]) -- Nearest root with up to five extra 8D coordinates (JSON dict). e8(value) -- Project a number onto the E8 root lattice (gcd fold above 240). e8.project(value) -- E8 projection of an integer: a direct read of the 240-root table with the gcd fold (JSON dict). e8.batch(values [return_vecs]) -- E8 projection of a list of integers with kind census and dot3 per value (JSON dict). e8.stats(values) -- Summary of the norms of a projected list: sum, mean x1000, variance x1000, kinds (JSON dict). e8.spectrum_check([ref_value=1] [sample_size=240]) -- The declared E8 spectrum with its sum and uniformity note (JSON dict). witness: 150 tools registered"
+  }
+ }
+}

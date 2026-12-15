@@ -1,0 +1,216 @@
+{
+ "rate": {
+  "tool": "cubint.add",
+  "calls": 146833,
+  "cps": 14683
+ },
+ "sweep": {
+  "calls": 3000,
+  "total_ms": 1314,
+  "avg_ms": 0.438,
+  "rss_delta_mb": 1.33,
+  "err_tools": [
+   "fourier.dft",
+   "fourier.fft",
+   "symbolic.rewrite"
+  ]
+ },
+ "heavy": {
+  "web.factors": {
+   "verdict": "ok",
+   "ms": 16.0,
+   "alive": true
+  },
+  "web.product": {
+   "verdict": "timeout_8s_graceful",
+   "note": "40-значные аргументы -> >8s, процесс жив"
+  },
+  "cubint.mul": {
+   "verdict": "graceful_reject",
+   "ms": 0.2
+  },
+  "cubint.pow": {
+   "verdict": "graceful_reject",
+   "ms": 0.2
+  },
+  "prime": {
+   "verdict": "ok",
+   "ms": 29.7
+  },
+  "gcd": {
+   "verdict": "graceful_reject",
+   "ms": 0.2
+  },
+  "quadratic": {
+   "verdict": "graceful_reject",
+   "ms": 0.2
+  },
+  "cubic": {
+   "verdict": "graceful_reject",
+   "ms": 0.3
+  },
+  "number.parse": {
+   "verdict": "ok",
+   "ms": 0.2
+  },
+  "sqrt": {
+   "verdict": "ok",
+   "ms": 0.2
+  },
+  "root": {
+   "verdict": "slow_ok",
+   "ms": 6230.0
+  },
+  "dna2": {
+   "verdict": "ok",
+   "ms": 0.2
+  }
+ },
+ "parallel": {
+  "4": {
+   "agg_cps": 12442,
+   "wall_s": 0.08,
+   "rss_total_mb": 13.1,
+   "dead_workers": 0
+  },
+  "8": {
+   "agg_cps": 12952,
+   "wall_s": 0.15,
+   "rss_total_mb": 26.2,
+   "dead_workers": 0
+  }
+ },
+ "malformed": {
+  "cases": [
+   {
+    "case": "raw garbage line",
+    "alive": true,
+    "resp": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"parse err"
+   },
+   {
+    "case": "unknown method",
+    "alive": true,
+    "resp": "(none)"
+   },
+   {
+    "case": "unknown tool name",
+    "alive": true,
+    "resp": "(none)"
+   },
+   {
+    "case": "wrong arg types (ints)",
+    "alive": true,
+    "resp": "(none)"
+   },
+   {
+    "case": "empty string args",
+    "alive": true,
+    "resp": "(none)"
+   },
+   {
+    "case": "64KB arg value",
+    "alive": true,
+    "resp": "(none)"
+   },
+   {
+    "case": "JSON array line",
+    "alive": true,
+    "resp": "[{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"invalid "
+   },
+   {
+    "case": "null arguments",
+    "alive": true,
+    "resp": "(none)"
+   }
+  ],
+  "crashes": 0
+ },
+ "longbatch": {
+  "calls": 20000,
+  "wall_s": 1.5,
+  "cps": 13515,
+  "rss_points_mb": [
+   [
+    2500,
+    3.18
+   ],
+   [
+    5000,
+    3.18
+   ],
+   [
+    7500,
+    3.18
+   ],
+   [
+    10000,
+    3.18
+   ],
+   [
+    12500,
+    3.18
+   ],
+   [
+    15000,
+    3.18
+   ],
+   [
+    17500,
+    3.18
+   ],
+   [
+    20000,
+    3.18
+   ],
+   [
+    20000,
+    3.18
+   ]
+  ],
+  "slope_mb_per_10k": 0.0
+ },
+ "malformed_detail": [
+  {
+   "case": "unknown method",
+   "alive": true,
+   "resp": [
+    "{\"jsonrpc\":\"2.0\",\"id\":911,\"error\":{\"code\":-32601,\"message\":\"method not found: bogus.method\"}}"
+   ]
+  },
+  {
+   "case": "unknown tool name",
+   "alive": true,
+   "resp": [
+    "{\"jsonrpc\":\"2.0\",\"id\":912,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[ERROR] unknown tool `no.such.tool` -- call tools/"
+   ]
+  },
+  {
+   "case": "int args instead of strings",
+   "alive": true,
+   "resp": [
+    "{\"jsonrpc\":\"2.0\",\"id\":913,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[ERROR] cubint.add: refused -- a = 123 is outside "
+   ]
+  },
+  {
+   "case": "empty literal",
+   "alive": true,
+   "resp": [
+    "{\"jsonrpc\":\"2.0\",\"id\":914,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[ERROR] number.parse: bad literal = '' (accepted: "
+   ]
+  },
+  {
+   "case": "null arguments",
+   "alive": true,
+   "resp": [
+    "{\"jsonrpc\":\"2.0\",\"id\":916,\"error\":{\"code\":-32602,\"message\":\"missing argument `a`\"}}"
+   ]
+  },
+  {
+   "case": "64KB arg value",
+   "alive": true,
+   "resp": [
+    "{\"jsonrpc\":\"2.0\",\"id\":915,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[ERROR] cubint.add: bad a = '999999999999999999999"
+   ]
+  }
+ ]
+}
