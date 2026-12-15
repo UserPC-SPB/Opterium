@@ -128,8 +128,8 @@ Conclusion: strictly better as an exact-arithmetic and proof oracle for any agen
 | ec.points | `{"a": "2", "b": "3", "p": "7"}` | 0.05 | 0.06 | 30/0 | EXACT |  |
 | field.octant | `{"x": "2", "y": "-3", "z": "5"}` | 0.06 | 0.09 | 30/0 | EXACT |  |
 | fourier.address | `{"n": "4", "k": "1"}` | 0.04 | 0.04 | 30/0 | EXACT |  |
-| fourier.dft | `{"n": "4", "v": "1"}` | 0.04 | 0.05 | 0/30 | EXACT |  |
-| fourier.fft | `{"n": "10", "v": "1"}` | 0.04 | 0.05 | 0/30 | PREFIX-OK |  |
+| fourier.dft | `{"n": "4", "v": "1"}` | 0.04 | 0.05 | 0/30† | EXACT |  |
+| fourier.fft | `{"n": "10", "v": "1"}` | 0.04 | 0.05 | 0/30† | PREFIX-OK |  |
 | fourier.plan | `{"n": "10"}` | 0.04 | 0.05 | 30/0 | EXACT |  |
 | gcd | `{"a": "12", "b": "18"}` | 0.06 | 0.06 | 30/0 | EXACT |  |
 | lens.circle | `{"d": "10"}` | 0.06 | 0.06 | 30/0 | EXACT |  |
@@ -167,7 +167,7 @@ Conclusion: strictly better as an exact-arithmetic and proof oracle for any agen
 | sqrt | `{"n": "10"}` | 0.06 | 0.06 | 30/0 | EXACT |  |
 | stack.address | `{"slots": "2:3:0:0:8"}` | 0.05 | 0.06 | 30/0 | EXACT |  |
 | symbolic.invariants | `{}` | 0.05 | 0.05 | 30/0 | EXACT |  |
-| symbolic.rewrite | `{"expr_type": "tau"}` | 0.04 | 0.04 | 0/30 | EXACT |  |
+| symbolic.rewrite | `{"expr_type": "tau"}` | 0.04 | 0.04 | 0/30† | EXACT |  |
 | tension.verify | `{"a": "3", "b": "4"}` | 0.09 | 0.10 | 30/0 | PREFIX-OK |  |
 | tools.help | `{"tool": "cubic"}` | 0.20 | 0.21 | 30/0 | PREFIX-OK |  |
 | tools.list | `{}` | 0.48 | 0.50 | 30/0 | PREFIX-OK |  |
@@ -196,7 +196,7 @@ Conclusion: strictly better as an exact-arithmetic and proof oracle for any agen
 | web.product | `{"p": "12"}` | 0.06 | 0.06 | 30/0 | EXACT | >8 s on 40-digit inputs (graceful timeout, process alive) |
 
 Coverage: 150/150 tools; accuracy column: EXACT=133, PREFIX-OK=17 (reference entry truncated with '… (N more line(s))' marker; byte-prefix match to the truncation point → verified). No unexplained divergences.
-Footnote: fourier.fft/dft and symbolic.rewrite initially failed argument reconstruction in sweeps; after rebuilding array args from CLI examples they pass (TOOL_ERR=0 in final accuracy categories). MCP re-verification with corrected args published at `recheck_phase2_tools.jsonl` (mode recorded per row).
+Footnote: fourier.fft/dft and symbolic.rewrite initially failed argument reconstruction in sweeps; after rebuilding array args from CLI examples they pass (TOOL_ERR=0 in final accuracy categories). MCP re-verification with corrected args published at `recheck_phase2_tools.jsonl` (mode recorded per row). † = phase-2 sweep args were schema-invalid; corrected single-call MCP re-verification on 2026-12-15 returned [CLOSED] for all three (`recheck_phase2_tools.jsonl`). Functional confirmation only — not an N=30 statistics update; original measurements preserved unmodified.
 
 ## 5b. Call → return samples (all 150, live CLI rerun 2026-12-15)
 

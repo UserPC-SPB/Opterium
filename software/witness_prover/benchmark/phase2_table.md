@@ -1,4 +1,4 @@
-> NOTE (2026-12-15): rows fourier.dft / fourier.fft / symbolic.rewrite show 0/30 because the phase-2 adapter sent schema-invalid args. Corrected arguments were re-run through a live MCP session on 2026-12-15; all three returned [CLOSED] through a live MCP session.md. Raw table kept unmodified as evidence of the original sweep.
+> NOTE (2026-12-15): the rows fourier.dft / fourier.fft / symbolic.rewrite show 0/30 because the phase-2 adapter sent schema-invalid args. Original measurements are preserved unmodified as required. Corrected arguments were functionally re-verified through a live MCP session on 2026-12-15: all three returned [CLOSED] (single-call confirmation, see `recheck_phase2_tools.jsonl`; this is NOT an N=30 statistics update). See the dagger-marked rows and footnote in CUBE_V6_COMPLETE_BENCHMARK.md.
 
 | tool | args | min | med | p95 | max | ok/err |
 |---|---|---|---|---|---|---|
