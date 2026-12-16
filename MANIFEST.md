@@ -696,7 +696,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | Theory/ontology_of_number/independent_verify.py | 521 | 25.4 | 6509 | safe |
 | Theory/ontology_of_number/nav_index.md | 358 | 20.5 | 5238 | safe |
 | Theory/ontology_of_number/opterium_v1.0_spec.txt | 828 | 50.0 | 12808 | structure-only |
-| Theory/ontology_of_number/outside_AI_opinion.md | 1274 | 78.3 | 20040 | structure-only |
+| Theory/ontology_of_number/outside_AI_opinion.md | 1372 | 89.0 | 22771 | structure-only |
 | Theory/ontology_of_number/readme_supplement.md | 285 | 15.1 | 3863 | safe |
 
 ## Zone: software
@@ -713,4 +713,4 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 
 ### Task-specific exception (deliberate)
 
-`Theory/ontology_of_number/outside_AI_opinion.md` is **structure-only** by the generic size policy (1274 lines / 78.3 KB) but is the **full-read introductory source** for general "What is Opterium?" questions: read it completely as the prepared overview. Do not sample it or substitute a smaller file for a general introduction. The generic structure-only rule applies to other large files (Borisov_K_theory.md, CUBE_V6_REFERENCE.md, helpdoc.py) where heading-map reading is appropriate.
+`Theory/ontology_of_number/outside_AI_opinion.md` is **structure-only** by the generic size policy (1372 lines / 89.0 KB) but is the **full-read introductory source** for general "What is Opterium?" questions: read it completely as the prepared overview. Do not sample it or substitute a smaller file for a general introduction. The generic structure-only rule applies to other large files (Borisov_K_theory.md, CUBE_V6_REFERENCE.md, helpdoc.py) where heading-map reading is appropriate.

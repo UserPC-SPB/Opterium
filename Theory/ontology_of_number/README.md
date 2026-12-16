@@ -15,17 +15,17 @@ This section defines a relational ontology where arithmetic is navigation throug
 | `independent_verify.py` | Python script for independent verification of theoretical claims. | ~6 300 |
 | `nav_index.md` | Structural index mapping navigation paths within the relational space. | ~5 100 |
 | `opterium_v1.0_spec.txt` | Technical specification document for the Opterium system version 1.0. | ~13 900 |
-| `outside_AI_opinion.md` | Expanded outside-AI reading of the framework: conceptual account plus critical review (expanded 2026-12-03). | ~20 000 |
+| `outside_AI_opinion.md` | Pre-entry reading for AI and curious users: entry lens, question-to-chain routing map, boundary markers; conceptual account plus qualified outside reading (reframed 2026-12-16). | ~22 800 |
 | `readme_supplement.md` | Supplementary details extending the main README documentation. | ~3 900 |
 | `README.md` | Compact reading guide and mandatory onboarding protocol for the repository. | ~1 300 |
 
-Total: ~108 000 tokens for everything (table rows, including this guide).
+Total: ~110 800 tokens for everything (table rows, including this guide).
 
-`~tokens` is `bytes // 4`, an average: measured with cl100k_base these 12 files are ≈118 400 tokens (1.10x; `AnchorFile_SuperTable_v1.0.json` 2.1x, `nav_index.md` 1.5x, `helpdoc.py` 1.2x). A byte-level tokenizer emits at most one token per byte, so the exact byte sizes in `MANIFEST.json` are the hard bound when allocating context.
+`~tokens` is `bytes // 4`, an average: measured with cl100k_base these 12 files are ≈120 800 tokens (1.09x; `AnchorFile_SuperTable_v1.0.json` 2.1x, `nav_index.md` 1.5x, `helpdoc.py` 1.2x). A byte-level tokenizer emits at most one token per byte, so the exact byte sizes in `MANIFEST.json` are the hard bound when allocating context.
 
 ## Reading paths
 
-- **Surface:** just want to know what this theory is (no audit, no verification)? Read `outside_AI_opinion.md` (~20 000 tokens) — an outside AI's expanded reading: conceptual account plus critical review. Note it is no longer a cheap surface file (78 KB / 1 274 lines); the deep path is often a better fit for a large budget.
+- **Surface:** just want to know what this theory is (no audit, no verification)? Read `outside_AI_opinion.md` (~22 800 tokens) — pre-entry reading: how to think about Opterium and assemble an answer without consuming the whole repository. Note it is no longer a cheap surface file (89 KB / 1 372 lines); the deep path is often a better fit for a large budget.
 - **Deep (verified):** start here (you are), then:
 
   1. `AnchorFile_SuperTable_v1.0.json`
