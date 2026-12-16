@@ -1529,9 +1529,9 @@
     {
       "path": "Theory/ontology_of_number/helpdoc.py",
       "zone": "Theory/ontology_of_number",
-      "lines": 1486,
-      "bytes": 68423,
-      "approx_tokens": 17105,
+      "lines": 1378,
+      "bytes": 63045,
+      "approx_tokens": 15761,
       "mode": "structure_only"
     },
     {

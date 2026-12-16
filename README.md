@@ -47,7 +47,7 @@ Internally audited 2026-10-21 (structure, links, token budgets, artifact/referen
 | `Theory/ontology_of_number/CRITIQUE.md` | 42 | ~1 100 |
 | `Theory/ontology_of_number/New_Peano.md` | 361 | ~7 000 |
 | `Theory/ontology_of_number/README.md` | 81 | ~1 400 |
-| `Theory/ontology_of_number/helpdoc.py` | 1486 | ~17 000 |
+| `Theory/ontology_of_number/helpdoc.py` | 1378 | ~16 000|
 | `Theory/ontology_of_number/independent_verify.py` | 521 | ~7 000 |
 | `Theory/ontology_of_number/nav_index.md` | 358 | ~5 000 |
 | `Theory/ontology_of_number/opterium_v1.0_spec.txt` | 828 | ~13 000 |

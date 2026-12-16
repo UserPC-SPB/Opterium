@@ -692,7 +692,7 @@ Cost map for visiting AI agents. Before reading anything in this repo, consult t
 | Theory/ontology_of_number/audit/THEORY_CORRECTION_REPORT.md | 120 | 10.5 | 2696 | safe |
 | Theory/ontology_of_number/audit/TWELVE_ISSUES_CUBE_VERIFICATION.md | 334 | 26.8 | 6868 | safe |
 | Theory/ontology_of_number/audit/AUDIT_2026-12-15.md | 191 | 13.8 | 3542 | safe |
-| Theory/ontology_of_number/helpdoc.py | 1486 | 66.8 | 17105 | structure-only |
+| Theory/ontology_of_number/helpdoc.py | 1378 | 61.6 | 15761 | structure-only |
 | Theory/ontology_of_number/independent_verify.py | 521 | 25.4 | 6509 | safe |
 | Theory/ontology_of_number/nav_index.md | 358 | 20.5 | 5238 | safe |
 | Theory/ontology_of_number/opterium_v1.0_spec.txt | 828 | 50.0 | 12808 | structure-only |

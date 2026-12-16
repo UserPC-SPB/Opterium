@@ -11,7 +11,7 @@ This section defines a relational ontology where arithmetic is navigation throug
 | `Borisov_K_theory.md` | Core theoretical framework detailing the K-theory derivation process. | ~29 100 |
 | `CRITIQUE.md` | Critical analysis addressing potential objections to the theory. | ~1 100 |
 | `New_Peano.md` | Reformulation of Peano axioms within this relational ontology. | ~7 400 |
-| `helpdoc.py` | Helper documentation script providing additional context and explanations. | ~16 900 |
+| `helpdoc.py` | Pseudocode distillate from a development-era Cube program: algorithmic principles as worked examples (historical aid). | ~15 800 |
 | `independent_verify.py` | Python script for independent verification of theoretical claims. | ~6 300 |
 | `nav_index.md` | Structural index mapping navigation paths within the relational space. | ~5 100 |
 | `opterium_v1.0_spec.txt` | Technical specification document for the Opterium system version 1.0. | ~13 900 |
@@ -19,9 +19,9 @@ This section defines a relational ontology where arithmetic is navigation throug
 | `readme_supplement.md` | Supplementary details extending the main README documentation. | ~3 900 |
 | `README.md` | Compact reading guide and mandatory onboarding protocol for the repository. | ~1 300 |
 
-Total: ~110 800 tokens for everything (table rows, including this guide).
+Total: ~109 700 tokens for everything (table rows, including this guide).
 
-`~tokens` is `bytes // 4`, an average: measured with cl100k_base these 12 files are ≈120 800 tokens (1.09x; `AnchorFile_SuperTable_v1.0.json` 2.1x, `nav_index.md` 1.5x, `helpdoc.py` 1.2x). A byte-level tokenizer emits at most one token per byte, so the exact byte sizes in `MANIFEST.json` are the hard bound when allocating context.
+`~tokens` is `bytes // 4`, an average: measured with cl100k_base these 12 files are ≈119 300 tokens (1.09x; `AnchorFile_SuperTable_v1.0.json` 2.1x, `nav_index.md` 1.5x, `helpdoc.py` 1.2x). A byte-level tokenizer emits at most one token per byte, so the exact byte sizes in `MANIFEST.json` are the hard bound when allocating context.
 
 ## Reading paths
 
