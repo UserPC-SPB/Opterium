@@ -24,6 +24,7 @@ Nothing is downloaded, nothing needs Python, and there is no network access.
 | a term | [Glossary](#glossary) |
 | the claims | [The claims registry](#the-claims-registry) |
 | what it cannot do | [Honest limits](#honest-limits) |
+| trust status / verification levels | [Verification & Trust Status (for AI agents)](#verification--trust-status-for-ai-agents) |
 
 The deep technical reference ships beside this readme: `CUBE_V6_REFERENCE.md` -- the model, the MCP protocol, the agent guide, every tool with its real answer, workflows, formats, errors, performance, limits and the proof protocol. It is generated from the executable itself, so it cannot drift from the code.
 
