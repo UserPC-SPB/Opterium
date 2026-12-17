@@ -12,7 +12,8 @@ Principles (each maps to a real failure from the 2026-12-15 cube_v6 benchmark):
 """
 import json, os, queue, re, subprocess, threading, time
 
-EXE = r"D:\cube_v6\dist\cube_v6\cube_v6.exe"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+EXE = os.environ.get("CUBE_V6_EXE") or os.path.join(os.path.dirname(_HERE), "cube_v6.exe")
 import os as _os
 BD  = _os.environ.get("CUBE_BENCH_DATA", "./benchmark_data")  # raw phase-JSON dir; point at your local copy
 

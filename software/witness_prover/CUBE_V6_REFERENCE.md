@@ -185,7 +185,7 @@ The proof protocol (section 16) turns a route chain into a certificate: a statem
 
 ## 9. Complete tool reference
 
-Every registered tool (150), grouped by family, exactly as the engine describes itself: the summary, the parameters, the example and its real answer, and the detailed paragraph. This section is generated from the shipped executable -- it cannot drift from the code.
+Every registered tool (149), grouped by family, exactly as the engine describes itself: the summary, the parameters, the example and its real answer, and the detailed paragraph. This section is generated from the shipped executable -- it cannot drift from the code.
 
 ### 9.1 Meta: the catalog
 
@@ -200,7 +200,7 @@ Example: `tools.list`
 tools.help(tool) -- Explain one tool.
 number.parse(literal) -- Parse a human number literal into its exact address (rational + debt).
 web.product(p) -- All pairs (u,v) with u*v = p, with their sum and difference.
-… (147 more line(s); run the example for the full answer)
+… (146 more line(s); run the example for the full answer)
 ```
 
 No arguments: every registered tool, one per line as `name(params) -- summary`. It is the index; tools.help <tool> is the per-tool authority.
@@ -557,7 +557,7 @@ Example: `doctor.pair 12 18`
   witness: 12 = [2, 2, 3] and 18 = [2, 3, 3] as volumes (a*b*c = |v|, closest to the axis); 5 of 14 channels match, verdict QUARANTINE
 ```
 
-a and b are read as volumes: the divisor triplet with product |a| (|b|) closest to the axis. The 14 channels compare products, sums and |differences| on the three planes, the three sign relations, the volume and a shared coordinate. MATCH = +1, UNCERTAIN = 0, MISMATCH = -1; weighted_score uses fixed channel weights; penalty_multiplier is 100/75/50/25/10/0 by match count; the verdict is PERFECT/OK/WARN/QUARANTINE/REJECTED at 14/10/7/4 matches. CLOSED only at 14 of 14. The example pair disagrees: a FRACTURED answer is the diagnostic naming the channels that differ.
+a and b are read as volumes: the divisor triplet with product |a| (|b|) closest to the axis. The 14 channels compare products, sums and |differences| on the three planes, the three sign relations, the volume and a shared coordinate. MATCH = +1, UNCERTAIN = 0, MISMATCH = -1; weighted_score uses fixed channel weights; penalty_multiplier is 100/75/50/25/10/0 by match count; the verdict is PERFECT/OK/WARN/QUARANTINE/REJECTED at 14/10/7/4 matches. CLOSED only at 14 of 14. Doctrine 2026-12-14: the 14 channels are orientation possibilities when marking Cube27 — views for laying out a stack, not 14 independent closures; a node's state is stated by three detectors (S_path/D_path/by_P trinity), and every closure routes through zero: sum fibers terminate at floor (S,0), difference rays terminate at wall (0,S±D). The example pair disagrees: a FRACTURED answer is the diagnostic naming the channels that differ.
 
 #### `doctor.full(value)`
 
@@ -949,19 +949,6 @@ Example: `e8.nearest_root_extended 2 2 0 1 0 0 0 0`
 
 x y z [e1..e5] is an 8D address: the root with the maximal dot. Missing e1..e5 default to 0. e8.nearest_root takes the first three coordinates only; e8.address keeps depth, debt and phase.
 
-#### `e8(value)`
-
-Project a number onto the E8 root lattice (gcd fold above 240).
-Parameters: value text
-Example: `e8 250`
-
-```text
-[CLOSED] {"vec8": [2, 0, 0, -2, 0, 0, 0, 0], "kind": "D8", "norm2": 8, "parity_even": true, "is_valid_root": true, "seed": [10, 10, 10], "gcd": 25}
-  witness: 250 reads root 9 of the 240-root table; fold: gcd(250, 240) = 10 and 250 = 10×25
-```
-
-e8 is an alias of e8.project: the integer is folded onto the root system by gcd(n, 240) and projected to the nearest root; the reply is the 8D vector with its kind, norm, parity, seed and fold.
-
 #### `e8.project(value)`
 
 E8 projection of an integer: a direct read of the 240-root table with the gcd fold (JSON dict).
@@ -973,7 +960,7 @@ Example: `e8.project 250`
   witness: 250 reads root 9 of the 240-root table; fold: gcd(250, 240) = 10 and 250 = 10×25
 ```
 
-e8 is an alias of e8.project: the integer is folded onto the root system by gcd(n, 240) and projected to the nearest root; the reply is the 8D vector with its kind, norm, parity, seed and fold.
+e8 is a legacy runtime alias of e8.project (dropped from the listed surface 2026-12-14): the integer is folded onto the root system by gcd(n, 240) and projected to the nearest root; the reply is the 8D vector with its kind, norm, parity, seed and fold.
 
 #### `e8.batch(values [return_vecs])`
 

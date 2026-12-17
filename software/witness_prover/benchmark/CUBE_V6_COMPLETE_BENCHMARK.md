@@ -1,5 +1,7 @@
 # cube_v6 — Complete Self-Contained Tool Benchmark
 
+> **Archive note (2026-12-18):** this benchmark was measured on the 2026-12-15 build (exe SHA256 `385081308c6d66e3147d56dd87539708aee981149927d4aba1d53b3e9dcb6183`, 1 588 224 bytes, 150 listed tools). The shipped binary is now the 2026-12-17 build (SHA256 `88aac731d51d925645c28be1a0962a093e408d81dfbbb3aa87a96a530cb294be`, 1 464 320 bytes, 149 listed tools; the bare `e8` alias was hidden from `tools.list`, still resolvable at runtime). No other listed tool changed; the numbers below remain as recorded.
+
 > Single-file report: identity, environment, methodology, per-tool latency + accuracy for all 150 tools, stress limits, and an explicit verdict on whether this binary beats a model's native arsenal. Everything needed for a decision is inside this file, including live call→return samples (§5b). The `phase*.json` / `phase2_table.md` files next to it are the raw measurement archive (reproducibility evidence) — they are machine-facing and never required reading; full untruncated answers per tool: `../CUBE_V6_REFERENCE.md`. Benchmark date: 2026-12-15.
 
 ### Reading order & cost (for agents)

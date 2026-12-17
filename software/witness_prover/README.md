@@ -202,8 +202,8 @@ JSON-RPC message per line: `initialize`, `notifications/initialized`,
 
 ## What the tools cover
 
-Examples per family, not the index: `tools.list` is the index (150 tools:
-148 functional plus the meta `tools.list` and `tools.help`) and
+Examples per family, not the index: `tools.list` is the index (149 tools:
+147 functional plus the meta `tools.list` and `tools.help`) and
 `tools.help <tool>` is the per-tool help.
 
 | family | examples |
@@ -302,7 +302,7 @@ agree with each other. This map names entry points, not every tool --
   the claims registry.
 
 Every family in the table above is reachable this way; `tools.help <tool>` is
-the per-tool authority for all 150 tools.
+the per-tool authority for all 149 tools.
 
 ## Glossary
 
@@ -393,16 +393,15 @@ claims not yet registered. A status may be a phrase combining tags, such as
 
 ## Honest limits
 
-- This is not a release yet: the surface is verified gate by gate before it
-  ships.
 - Behavioral parity with cube_v5 is partial: 88 of 91 compared calls over 78
   name-matched tools match exactly; 3 differ only in shape (float formatting,
   reset message, spectrum-check fields); two further calls diverge by design
   (cube_v5 truncates 1/3 and double-wraps random_n), and 9 cube_v5 tools have
   no counterpart yet.
-- A Python facade drives the same surface from Python; the in-process bridge
+- A Python facade (`python/cube_v6` in the source workspace, not in this
+  package) drives the same surface from Python; its optional in-process bridge
   is a separate build (`cargo build --release -p cube_v6_ffi`), loaded by the
-  facade with ctypes -- without it the facade spawns this binary per call
+  facade with ctypes -- without it the facade spawns the tool binary per call
   (same answers, ~27x slower).
 - The readable axis is finite; larger magnitudes are reached by the SCALE
   rule, not by widening a table.
@@ -412,8 +411,9 @@ claims not yet registered. A status may be a phrase combining tags, such as
   `witness:` lines explain it either way.
 - `spatial.distance_xy` prints the X/Y distance as a host float when the root
   is not an integer; the squared distance is exact and the witness shows it.
-- `e8` is an alias of `e8.project`; both names answer the same, and the
-  catalog lists each as its own entry.
+- `e8` is a legacy runtime alias of `e8.project`: both names answer the
+  same, but the catalog lists only `e8.project` (the bare name is hidden,
+  kept for old scripts and v5 clients).
 - The exit code separates a verdict from a refused call, not `CLOSED` from
   `FRACTURED`: a script that needs the verdict reads the first line.
 - `vec.norm_x1000` is kept for v5 parity and marked deprecated; it still
@@ -422,20 +422,16 @@ claims not yet registered. A status may be a phrase combining tags, such as
   internal table dimensions. That is deliberate: an AI using the surface
   should reason about the statement, not about the implementation.
 
-
-
-Stage note (2026-12-15): the published `cube_v6.exe` is Rust-only; the private workspace ships `cube_v6_ffi`: a C ABI cdylib over the tool facade (callable from Python via ctypes, no PyO3 involved); a higher-level Python facade remains Phase 3 work.
-
 ## Verification & Trust Status (for AI agents)
 
-Snapshot 2026-12-15 · engine cube_v6 0.3.0 · exe SHA256 `385081308c6d66e3147d56dd87539708aee981149927d4aba1d53b3e9dcb6183` · proof protocol `cube_v6-proof/1`.
+Snapshot 2026-12-18 · engine cube_v6 0.3.0 · exe SHA256 `88aac731d51d925645c28be1a0962a093e408d81dfbbb3aa87a96a530cb294be` (1 464 320 bytes, build 2026-12-17) · proof protocol `cube_v6-proof/1`.
 
 - Verdict taxonomy (fixed, never silently normalized): CLOSED / FRACTURED / UNVERIFIED / UNDEFINED / ERROR.
 - Proof protocol: typed plan JSON {protocol, statement{kind,text,address}, routes[{channel, claims, steps}]}; certificates carry a checker identity binding verifier+engine version. Probe battery with requests and responses published at `benchmark/proof_protocol_probes.jsonl` (2026-12-15): valid recorded plans record ACCEPT; check-replay of the recorded certificate accepts; absent claim text -> REJECT with remainders; foreign protocol version -> explicit refusal. Checks run by the same engine are INTRA-ENGINE verification, not independent mathematical proof; an independent golden-vector kernel is planned on the hardening track.
 - Claim text fragments are searched inside route answers: a consistency check, not semantic validation of arbitrary statements. Levels stay distinct: route closure ≠ route certificate ≠ formal independent proof.
-- Verification levels: (1) reference conformance — 150/150 match the auto-generated reference; (2) deterministic reproducibility — recorded plans replay ACCEPT via proof.check; (3) independent mathematical verification — golden-vector kernel planned on the hardening track, not yet performed.
-- Recorded-certificate tamper results (`benchmark/proof_protocol_probes.jsonl`, exact taxonomy): witness-hash altered -> FRACTURED_REJECT; protocol altered -> ERROR_REFUSED (this historical row actually tampered the protocol field); step args altered -> FRACTURED_REJECT; claim text altered -> FRACTURED_REJECT; statement.text altered -> ACCEPT; statement.address altered -> ACCEPT; step output (output) altered -> FRACTURED_REJECT; checker field altered -> ACCEPT (provenance not enforced — engine-change candidate, owner decision); route channel/labels are informational. Integrity of mathematical content is carried by the enforced fields. Enforcement boundary (established by these probes): replay enforces the protocol version and live re-execution agreement of recorded steps (altered step args / output -> FRACTURED_REJECT; foreign protocol -> ERROR_REFUSED); checker, statement.text/address and route channel/labels are informational (tampered copies still ACCEPT) — strengthening them is an engine-change candidate requiring owner decision.
+- Verification levels: (1) reference conformance — `CUBE_V6_REFERENCE.md` is generated from the shipped binary and re-checked against it (`tools/build_reference.py --check`; 149/149 listed tools). The 2026-12-15 benchmark compared every tool's answer to that reference: 150/150 of the then-listed catalog (133 byte-exact + 17 prefix-byte-verified to the reference truncation marker; CLI-native rerun 132 exact + 18 prefix-matched). The catalog was 150 then and is 149 now: on 2026-12-17 the bare `e8` alias was hidden from `tools.list` (it still resolves at runtime) and no other listed tool changed; (2) deterministic reproducibility — recorded plans replay ACCEPT via proof.check; (3) independent mathematical verification — golden-vector kernel planned on the hardening track, not yet performed.
+- Recorded-certificate tamper results (`benchmark/proof_protocol_probes.jsonl`, exact taxonomy; recorded 2026-12-15 on the 150-listed-tool build): witness-hash altered -> FRACTURED_REJECT; protocol altered -> ERROR_REFUSED (this historical row actually tampered the protocol field); step args altered -> FRACTURED_REJECT; claim text altered -> FRACTURED_REJECT; statement.text altered -> ACCEPT; statement.address altered -> ACCEPT; step output (output) altered -> FRACTURED_REJECT; checker field altered -> ACCEPT (provenance not enforced — engine-change candidate, owner decision); route channel/labels are informational. Integrity of mathematical content is carried by the enforced fields. Enforcement boundary (established by these probes): replay enforces the protocol version and live re-execution agreement of recorded steps (altered step args / output -> FRACTURED_REJECT; foreign protocol -> ERROR_REFUSED); checker, statement.text/address and route channel/labels are informational (tampered copies still ACCEPT) — strengthening them is an engine-change candidate requiring owner decision.
 - Exactness: exact integer/rational arithmetic bounded by i128 with honest overflow (None/Err) — never silent wrap, truncation, clamping, or extrapolation. A few bridge families are exact only for small rational N. Machine-readable per-tool domain descriptors are planned.
-- Python facade stage: the published build is a single Rust executable; the private workspace ships `cube_v6_ffi`: a C ABI cdylib over the tool facade (callable from Python via ctypes, no PyO3 involved); a higher-level Python facade remains Phase 3 work and is not part of the published binary. This reconciles the `Honest limits` note about the FFI module with the Phase-3 status.
-- Capability gaps (published-build level): no maintained legacy v5 import path; legacy route logic beyond the current closure channels is not implemented.
-- Private by design: engine source and internal geometry notes are intentionally not published. Public surface = this README + CUBE_V6_REFERENCE.md (auto-generated from the binary) + `benchmark/CUBE_V6_COMPLETE_BENCHMARK.md` (~8 900 tokens: per-tool call→return, accuracy, stress, verdict). Result verifiability never requires disclosing how results are produced — tools.list / tools.help / CLI / MCP expose everything needed to check any answer.
+- Python facade stage: the published build is a single Rust executable. The private source workspace carries `python/cube_v6`, a facade over the same tool binary, with an optional C ABI in-process library `cube_v6_ffi` loaded via ctypes (no PyO3 involved). Neither Python layer is part of this package.
+- Capability gaps (published-build level): no maintained legacy v5 import path; legacy route logic beyond the current closure channels is not implemented; 9 cube_v5 tools have no counterpart yet.
+- Private by design: engine source and internal geometry notes are intentionally not published. Public surface = this README + `CUBE_V6_REFERENCE.md` (auto-generated from the binary) + the benchmark archive at `https://github.com/UserPC-SPB/Opterium/tree/v3.1-clean/software/witness_prover` (`benchmark/CUBE_V6_COMPLETE_BENCHMARK.md`, ~8 900 tokens: per-tool call→return, accuracy, stress, verdict). Result verifiability never requires disclosing how results are produced — `tools.list` / `tools.help` / CLI / MCP expose everything needed to check any answer.
