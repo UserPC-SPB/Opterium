@@ -2410,12 +2410,12 @@ Measured on the development host (Windows x64, 2026-12-12); reproduce with the c
 
 ## 14. Limitations and honest limits
 
-- Behavioral parity with cube_v5 is partial: 88 of 91 compared calls over 78 name-matched tools match exactly; 3 differ only in shape (float formatting, reset message, spectrum-check fields); two further calls diverge by design (cube_v5 truncates 1/3 and double-wraps random_n), and 9 cube_v5 tools have no counterpart yet. The exception matrix is a development document; it is not shipped with the executable.
+- Behavioral parity with cube_v5 is partial: 88 of 91 compared calls over 78 name-matched tools match exactly; 3 differ only in shape (float formatting, reset message, spectrum-check fields) and two further calls diverge by design (cube_v5 truncates 1/3 and double-wraps random_n). Of the 9 cube_v5 names without a v6 catalog match, 5 resolve as runtime aliases, `help` differs in shape, 3 accelerator/timing tools are deliberate non-goals, and `e8` is a hidden runtime alias of `e8.project` (v6 catalog: 149 vs 87). The exception matrix is a development document; it is not shipped with the executable.
 - The readable axis is finite; larger magnitudes are reached by the SCALE rule, not by widening a table.
 - Some statements are goals, not closed routes: `claims.list goal.fermat` returns status `[U]` with no closing route yet.
 - Some tools answer with a JSON object on the first line instead of prose; the `witness:` lines explain it either way.
 - `spatial.distance_xy` prints the X/Y distance as a host float when the root is not an integer; the squared distance is exact and the witness shows it.
-- `e8` is an alias of `e8.project`; both names answer the same, and the catalog lists each as its own entry.
+- `e8` is a legacy runtime alias of `e8.project`; both names answer the same, but the catalog lists only `e8.project` (the bare name is hidden, kept for old scripts and v5 clients).
 - The exit code separates a verdict from a refused call, not `CLOSED` from `FRACTURED`: a script that needs the verdict reads the first line.
 - `vec.norm_x1000` is kept for v5 parity and marked deprecated; it still answers.
 - The tool answers in addresses and invariants; it does not print the internal table dimensions. That is deliberate.
